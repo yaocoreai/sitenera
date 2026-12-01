@@ -14,6 +14,10 @@ The default `theme-lite` exports a home page and an about page with editable int
 
 The build renders the theme to HTML. A static host serves those files, and interactions such as carousels run in the browser. Publish the contents of `deploy/demo/` at the root of a separate static site.
 
+To build a named theme mock for Cloudflare Pages, run `npm run build:pages -- --mock theme-lite`. The validated output goes to `deploy/theme-mocks/theme-lite/`. To build and publish to an existing Direct Upload project, run `npm run deploy:pages -- --mock theme-lite <pages-project> <branch>`. Set `DEMO_SITE` for a custom canonical origin. The deploy command defaults to the selected project's `pages.dev` origin.
+
+Run `npm run preview:pages -- --mock theme-lite` to serve the existing package locally. A theme with no standalone Astro configuration uses its manifest automatically, so `npm run build:pages -- theme-sitenera` and `npm run preview:pages -- theme-sitenera` use Theme Demo.
+
 Demo depends on production theme code. A theme's `mocks/` can use `@sitenera/demo/mock`. Production code must not import Demo or theme mocks. Standalone, Container, and Cloudflare use their own production output directories. Production builds and container publishing reject marked demo HTML and symlinks pointing to known demo paths. See [Deployment](deployment.md).
 
 ## From sections to full pages
@@ -24,6 +28,8 @@ Demo depends on production theme code. A theme's `mocks/` can use `@sitenera/dem
 4. Set `export: true` on pages included in the static demo. Build and preview the output. Open the home page and follow the About link to verify navigation. The workbench and development-only scenarios stay in the development project.
 
 ## Mock data
+
+A file in `mocks/pages/` can default-export an array of `defineMockPage()` results. Use this to derive a set of routes from a document catalog. An optional `mocks/routes.mjs` declares Astro route patterns and entrypoints relative to `mocks/` for companion static endpoints. The selected theme's `public/` supplies files copied as-is into the export.
 
 Theme fixtures and development tests import definitions and factories from `@sitenera/demo/mock`.
 

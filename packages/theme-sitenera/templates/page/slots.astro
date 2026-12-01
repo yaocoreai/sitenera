@@ -1,0 +1,10 @@
+---
+import SlotArea from "@platform/theme/slot-area.astro";
+import SlotLayout from "@platform/theme/slot-layout.astro";
+import type { SlotPreviewRuntime } from "@platform/theme/slot-preview.ts";
+
+const { runtime } = Astro.props as { runtime: SlotPreviewRuntime };
+---
+<SlotLayout runtime={runtime}>
+  <SlotArea runtime={runtime} slotKey="page.main" size="lg" />
+</SlotLayout>

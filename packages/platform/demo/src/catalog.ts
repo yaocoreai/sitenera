@@ -23,12 +23,14 @@ const siteModules = import.meta.glob("@demo-mocks/site.ts", { import: "default" 
 const pageModules = import.meta.glob("@demo-mocks/pages/**/*.ts", { import: "default" });
 const [siteFiles, pageFiles] = await Promise.all([
   loadMockFiles(siteModules, isMockSite, "defineMockSite"),
-  loadMockFiles(pageModules, isMockPage, "defineMockPage"),
+  loadMockFiles(pageModules, isMockPageExport, "defineMockPage"),
 ]);
 
 export const demoSite = siteFiles[0]?.value ?? { locale: "en" };
 export const demoSiteIssue = siteFiles[0]?.issue;
-export const demoPages = pageFiles.flatMap(({ file, value }) => value ? [{ file, page: value }] : []);
+export const demoPages = pageFiles.flatMap(({ file, value }) => value
+  ? (Array.isArray(value) ? value : [value]).map(page => ({ file, page }))
+  : []);
 export const demoPageIssues = pageFiles.flatMap(({ issue }) => issue ? [issue] : []);
 export const demoTheme = manifest.package.name;
 export const demoSections = themeCatalog.sections;
@@ -197,6 +199,10 @@ function isMockSite(value: unknown): value is MockSiteDefinition {
     if (!templates || !Object.values(templates).every(template => asRecord(asRecord(template)?.slots))) return false;
   }
   return site.queryEntries === undefined || typeof site.queryEntries === "function";
+}
+
+function isMockPageExport(value: unknown): value is MockPageDefinition | MockPageDefinition[] {
+  return Array.isArray(value) ? value.every(isMockPage) : isMockPage(value);
 }
 
 function isMockPage(value: unknown): value is MockPageDefinition {

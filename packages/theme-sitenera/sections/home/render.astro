@@ -1,12 +1,13 @@
 ---
 import { Image } from "astro:assets";
-import Shell from "./Shell.astro";
-import { copy, readerPaths, repository, url, type Locale } from "./content";
-import modules from "./modules.webp";
-const { locale } = Astro.props as { locale: Locale };
+import { useSection, type SectionProps } from "@platform/theme/use.ts";
+import { copy, readerPaths, repository, url, type Locale } from "../../snippets/content";
+import modules from "../../snippets/modules.webp";
+const section = useSection(Astro.props as SectionProps);
+const locale: Locale = section.payload.locale.code === "en" ? "en" : "zh";
 const t = copy[locale];
 ---
-<Shell locale={locale} title={locale === "zh" ? "企业官网与资讯站开源 CMS" : "Open-source CMS for company websites and publications"} description={t.intro}>
+<div data-cms-fragment={section.id} style="display:contents">
   <section class="wrap hero">
     <div class="hero-copy">
       <p class="badge">{t.badge}</p>
@@ -77,4 +78,4 @@ const t = copy[locale];
       <a class="button" href={url(locale, "docs/deployment")}>{t.docs} <span aria-hidden="true">→</span></a>
     </div>
   </section>
-</Shell>
+</div>

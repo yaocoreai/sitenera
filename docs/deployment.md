@@ -93,16 +93,17 @@ Build the demo separately with `npm run build:demo` into `deploy/demo/`. Product
 
 ### Cloudflare Pages
 
-The product website and bilingual user guides are an independent Astro static site in `packages/theme-sitenera/`. From the repository root, install dependencies with `npm ci`, then build the site or deploy it to an existing Pages Direct Upload project.
+The product website and bilingual user guides in `packages/theme-sitenera/` build through Theme Demo. From the repository root, install dependencies with `npm ci`, then build, preview, or deploy the site to an existing Pages Direct Upload project.
 
 ```sh
 npm run build:pages -- theme-sitenera
+npm run preview:pages -- theme-sitenera
 npm run deploy:pages -- theme-sitenera theme-sitenera main
 ```
 
-The commands accept a directory under `packages/` containing a standalone Astro configuration with static output. They write the site to that package's `dist/` and run its `verify.mjs` when present. The deployment arguments identify the package, Pages project, and target branch. Authenticate Wrangler first and use the project's production branch to publish a production deployment.
+The commands accept a directory under `packages/`. A standalone Astro configuration builds to the package's `dist/`, and a theme with a manifest builds to `deploy/theme-mocks/<theme>/`. Use `--mock` to select Theme Demo explicitly. The build runs the package's `verify.mjs` when present. Preview serves the existing output on port 4388 by default. The deployment arguments identify the package, Pages project, and target branch. Authenticate Wrangler first and use the project's production branch to publish a production deployment.
 
-Set `SITENERA_SITE_URL` to the canonical HTTPS origin when building for a custom domain. The deploy command defaults to the project's `pages.dev` origin. See the [product website README](../packages/theme-sitenera/README.md) for local preview and verification.
+Set `DEMO_SITE` to the canonical HTTPS origin for a mock build or `SITENERA_SITE_URL` for a standalone site that reads it. The deploy command defaults to the project's `pages.dev` origin. See [Theme Demo](theme-demo.md) and the [product website README](../packages/theme-sitenera/README.md).
 
 ### Cloudflare document cache
 

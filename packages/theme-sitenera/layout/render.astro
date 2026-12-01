@@ -1,15 +1,16 @@
 ---
-import { copy, repository, url, type Locale } from "./content";
-import logoUrl from "../../../../apps/admin/src/assets/sitenera.svg?url&no-inline";
-import "./site.css";
+import { copy, repository, url, type Locale } from "../snippets/content";
+import logoUrl from "../assets/sitenera.svg?url&no-inline";
+import "../assets/theme.css";
 
-interface Props {
-  locale: Locale;
-  path?: string;
-  title: string;
-  description: string;
-}
-const { locale, path = "", title, description } = Astro.props;
+import type { PagePayload } from "@platform/theme/payload.ts";
+import { documentRootAttributes } from "@platform/theme/document-root.ts";
+
+const { payload } = Astro.props as { payload: PagePayload };
+const locale: Locale = payload.locale.code === "en" ? "en" : "zh";
+const path = String(payload.entry.fields?.site_path ?? "");
+const title = String(payload.entry.fields?.title ?? "Sitenera");
+const description = String(payload.entry.fields?.description ?? "");
 const t = copy[locale];
 const other = locale === "zh" ? "en" : "zh";
 const nav = ["", "docs", "about"];
@@ -18,7 +19,7 @@ const site = Astro.site;
 const absolute = (target: Locale) => new URL(url(target, path), site).href;
 ---
 <!doctype html>
-<html lang={t.lang}>
+<html lang={t.lang} {...documentRootAttributes(payload, Astro.request, Astro.locals)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

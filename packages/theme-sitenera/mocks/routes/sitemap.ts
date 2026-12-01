@@ -1,8 +1,8 @@
 import type { APIRoute } from "astro";
-import { copy, locales, paths, url, type Locale } from "./_site/content";
+import { copy, locales, paths, url, type Locale } from "../../snippets/content";
 
 export function getStaticPaths() {
-  return process.env.SITENERA_SITE_URL ? [{ params: { sitemap: "sitemap" } }] : [];
+  return process.env.DEMO_SITE ? [{ params: { sitemap: "sitemap" } }] : [];
 }
 
 export const GET: APIRoute = ({ site }) => {

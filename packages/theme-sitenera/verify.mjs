@@ -3,11 +3,11 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { parse } from "parse5";
 import { SaxesParser } from "saxes";
-import { copy, guideSections, locales, paths, slugs, url } from "./pages/_site/content.ts";
+import { copy, guideSections, locales, paths, slugs, url } from "./snippets/content.ts";
 
 const directory = process.argv[2]
   ? resolve(process.argv[2])
-  : resolve(import.meta.dirname, "dist");
+  : resolve(import.meta.dirname, "../../deploy/theme-mocks/theme-sitenera");
 const previewOrigin = "https://preview.invalid";
 
 function readPage(locale, path) {

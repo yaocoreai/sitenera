@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 const demoAlias = /^@(?:sitenera\/demo|platform\/demo|theme\/mocks|demo-mocks)(?:[/?#]|$)/;
 const demoPath = /(?:^|\/)(?:packages\/(?:platform\/demo|[^/]+\/mocks)|node_modules\/@sitenera\/demo)(?:[/?#]|$)/;
 const legacyDemoModule = /(?:^@platform\/theme\/|(?:^|\/)packages\/platform\/theme\/)(?:catalog-dev|template-loader-dev|mock|mock-data)(?:\.ts)?(?:[?#]|$)/;
-const demoOutput = /(?:^|\/)deploy\/(?:demo|\.demo-publish|\.demo-build-[^/]+)(?:[/?#]|$)/;
+const demoOutput = /(?:^|\/)deploy\/(?:demo|theme-mocks|\.demo-publish|\.demo-build-[^/]+)(?:[/?#]|$)/;
 export const demoArtifactMarker = '<!-- sitenera:theme-demo -->';
 const marker = Buffer.from(demoArtifactMarker);
 

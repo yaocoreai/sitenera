@@ -236,6 +236,11 @@ test("production static copying rejects marked HTML and links to Demo output", a
   symlinkSync(demo, link);
   await assert.rejects(buildStatic(), /Demo artifact cannot enter the production build: .*customer-assets/);
   rmSync(link);
+  const namedDemo = path.join(workspace, "deploy/theme-mocks/theme-lite");
+  mkdirSync(namedDemo, { recursive: true });
+  symlinkSync(namedDemo, link);
+  await assert.rejects(buildStatic(), /Demo artifact cannot enter the production build: .*customer-assets/);
+  rmSync(link);
   await buildStatic();
   assert.equal(readFileSync(path.join(workspace, "dist/customer-preview.html"), "utf8"), readFileSync(page, "utf8"));
 });

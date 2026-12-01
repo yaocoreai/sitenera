@@ -9,10 +9,9 @@ import { demoArtifactMarker } from "../../../scripts/production-demo-boundary.mj
 const root = import.meta.dirname;
 const workspace = resolve(root, "../../..");
 const deploy = join(workspace, "deploy");
-const destination = join(deploy, "demo");
-const lock = join(deploy, ".demo-publish");
 const astro = join(workspace, "node_modules/.bin/astro");
-const args = process.argv.slice(2);
+const themeOutput = process.argv[2] === "--theme-output";
+const args = process.argv.slice(themeOutput ? 3 : 2);
 if (args.some(arg => /^--(?:outDir|root)(?:=|$)/.test(arg))) {
   throw new Error("The demo project and output directory are fixed.");
 }
@@ -22,7 +21,10 @@ if (args.some(arg => arg === "--help" || arg === "-h")) {
   if (child.error) throw child.error;
   process.exitCode = child.status ?? 1;
 } else {
-  mkdirSync(deploy, { recursive: true });
+  const theme = resolveDemoThemeDirectory(join(workspace, "packages"), process.env.THEME_DIR);
+  const destination = themeOutput ? join(deploy, "theme-mocks", theme.name) : join(deploy, "demo");
+  const lock = themeOutput ? `${destination}.lock` : join(deploy, ".demo-publish");
+  mkdirSync(dirname(destination), { recursive: true });
   const stage = mkdtempSync(join(deploy, ".demo-build-"));
   const site = join(stage, "site");
   const previous = join(stage, "previous");
@@ -32,9 +34,8 @@ if (args.some(arg => arg === "--help" || arg === "-h")) {
     if (child.status !== 0) {
       process.exitCode = child.status ?? 1;
     } else {
-      const theme = resolveDemoThemeDirectory(join(workspace, "packages"), process.env.THEME_DIR);
       const mocksDirectory = join(theme.directory, "mocks");
-      const issues = checkStaticLinks(site, process.env.DEMO_SITE || "http://localhost:4321", pathname => {
+      const issues = checkStaticLinks(site, process.env.DEMO_SITE || "https://preview.invalid", pathname => {
         const media = resolveMockMedia(mocksDirectory, pathname);
         if (!media) return undefined;
         const output = join(site, "assets", media.name);
@@ -47,6 +48,12 @@ if (args.some(arg => arg === "--help" || arg === "-h")) {
         if (entry.isFile() && entry.name.endsWith(".html")) {
           appendFileSync(join(entry.parentPath, entry.name), `\n${demoArtifactMarker}\n`);
         }
+      }
+      const verifier = join(theme.directory, "verify.mjs");
+      if (themeOutput && existsSync(verifier)) {
+        const verification = spawnSync(process.execPath, [verifier, site], { cwd: theme.directory, stdio: "inherit" });
+        if (verification.error) throw verification.error;
+        if (verification.status !== 0) throw new Error(`Verification failed for ${theme.name}`);
       }
       mkdirSync(lock);
       try {

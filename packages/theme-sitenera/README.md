@@ -1,24 +1,24 @@
 # Sitenera product website
 
-An Astro static site for the Sitenera product homepage, about page, and bilingual guides. It uses the repository's installed Astro dependency. Run these commands from the repository root after installing dependencies.
+The Sitenera product website uses the platform theme contract and Theme Demo to generate its homepage, about page, and bilingual guides. Run these commands from the repository root after installing dependencies.
 
 ```sh
-npm exec -- astro dev --root "$PWD/packages/theme-sitenera"
+THEME_DIR=theme-sitenera npm run dev:demo
 npm run build:pages -- theme-sitenera
-npm exec -- astro preview --root "$PWD/packages/theme-sitenera" --port 4388
+npm run preview:pages
 ```
 
-Development is available at http://127.0.0.1:4387/. The build writes deployable static HTML and assets to this directory's `dist/`. Preview the built site on port 4388. The site builds independently of the CMS theme registry, database, and runtime.
+Development runs on port 4321, with the theme workbench at `/_demo`. The build writes deployable static HTML and assets to `deploy/theme-mocks/theme-sitenera/`. Preview serves that existing output on port 4388. Pass `--port <port>` after the theme name to choose a different port. The build uses mock data and runs without a CMS database or Service runtime.
 
-Chinese routes start at `/`. English routes start at `/en/`. Product copy lives in `pages/_site/content.ts` and guides in `docs/{zh,en}/`. The website guides are the user-facing documentation. Keep installation, operation, and deployment steps self-contained here, and use repository material to verify behavior. See the [positioning research](docs/zh/research.md) for sources and editorial decisions.
+Chinese routes start at `/`. English routes start at `/en/`. Shared product copy lives in `snippets/content.ts` and guides in `docs/{zh,en}/`. The mock pages in `mocks/pages/website.ts` assemble the localized entries and sections for rendering. Keep website guides self-contained and use repository material to verify behavior. See the [positioning research](docs/zh/research.md) for sources and editorial decisions.
 
 For a public copy, set the website origin when building. For example:
 
 ```sh
-SITENERA_SITE_URL=https://sitenera.example npm run build:pages -- theme-sitenera
+DEMO_SITE=https://sitenera.example npm run build:pages -- theme-sitenera
 ```
 
-The build uses that origin for canonical URLs, sharing URLs, language alternates, and `/sitemap.xml`. In a public build, `/robots.txt` advertises the sitemap. Preview builds tell crawlers to skip the site and add `noindex` to pages. Serve the contents of `dist/` at the root of the chosen domain.
+The build uses that origin for canonical URLs, sharing URLs, language alternates, and `/sitemap.xml`. In a public build, `/robots.txt` advertises the sitemap. Builds without an origin tell crawlers to skip the site and add `noindex` to pages. The mock routes also produce the guide search index for each language.
 
 For Direct Upload to an existing Cloudflare Pages project, run `npm run deploy:pages -- theme-sitenera <pages-project> <branch>`. See [Cloudflare Pages](../../docs/deployment.md#cloudflare-pages).
 

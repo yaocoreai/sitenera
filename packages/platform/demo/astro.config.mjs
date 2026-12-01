@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve, sep } from "node:path";
+import { pathToFileURL } from "node:url";
 import { defineConfig } from "astro/config";
 import { isRunnableDevEnvironment } from "vite";
 import react from "@astrojs/react";
@@ -13,6 +14,8 @@ const workspace = resolve(import.meta.dirname, "../../..");
 const platform = resolve(import.meta.dirname, "..");
 const theme = resolveDemoThemeDirectory(resolve(workspace, "packages"), process.env.THEME_DIR);
 const mocks = resolve(theme.directory, "mocks");
+const mockRouteFile = resolve(mocks, "routes.mjs");
+const mockRoutes = existsSync(mockRouteFile) ? (await import(pathToFileURL(mockRouteFile).href)).default : [];
 const sections = resolve(theme.directory, "sections");
 const templates = resolve(theme.directory, "templates");
 const themeCatalog = resolve(platform, "theme/catalog.ts");
@@ -35,6 +38,9 @@ const demoRoutes = {
       const dev = command === "dev";
       injectRoute({ pattern: "/[...path]", entrypoint: `./src/routes/${dev ? "dev-page" : "static-page"}.astro` });
       injectRoute({ pattern: "/assets/[...file]", entrypoint: `./src/routes/${dev ? "dev-asset" : "static-asset"}.ts` });
+      for (const { pattern, entrypoint } of mockRoutes) {
+        injectRoute({ pattern, entrypoint: resolve(mocks, entrypoint) });
+      }
       if (dev) {
         injectRoute({ pattern: "/_demo", entrypoint: "./src/routes/workbench.astro" });
         injectRoute({ pattern: "/_preview_", entrypoint: "./src/routes/section.astro" });
@@ -104,6 +110,7 @@ export default defineConfig({
   output: "static",
   base: "/",
   site: process.env.DEMO_SITE,
+  publicDir: resolve(theme.directory, "public"),
   outDir: resolve(workspace, "deploy/demo"),
   integrations: [react(), demoRoutes],
   server: { host: "127.0.0.1", port: 4321 },

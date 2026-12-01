@@ -1,0 +1,10 @@
+---
+import type { PagePayload } from "@platform/theme/payload.ts";
+import RenderSlot from "@platform/theme/render-slot.astro";
+import Layout from "../../layout/render.astro";
+
+const { payload } = Astro.props as { payload: PagePayload };
+---
+<Layout payload={payload}>
+  <RenderSlot payload={payload} scope="page" name="page.main" />
+</Layout>

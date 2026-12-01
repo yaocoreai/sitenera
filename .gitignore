@@ -2,6 +2,7 @@
 *.tsbuildinfo
 /dist/
 /deploy/demo/
+/deploy/theme-mocks/
 /deploy/operation/
 /deploy/.demo-build-*/
 /deploy/.demo-publish/

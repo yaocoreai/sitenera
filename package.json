@@ -42,6 +42,7 @@
     "build:worker:container": "node apps/sitenera/scripts/worker/bundle.mjs container",
     "build:demo": "node packages/platform/demo/build.mjs",
     "build:pages": "node scripts/theme-pages.mjs build",
+    "preview:pages": "node scripts/theme-pages.mjs preview",
     "deploy:pages": "node scripts/theme-pages.mjs deploy",
     "build:operation": "node apps/sitenera/scripts/operation/build.mjs",
     "start": "npm run start:standalone",
