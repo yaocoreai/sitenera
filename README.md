@@ -35,7 +35,7 @@ The development suite applies migrations to its local SQLite database and starts
 
 ## Documentation
 
-The [repository reference](docs/README.md) records implementation details for developers and agents.
+The [product website source](packages/theme-sitenera/README.md) includes user guides in English and Simplified Chinese. The [repository reference](docs/README.md) records implementation details for developers and agents.
 
 - [Architecture](docs/architecture.md)
 - [Admin UI](docs/admin-ui.md)

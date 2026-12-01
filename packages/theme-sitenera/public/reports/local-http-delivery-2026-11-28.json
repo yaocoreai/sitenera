@@ -1,0 +1,1137 @@
+{
+  "date": "2026-11-28",
+  "environment": {
+    "network": "Same Docker Desktop Linux ARM64 bridge network",
+    "wordpress": "WordPress 7.1.5 + Elementor 4.4.2 + Polylang 3.9.2, Nginx 1.29.7 full-page HIT",
+    "sitenera": "Sitenera static document implementation, workerd 2026-10-12 with Miniflare R2, worker memory HIT",
+    "client": "Single Node HTTP sampling container per round, keep-alive, alternating target order, identity encoding"
+  },
+  "fixture": {
+    "bytes": 80895,
+    "sha256": "61b310b8868c5ec974461c5984b688ffdd4806818452ef7601c0ae6ee0aa6dcf"
+  },
+  "summary": {
+    "wordpress": {
+      "samples": 90,
+      "ttfbMs": {
+        "median": 1.6755000000000848,
+        "p95NearestRank": 14.182458000000224
+      },
+      "totalMs": {
+        "median": 2.464166499999891,
+        "p95NearestRank": 21.49725000000035
+      }
+    },
+    "sitenera": {
+      "samples": 90,
+      "ttfbMs": {
+        "median": 3.588104500000057,
+        "p95NearestRank": 28.93950000000001
+      },
+      "totalMs": {
+        "median": 4.857854000000003,
+        "p95NearestRank": 39.82104200000049
+      }
+    }
+  },
+  "rounds": [
+    {
+      "wordpress": [
+        {
+          "ttfbMs": 5.964249999999993,
+          "totalMs": 7.377208999999311,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.844625000000633,
+          "totalMs": 2.6274160000002666,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.3252080000002024,
+          "totalMs": 1.8330830000004426,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.0162499999996726,
+          "totalMs": 1.420415999999932,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.8722920000000158,
+          "totalMs": 1.910584000000199,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.4789169999994556,
+          "totalMs": 1.7917919999999867,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 3.981249999999818,
+          "totalMs": 7.442916999999397,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.1590829999995549,
+          "totalMs": 1.4747079999997368,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.40625,
+          "totalMs": 0.7398339999999735,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.957459000000199,
+          "totalMs": 2.6686250000002474,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.8671669999994265,
+          "totalMs": 3.2400419999994483,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 6.869999999999891,
+          "totalMs": 7.215791999999965,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 8.1709579999997,
+          "totalMs": 8.464582999999948,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.4627080000000205,
+          "totalMs": 2.7438750000001164,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 14.182458000000224,
+          "totalMs": 21.49725000000035,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 6.9809159999995245,
+          "totalMs": 8.694999999999709,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.425083000000086,
+          "totalMs": 2.7277500000000146,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 27.670541000000412,
+          "totalMs": 28.191291000000092,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 6.891875000000255,
+          "totalMs": 8.042292000000089,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 18.843457999999373,
+          "totalMs": 40.33741599999939,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 134.9347090000001,
+          "totalMs": 137.8531670000002,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 15.821667000000161,
+          "totalMs": 16.09112499999992,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.0362919999997757,
+          "totalMs": 2.5817499999993743,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.397541999999703,
+          "totalMs": 1.98174999999992,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.7603330000001733,
+          "totalMs": 1.018833000000086,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.8039170000001832,
+          "totalMs": 3.82220899999993,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.9859580000002097,
+          "totalMs": 2.5484999999998763,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.2693749999998545,
+          "totalMs": 1.5638330000001588,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.1880419999997684,
+          "totalMs": 1.4787919999998849,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.6408329999994749,
+          "totalMs": 1.9367499999998472,
+          "bytes": 80895,
+          "source": "HIT"
+        }
+      ],
+      "sitenera": [
+        {
+          "ttfbMs": 1.9474170000003141,
+          "totalMs": 3.3817920000001322,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.8094999999993888,
+          "totalMs": 2.3548749999999927,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.1757920000000013,
+          "totalMs": 6.508832999999868,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.341625000000022,
+          "totalMs": 4.18133299999954,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.0505419999999503,
+          "totalMs": 3.5908330000002024,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 11.09545800000069,
+          "totalMs": 14.336542000000009,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 10.558915999999954,
+          "totalMs": 10.949915999999575,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.5241249999999127,
+          "totalMs": 2.05199999999968,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.801832999999533,
+          "totalMs": 2.4710409999997864,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.5824579999998605,
+          "totalMs": 3.1840000000001965,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.5302920000003724,
+          "totalMs": 9.708834000000024,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 7.839791999999761,
+          "totalMs": 9.030042000000321,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.6081659999999829,
+          "totalMs": 2.1289160000005722,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 7.003125000000182,
+          "totalMs": 7.540417000000161,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 37.53429200000028,
+          "totalMs": 39.82104200000049,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 5.762624999999389,
+          "totalMs": 6.330332999999882,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 31.84020899999996,
+          "totalMs": 37.448208999999224,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 185.23675000000003,
+          "totalMs": 231.1834170000002,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 7.32183299999997,
+          "totalMs": 13.445999999999913,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 6.6460839999999735,
+          "totalMs": 7.43958400000065,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 26.641249999999673,
+          "totalMs": 78.98933299999953,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 12.853833000000122,
+          "totalMs": 16.872041000000536,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 7.767834000000221,
+          "totalMs": 9.83008400000017,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 15.615458999999646,
+          "totalMs": 16.087999999999738,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 4.2878749999999854,
+          "totalMs": 4.983874999999898,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.3788750000003347,
+          "totalMs": 4.579791000000114,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 10.664999999999964,
+          "totalMs": 10.944416000000274,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 7.460541999999805,
+          "totalMs": 8.696791999999732,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 4.014374999999745,
+          "totalMs": 8.167124999999942,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.2695420000000013,
+          "totalMs": 3.8419590000003154,
+          "bytes": 80895,
+          "source": "MEMORY"
+        }
+      ]
+    },
+    {
+      "wordpress": [
+        {
+          "ttfbMs": 3.6115420000000995,
+          "totalMs": 4.253958999999895,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.2566249999999854,
+          "totalMs": 2.083708000000115,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.9432079999999132,
+          "totalMs": 1.8201670000000831,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.6571250000001783,
+          "totalMs": 2.9362089999999625,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 5.0915829999999005,
+          "totalMs": 5.463874999999916,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 6.065500000000156,
+          "totalMs": 7.532750000000078,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.7811249999999745,
+          "totalMs": 3.007957999999917,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.1534999999998945,
+          "totalMs": 1.5045829999999114,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 8.09070799999995,
+          "totalMs": 33.56625000000008,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.9715419999999995,
+          "totalMs": 2.2006669999998394,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.018916999999874,
+          "totalMs": 4.997542000000067,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.9798749999999927,
+          "totalMs": 2.299874999999929,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.7091660000000957,
+          "totalMs": 3.0811250000001564,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.18224999999984,
+          "totalMs": 1.5766669999998157,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 3.314040999999861,
+          "totalMs": 3.758540999999923,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.5267080000000988,
+          "totalMs": 3.123458000000028,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.1808750000000146,
+          "totalMs": 2.267333000000008,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 4.7472080000000005,
+          "totalMs": 5.517374999999902,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.5022080000001097,
+          "totalMs": 3.10029099999997,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 3.998666999999841,
+          "totalMs": 5.923499999999876,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.7355830000001333,
+          "totalMs": 4.647832999999991,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.0854999999999109,
+          "totalMs": 1.616249999999809,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 3.163875000000189,
+          "totalMs": 3.598084000000199,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.5734999999999673,
+          "totalMs": 3.832791000000043,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.3320410000001175,
+          "totalMs": 1.6839580000000751,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.0988749999999072,
+          "totalMs": 2.4666249999997945,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.639458000000104,
+          "totalMs": 6.602167000000009,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.6150420000001304,
+          "totalMs": 0.8462919999999485,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.4958750000000691,
+          "totalMs": 1.8585000000000491,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 4.052541000000019,
+          "totalMs": 7.5750000000000455,
+          "bytes": 80895,
+          "source": "HIT"
+        }
+      ],
+      "sitenera": [
+        {
+          "ttfbMs": 14.164875000000166,
+          "totalMs": 21.052374999999984,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 12.088500000000067,
+          "totalMs": 12.90383399999996,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.9387910000000375,
+          "totalMs": 7.262583000000177,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 5.491958000000068,
+          "totalMs": 5.967000000000098,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 4.4025420000000395,
+          "totalMs": 6.14970900000003,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.7468750000000455,
+          "totalMs": 2.349375000000009,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.7889169999998558,
+          "totalMs": 2.2113339999998516,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.897375000000011,
+          "totalMs": 4.543875000000071,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 94.72233400000005,
+          "totalMs": 109.87812600000007,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 20.01758400000017,
+          "totalMs": 44.41862500000002,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 5.823959000000059,
+          "totalMs": 6.57549999999992,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 5.188457999999855,
+          "totalMs": 5.735124999999925,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 5.0190000000000055,
+          "totalMs": 5.616958999999952,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.6362500000000182,
+          "totalMs": 2.3465830000000096,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.5222499999999854,
+          "totalMs": 5.032041999999819,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.8189589999999498,
+          "totalMs": 3.967999999999847,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 4.063916999999947,
+          "totalMs": 4.803625000000011,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 4.265457999999853,
+          "totalMs": 7.458499999999958,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 5.290915999999925,
+          "totalMs": 6.339790999999877,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.236541999999872,
+          "totalMs": 4.330541999999923,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 11.772834000000103,
+          "totalMs": 14.895958999999948,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.249416999999994,
+          "totalMs": 3.6635000000001128,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 4.206084000000146,
+          "totalMs": 4.735084000000143,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 5.0711250000001655,
+          "totalMs": 5.61483300000009,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 4.583250000000135,
+          "totalMs": 5.072834000000057,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.3786250000000564,
+          "totalMs": 3.6641250000000127,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.6339170000001104,
+          "totalMs": 3.9786249999999654,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 6.396792000000005,
+          "totalMs": 6.882000000000062,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 7.705625000000055,
+          "totalMs": 8.259000000000015,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 8.733124999999973,
+          "totalMs": 9.220332999999982,
+          "bytes": 80895,
+          "source": "MEMORY"
+        }
+      ]
+    },
+    {
+      "wordpress": [
+        {
+          "ttfbMs": 1.2793330000000083,
+          "totalMs": 1.6040830000000028,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 4.233832999999976,
+          "totalMs": 5.092291999999986,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.9607919999999979,
+          "totalMs": 2.2796669999999892,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.0348339999999894,
+          "totalMs": 1.2868749999999807,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.65029100000001,
+          "totalMs": 1.853207999999995,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.2432079999999814,
+          "totalMs": 1.728666000000004,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.219832999999994,
+          "totalMs": 2.4617079999999874,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.8782919999999876,
+          "totalMs": 3.246332999999993,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.8403749999999945,
+          "totalMs": 1.1284159999999872,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.4576249999999789,
+          "totalMs": 1.8124589999999898,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 3.986541999999986,
+          "totalMs": 4.855209000000002,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.4290829999999914,
+          "totalMs": 1.675832999999983,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.1637920000000008,
+          "totalMs": 1.5344169999999906,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.9685830000000237,
+          "totalMs": 1.1875830000000178,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.2547500000000014,
+          "totalMs": 1.494875000000036,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.767832999999996,
+          "totalMs": 3.1528749999999945,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.061125000000004,
+          "totalMs": 1.4398330000000215,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 3.118791999999985,
+          "totalMs": 4.598957999999982,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.9533329999999864,
+          "totalMs": 1.4284999999999854,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.1574580000000196,
+          "totalMs": 1.522166000000027,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.311458000000016,
+          "totalMs": 1.5313750000000255,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 2.0718330000000265,
+          "totalMs": 2.6105420000000095,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.9716670000000249,
+          "totalMs": 2.2918339999999944,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 0.6599999999999682,
+          "totalMs": 0.9761249999999677,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 6.164541999999983,
+          "totalMs": 6.404917000000012,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.6938749999999914,
+          "totalMs": 2.0573329999999714,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.0967919999999935,
+          "totalMs": 1.2846669999999563,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.5313750000000255,
+          "totalMs": 1.7858750000000327,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.0047500000000014,
+          "totalMs": 1.285209000000009,
+          "bytes": 80895,
+          "source": "HIT"
+        },
+        {
+          "ttfbMs": 1.849540999999988,
+          "totalMs": 2.0672500000000014,
+          "bytes": 80895,
+          "source": "HIT"
+        }
+      ],
+      "sitenera": [
+        {
+          "ttfbMs": 1.749291999999997,
+          "totalMs": 2.1787499999999795,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.6882920000000183,
+          "totalMs": 3.4494580000000212,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.8394169999999974,
+          "totalMs": 2.785624999999982,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.918834000000004,
+          "totalMs": 2.8987089999999966,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.519207999999992,
+          "totalMs": 2.364292000000006,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.5422920000000033,
+          "totalMs": 4.248792000000009,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.8793330000000026,
+          "totalMs": 2.3456669999999917,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.730917000000005,
+          "totalMs": 4.295874999999995,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.8480829999999742,
+          "totalMs": 2.885957999999988,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 4.4817090000000235,
+          "totalMs": 4.888792000000024,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.219707999999997,
+          "totalMs": 4.333749999999981,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.5534159999999986,
+          "totalMs": 2.760707999999994,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.171208000000007,
+          "totalMs": 5.413917000000026,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.1473340000000007,
+          "totalMs": 5.300416999999982,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.8553750000000377,
+          "totalMs": 2.301667000000009,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.8934999999999604,
+          "totalMs": 4.826915999999983,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 4.4245840000000385,
+          "totalMs": 5.698167000000012,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.0213749999999777,
+          "totalMs": 3.3315000000000055,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.8630420000000072,
+          "totalMs": 2.356124999999963,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.156583000000012,
+          "totalMs": 1.6660830000000146,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.9492909999999597,
+          "totalMs": 2.4324159999999893,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.471417000000031,
+          "totalMs": 3.545792000000006,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.7304579999999987,
+          "totalMs": 2.073791999999969,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 1.8425829999999905,
+          "totalMs": 2.460958000000005,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.8092909999999733,
+          "totalMs": 3.244665999999995,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.3086250000000064,
+          "totalMs": 2.6605410000000234,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 2.862082999999984,
+          "totalMs": 3.840040999999985,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 4.6749169999999935,
+          "totalMs": 5.749959000000047,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 3.275874999999985,
+          "totalMs": 3.630875000000003,
+          "bytes": 80895,
+          "source": "MEMORY"
+        },
+        {
+          "ttfbMs": 28.93950000000001,
+          "totalMs": 30.986542000000043,
+          "bytes": 80895,
+          "source": "MEMORY"
+        }
+      ]
+    }
+  ]
+}

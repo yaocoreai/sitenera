@@ -1,0 +1,80 @@
+{
+  "wordpress": {
+    "identity": 80895,
+    "gzip": 14865
+  },
+  "sitenera": [
+    {
+      "memory": false,
+      "representation": "identity",
+      "requestNumber": 1,
+      "bytes": 80895,
+      "source": "MISS",
+      "r2Reads": 2,
+      "edgeOpens": 1
+    },
+    {
+      "memory": false,
+      "representation": "identity",
+      "requestNumber": 2,
+      "bytes": 80895,
+      "source": "MISS",
+      "r2Reads": 2,
+      "edgeOpens": 1
+    },
+    {
+      "memory": false,
+      "representation": "gzip",
+      "requestNumber": 1,
+      "bytes": 14945,
+      "source": "MISS",
+      "r2Reads": 2,
+      "edgeOpens": 1
+    },
+    {
+      "memory": false,
+      "representation": "gzip",
+      "requestNumber": 2,
+      "bytes": 14945,
+      "source": "MISS",
+      "r2Reads": 2,
+      "edgeOpens": 1
+    },
+    {
+      "memory": true,
+      "representation": "identity",
+      "requestNumber": 1,
+      "bytes": 80895,
+      "source": "MISS",
+      "r2Reads": 2,
+      "edgeOpens": 1
+    },
+    {
+      "memory": true,
+      "representation": "identity",
+      "requestNumber": 2,
+      "bytes": 80895,
+      "source": "MEMORY",
+      "r2Reads": 0,
+      "edgeOpens": 0
+    },
+    {
+      "memory": true,
+      "representation": "gzip",
+      "requestNumber": 1,
+      "bytes": 14945,
+      "source": "MISS",
+      "r2Reads": 2,
+      "edgeOpens": 1
+    },
+    {
+      "memory": true,
+      "representation": "gzip",
+      "requestNumber": 2,
+      "bytes": 14945,
+      "source": "MEMORY",
+      "r2Reads": 0,
+      "edgeOpens": 0
+    }
+  ]
+}

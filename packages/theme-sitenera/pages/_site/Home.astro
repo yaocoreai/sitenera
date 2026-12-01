@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import Shell from "./Shell.astro";
+import { copy, readerPaths, repository, url, type Locale } from "./content";
+import modules from "./modules.webp";
+const { locale } = Astro.props as { locale: Locale };
+const t = copy[locale];
+---
+<Shell locale={locale} title={locale === "zh" ? "企业官网与资讯站开源 CMS" : "Open-source CMS for company websites and publications"} description={t.intro}>
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="badge">{t.badge}</p>
+      <h1>{t.headline[0]}<br /><em>{t.headline[1]}</em></h1>
+      <p class="lede">{t.intro}</p>
+      <div class="actions">
+        <a class="button primary" href={url(locale, "docs/quickstart")}>{t.start} <span aria-hidden="true">→</span></a>
+        <a class="button" href={repository}>{t.source} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <Image src={modules} alt="" widths={[400, 640, 800]} sizes="(max-width: 760px) 90vw, 41vw" priority />
+    </div>
+  </section>
+  <nav class="use-cases" aria-label={t.useCasesLabel}>
+    <div class="wrap">
+      {t.useCases.map(([label, slug]) => (
+        <a href={url(locale, "docs/" + slug)}>{label} <span aria-hidden="true">↗</span></a>
+      ))}
+    </div>
+  </nav>
+  <section class="wrap features">
+    <h2>{t.featureTitle}</h2>
+    <div class="feature-grid">
+      {t.features.map(([label, title, description, slug, linkLabel]) => (
+        <article>
+          <p class="eyebrow">{label}</p>
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <a href={url(locale, "docs/" + slug)}>{linkLabel} <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="workflow" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <h2 id="workflow-title">{t.workflowTitle}</h2>
+      <ol>
+        {t.workflow.map(([title, description, slug]) => (
+          <li>
+            <h3><a href={url(locale, "docs/" + slug)}>{title} <span aria-hidden="true">↗</span></a></h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ol>
+      <nav class="workflow-guides" aria-label={t.readerLinks}>
+        <strong>{t.readerLinks}</strong>
+        {readerPaths.map(({ id }, index) => (
+          <a href={url(locale, "docs") + "#" + id}>{t.readerPaths[index][0]} <span aria-hidden="true">↗</span></a>
+        ))}
+      </nav>
+    </div>
+  </section>
+  <section class="wrap questions" aria-labelledby="questions-title">
+    <h2 id="questions-title">{t.faqTitle}</h2>
+    <div>
+      {t.questions.map(([question, answer, slug, label]) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer} <a href={url(locale, "docs/" + slug)}>{label} <span aria-hidden="true">↗</span></a></p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <section class="deployment">
+    <div class="wrap deployment-inner">
+      <div><h2>{t.deploy}</h2><p>{t.deployText}</p></div>
+      <a class="button" href={url(locale, "docs/deployment")}>{t.docs} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Shell>

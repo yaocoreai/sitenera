@@ -83,6 +83,3 @@ __pycache__/*
 # Local environment files
 /.env.*
 !/.env.*.example
-
-# Local product website
-/packages/theme-sitenera/

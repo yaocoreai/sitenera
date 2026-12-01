@@ -1,0 +1,667 @@
+{
+  "date": "2026-11-29",
+  "nginxMixedCache": {
+    "concurrency": 254,
+    "windows": 16,
+    "sizes": {
+      "large": {
+        "bytes": 40080,
+        "sha256": "94f309ecdc9df668b6ede455145dc3ae045416dee29c35643c55f4cc7e36e49c"
+      },
+      "small": {
+        "bytes": 14811,
+        "sha256": "5a035e391abae6452aa1652e3e89281030259eaa9b7ce5258079c1459964d497"
+      }
+    },
+    "rows": [
+      {
+        "variant": "wp-small",
+        "count": 4064,
+        "p50": 194,
+        "p95": 1193.8,
+        "totalP50": 209.7,
+        "totalP95": 1194.6,
+        "allHits": true
+      },
+      {
+        "variant": "st-large",
+        "count": 4064,
+        "p50": 158.2,
+        "p95": 1081.5,
+        "totalP50": 257.5,
+        "totalP95": 1173.1,
+        "allHits": true
+      },
+      {
+        "variant": "st-small",
+        "count": 4064,
+        "p50": 195.4,
+        "p95": 1183.6,
+        "totalP50": 208.9,
+        "totalP95": 1183.6,
+        "allHits": true
+      },
+      {
+        "variant": "wp-large",
+        "count": 4064,
+        "p50": 149.5,
+        "p95": 1068.7,
+        "totalP50": 253.2,
+        "totalP95": 1164,
+        "allHits": true
+      }
+    ]
+  },
+  "dynamicOverload": [
+    {
+      "concurrency": 32,
+      "wp": {
+        "total": 64,
+        "complete": 25,
+        "timeout": 39,
+        "http_503": 0,
+        "recovery_complete": 0
+      },
+      "sitenera": {
+        "total": 64,
+        "complete": 20,
+        "timeout": 1,
+        "http_503": 43,
+        "recovery_complete": 2
+      }
+    },
+    {
+      "concurrency": 128,
+      "wp": {
+        "total": 256,
+        "complete": 14,
+        "timeout": 242,
+        "http_503": 0,
+        "recovery_complete": 0
+      },
+      "sitenera": {
+        "total": 256,
+        "complete": 19,
+        "timeout": 4,
+        "http_503": 233,
+        "recovery_complete": 2
+      }
+    }
+  ],
+  "processColdStart": [
+    {
+      "target": "wp",
+      "readyMs": 925.3,
+      "firstDynamicTtfbMs": 6353.2
+    },
+    {
+      "target": "sit",
+      "readyMs": 8379.7,
+      "firstDynamicTtfbMs": 41194.1
+    },
+    {
+      "target": "sit",
+      "readyMs": 7339.0,
+      "firstDynamicTtfbMs": 3942.7
+    },
+    {
+      "target": "wp",
+      "readyMs": 1456.7,
+      "firstDynamicTtfbMs": 4261.6
+    }
+  ],
+  "lowRateReplicaFailure": [
+    {
+      "target": "wp",
+      "requestsPerSecond": 0.2,
+      "sent": 18,
+      "passed": 18,
+      "firstCompletedAfterKillMs": 7413.2,
+      "killToReplacementLivePageMs": 39696.7
+    },
+    {
+      "target": "sit",
+      "requestsPerSecond": 0.2,
+      "sent": 14,
+      "passed": 14,
+      "firstCompletedAfterKillMs": 4935.7,
+      "killToReplacementLivePageMs": 20656.4
+    }
+  ],
+  "nodeRouteChecks": [
+    {
+      "name": "home-cold",
+      "status": 200,
+      "sql": 53,
+      "redis": 66,
+      "staticSource": null,
+      "bytes": 240207
+    },
+    {
+      "name": "home-ssr-warm",
+      "status": 200,
+      "sql": 11,
+      "redis": 18,
+      "staticSource": null,
+      "bytes": 240207
+    },
+    {
+      "name": "home-repeat",
+      "status": 200,
+      "sql": 0,
+      "redis": 1,
+      "staticSource": null,
+      "bytes": 240207
+    },
+    {
+      "name": "collection-page-1",
+      "status": 200,
+      "sql": 35,
+      "redis": 46,
+      "staticSource": null,
+      "bytes": 191463
+    },
+    {
+      "name": "collection-page-2",
+      "status": 200,
+      "sql": 37,
+      "redis": 52,
+      "staticSource": null,
+      "bytes": 191950
+    },
+    {
+      "name": "home-draft-preview",
+      "status": 200,
+      "sql": 31,
+      "redis": 36,
+      "staticSource": null,
+      "bytes": 247722
+    },
+    {
+      "name": "home-after-draft",
+      "status": 200,
+      "sql": 0,
+      "redis": 1,
+      "staticSource": null,
+      "bytes": 240207
+    },
+    {
+      "name": "home-static",
+      "status": 200,
+      "sql": 0,
+      "redis": 0,
+      "staticSource": "FILE",
+      "bytes": 257104
+    },
+    {
+      "name": "home-ssr-after-publication",
+      "status": 200,
+      "sql": 15,
+      "redis": 20,
+      "staticSource": null,
+      "bytes": 246411
+    }
+  ],
+  "nodeStaticBurst": {
+    "defaultRenderLimit": 1,
+    "processes": 1,
+    "concurrency": 32,
+    "passed": 32,
+    "source": "FILE"
+  },
+  "publicCloudflareProbe": {
+    "route": "/ja-jp",
+    "pop": "SJC",
+    "reusedConnectionSamples": 5,
+    "ttfbMsRange": [
+      222,
+      247
+    ],
+    "ttfbMsMedian": 233,
+    "edgeCache": "HIT",
+    "staticDocumentHeader": null
+  },
+  "repositoryRegression": {
+    "tests": 2574,
+    "passed": 2555,
+    "failed": 0,
+    "skipped": 19
+  },
+  "dynamicRequestLadder": {
+    "workersPerBackend": 2,
+    "cpuPerBackend": 2,
+    "memoryMiBPerBackend": 768,
+    "socketTimeoutSeconds": 15,
+    "rows": [
+      {
+        "concurrency": 1,
+        "target": "wp",
+        "waves": 3,
+        "requests": 3,
+        "completed": 3,
+        "timeouts": 0,
+        "ttfbP50Ms": 5562.3,
+        "ttfbP95Ms": 8413.5
+      },
+      {
+        "concurrency": 1,
+        "target": "sit",
+        "waves": 3,
+        "requests": 3,
+        "completed": 3,
+        "timeouts": 0,
+        "ttfbP50Ms": 3810.9,
+        "ttfbP95Ms": 8482.9
+      },
+      {
+        "concurrency": 2,
+        "target": "wp",
+        "waves": 3,
+        "requests": 6,
+        "completed": 6,
+        "timeouts": 0,
+        "ttfbP50Ms": 3144.7,
+        "ttfbP95Ms": 6812.9
+      },
+      {
+        "concurrency": 2,
+        "target": "sit",
+        "waves": 3,
+        "requests": 6,
+        "completed": 6,
+        "timeouts": 0,
+        "ttfbP50Ms": 2498.8,
+        "ttfbP95Ms": 5638.3
+      },
+      {
+        "concurrency": 4,
+        "target": "wp",
+        "waves": 3,
+        "requests": 12,
+        "completed": 12,
+        "timeouts": 0,
+        "ttfbP50Ms": 4414.7,
+        "ttfbP95Ms": 9830.6
+      },
+      {
+        "concurrency": 4,
+        "target": "sit",
+        "waves": 3,
+        "requests": 12,
+        "completed": 12,
+        "timeouts": 0,
+        "ttfbP50Ms": 6460.1,
+        "ttfbP95Ms": 9028.5
+      },
+      {
+        "concurrency": 8,
+        "target": "wp",
+        "waves": 1,
+        "requests": 8,
+        "completed": 6,
+        "timeouts": 2,
+        "ttfbP50Ms": 7539.0,
+        "ttfbP95Ms": 14260.3
+      },
+      {
+        "concurrency": 8,
+        "target": "sit",
+        "waves": 1,
+        "requests": 8,
+        "completed": 8,
+        "timeouts": 0,
+        "ttfbP50Ms": 11631.5,
+        "ttfbP95Ms": 13364.7
+      },
+      {
+        "concurrency": 16,
+        "target": "wp",
+        "waves": 1,
+        "requests": 16,
+        "completed": 8,
+        "timeouts": 8,
+        "ttfbP50Ms": 8963.1,
+        "ttfbP95Ms": 13325.9
+      },
+      {
+        "concurrency": 16,
+        "target": "sit",
+        "waves": 1,
+        "requests": 16,
+        "completed": 8,
+        "timeouts": 8,
+        "ttfbP50Ms": 13033.5,
+        "ttfbP95Ms": 14345.0
+      },
+      {
+        "concurrency": 32,
+        "target": "wp",
+        "waves": 1,
+        "requests": 32,
+        "completed": 4,
+        "timeouts": 28,
+        "ttfbP50Ms": 9903.6,
+        "ttfbP95Ms": 14115.5
+      },
+      {
+        "concurrency": 32,
+        "target": "sit",
+        "waves": 1,
+        "requests": 32,
+        "completed": 0,
+        "timeouts": 32,
+        "ttfbP50Ms": null,
+        "ttfbP95Ms": null
+      },
+      {
+        "concurrency": 64,
+        "target": "wp",
+        "waves": 1,
+        "requests": 64,
+        "completed": 5,
+        "timeouts": 59,
+        "ttfbP50Ms": 8103.3,
+        "ttfbP95Ms": 13984.2
+      },
+      {
+        "concurrency": 64,
+        "target": "sit",
+        "waves": 1,
+        "requests": 64,
+        "completed": 1,
+        "timeouts": 63,
+        "ttfbP50Ms": 14565.8,
+        "ttfbP95Ms": 14565.8
+      },
+      {
+        "concurrency": 128,
+        "target": "wp",
+        "waves": 1,
+        "requests": 128,
+        "completed": 4,
+        "timeouts": 124,
+        "ttfbP50Ms": 7666.3,
+        "ttfbP95Ms": 11058.2
+      },
+      {
+        "concurrency": 128,
+        "target": "sit",
+        "waves": 1,
+        "requests": 128,
+        "completed": 0,
+        "timeouts": 128,
+        "ttfbP50Ms": null,
+        "ttfbP95Ms": null
+      },
+      {
+        "concurrency": 254,
+        "target": "wp",
+        "waves": 1,
+        "requests": 254,
+        "completed": 4,
+        "timeouts": 250,
+        "ttfbP50Ms": 9586.8,
+        "ttfbP95Ms": 12394.3
+      },
+      {
+        "concurrency": 254,
+        "target": "sit",
+        "waves": 1,
+        "requests": 254,
+        "completed": 4,
+        "timeouts": 250,
+        "ttfbP50Ms": 8789.0,
+        "ttfbP95Ms": 14801.9
+      }
+    ]
+  },
+  "dynamicProcessComparison": {
+    "phpFpmMode": "static",
+    "nodeQuota": "evenly divided between containers",
+    "cpuPerBackend": 2,
+    "memoryMiBPerBackend": 768,
+    "socketTimeoutSeconds": 30,
+    "rows": [
+      {
+        "concurrency": 4,
+        "processes": 1,
+        "target": "sit",
+        "requests": 4,
+        "completed": 4,
+        "timeouts": 0,
+        "ttfbP50Ms": 15933.3,
+        "ttfbP95Ms": 18363.0
+      },
+      {
+        "concurrency": 4,
+        "processes": 1,
+        "target": "wp",
+        "requests": 4,
+        "completed": 4,
+        "timeouts": 0,
+        "ttfbP50Ms": 10414.8,
+        "ttfbP95Ms": 17414.4
+      },
+      {
+        "concurrency": 4,
+        "processes": 2,
+        "target": "sit",
+        "requests": 4,
+        "completed": 4,
+        "timeouts": 0,
+        "ttfbP50Ms": 5704.6,
+        "ttfbP95Ms": 6738.9
+      },
+      {
+        "concurrency": 4,
+        "processes": 2,
+        "target": "wp",
+        "requests": 4,
+        "completed": 4,
+        "timeouts": 0,
+        "ttfbP50Ms": 3953.5,
+        "ttfbP95Ms": 5435.5
+      },
+      {
+        "concurrency": 8,
+        "processes": 1,
+        "target": "sit",
+        "requests": 8,
+        "completed": 7,
+        "timeouts": 1,
+        "ttfbP50Ms": 24531.1,
+        "ttfbP95Ms": 29354.9
+      },
+      {
+        "concurrency": 8,
+        "processes": 1,
+        "target": "wp",
+        "requests": 8,
+        "completed": 4,
+        "timeouts": 4,
+        "ttfbP50Ms": 18943.0,
+        "ttfbP95Ms": 29340.4
+      },
+      {
+        "concurrency": 8,
+        "processes": 2,
+        "target": "sit",
+        "requests": 8,
+        "completed": 8,
+        "timeouts": 0,
+        "ttfbP50Ms": 1208.0,
+        "ttfbP95Ms": 1325.9
+      },
+      {
+        "concurrency": 8,
+        "processes": 2,
+        "target": "wp",
+        "requests": 8,
+        "completed": 8,
+        "timeouts": 0,
+        "ttfbP50Ms": 965.3,
+        "ttfbP95Ms": 1423.9
+      },
+      {
+        "concurrency": 32,
+        "processes": 1,
+        "target": "sit",
+        "requests": 32,
+        "completed": 4,
+        "timeouts": 28,
+        "ttfbP50Ms": 23417.5,
+        "ttfbP95Ms": 27907.2
+      },
+      {
+        "concurrency": 32,
+        "processes": 1,
+        "target": "wp",
+        "requests": 32,
+        "completed": 2,
+        "timeouts": 30,
+        "ttfbP50Ms": 23859.4,
+        "ttfbP95Ms": 26923.1
+      },
+      {
+        "concurrency": 32,
+        "processes": 2,
+        "target": "sit",
+        "requests": 32,
+        "completed": 24,
+        "timeouts": 8,
+        "ttfbP50Ms": 10031.8,
+        "ttfbP95Ms": 29046.7
+      },
+      {
+        "concurrency": 32,
+        "processes": 2,
+        "target": "wp",
+        "requests": 32,
+        "completed": 16,
+        "timeouts": 16,
+        "ttfbP50Ms": 10862.1,
+        "ttfbP95Ms": 29510.2
+      },
+      {
+        "concurrency": 64,
+        "processes": 1,
+        "target": "sit",
+        "requests": 64,
+        "completed": 0,
+        "timeouts": 64,
+        "ttfbP50Ms": null,
+        "ttfbP95Ms": null
+      },
+      {
+        "concurrency": 64,
+        "processes": 1,
+        "target": "wp",
+        "requests": 64,
+        "completed": 0,
+        "timeouts": 64,
+        "ttfbP50Ms": null,
+        "ttfbP95Ms": null
+      },
+      {
+        "concurrency": 64,
+        "processes": 2,
+        "target": "sit",
+        "requests": 64,
+        "completed": 4,
+        "timeouts": 60,
+        "ttfbP50Ms": 26043.5,
+        "ttfbP95Ms": 28717.5
+      },
+      {
+        "concurrency": 64,
+        "processes": 2,
+        "target": "wp",
+        "requests": 64,
+        "completed": 4,
+        "timeouts": 60,
+        "ttfbP50Ms": 20642.7,
+        "ttfbP95Ms": 24013.2
+      },
+      {
+        "concurrency": 128,
+        "processes": 1,
+        "target": "sit",
+        "requests": 128,
+        "completed": 0,
+        "timeouts": 128,
+        "ttfbP50Ms": null,
+        "ttfbP95Ms": null
+      },
+      {
+        "concurrency": 128,
+        "processes": 1,
+        "target": "wp",
+        "requests": 128,
+        "completed": 0,
+        "timeouts": 128,
+        "ttfbP50Ms": null,
+        "ttfbP95Ms": null
+      },
+      {
+        "concurrency": 128,
+        "processes": 2,
+        "target": "sit",
+        "requests": 128,
+        "completed": 0,
+        "timeouts": 128,
+        "ttfbP50Ms": null,
+        "ttfbP95Ms": null
+      },
+      {
+        "concurrency": 128,
+        "processes": 2,
+        "target": "wp",
+        "requests": 128,
+        "completed": 12,
+        "timeouts": 116,
+        "ttfbP50Ms": 17845.2,
+        "ttfbP95Ms": 29432.0
+      },
+      {
+        "concurrency": 256,
+        "processes": 1,
+        "target": "sit",
+        "requests": 256,
+        "completed": 0,
+        "timeouts": 233,
+        "ttfbP50Ms": null,
+        "ttfbP95Ms": null
+      },
+      {
+        "concurrency": 256,
+        "processes": 1,
+        "target": "wp",
+        "requests": 256,
+        "completed": 0,
+        "timeouts": 256,
+        "ttfbP50Ms": null,
+        "ttfbP95Ms": null
+      },
+      {
+        "concurrency": 256,
+        "processes": 2,
+        "target": "sit",
+        "requests": 256,
+        "completed": 0,
+        "timeouts": 224,
+        "ttfbP50Ms": null,
+        "ttfbP95Ms": null
+      },
+      {
+        "concurrency": 256,
+        "processes": 2,
+        "target": "wp",
+        "requests": 256,
+        "completed": 0,
+        "timeouts": 256,
+        "ttfbP50Ms": null,
+        "ttfbP95Ms": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+<script>
+  const sources = document.querySelectorAll<HTMLElement>("pre[data-language=\"mermaid\"] > code, pre > code.language-mermaid");
+  const failureMessage = document.documentElement.lang.startsWith("zh")
+    ? "流程图暂时无法显示，下方是图表源码。"
+    : "The diagram could not be displayed. Its source is shown below.";
+
+  async function renderDiagrams() {
+    const { default: mermaid } = await import("mermaid");
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      suppressErrorRendering: true,
+      theme: "neutral",
+      flowchart: { htmlLabels: false },
+      secure: ["secure", "securityLevel", "startOnLoad", "suppressErrorRendering", "theme", "flowchart"],
+    });
+
+    for (const [index, source] of Array.from(sources).entries()) {
+      try {
+        const { svg } = await mermaid.render(`doc-diagram-${index + 1}`, source.textContent ?? "");
+        const figure = document.createElement("figure");
+        figure.className = "doc-diagram";
+        figure.innerHTML = svg;
+        source.parentElement?.replaceWith(figure);
+      } catch {
+        showFallback(source);
+      }
+    }
+  }
+
+  function showFallback(source: HTMLElement) {
+    const message = document.createElement("p");
+    message.setAttribute("role", "status");
+    message.textContent = failureMessage;
+    source.parentElement?.before(message);
+  }
+
+  if (sources.length) {
+    void renderDiagrams().catch(() => sources.forEach(showFallback));
+  }
+</script>

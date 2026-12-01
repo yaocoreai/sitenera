@@ -91,6 +91,19 @@ Run `npm run build:operation` from the repository root with Node.js, project dep
 
 Build the demo separately with `npm run build:demo` into `deploy/demo/`. Production builds and release packaging exclude Demo and theme mocks and reject marked demo files, including renamed copies. [Theme Demo](theme-demo.md)
 
+### Cloudflare Pages
+
+The product website and bilingual user guides are an independent Astro static site in `packages/theme-sitenera/`. From the repository root, install dependencies with `npm ci`, then build the site or deploy it to an existing Pages Direct Upload project.
+
+```sh
+npm run build:pages -- theme-sitenera
+npm run deploy:pages -- theme-sitenera theme-sitenera main
+```
+
+The commands accept a directory under `packages/` containing a standalone Astro configuration with static output. They write the site to that package's `dist/` and run its `verify.mjs` when present. The deployment arguments identify the package, Pages project, and target branch. Authenticate Wrangler first and use the project's production branch to publish a production deployment.
+
+Set `SITENERA_SITE_URL` to the canonical HTTPS origin when building for a custom domain. The deploy command defaults to the project's `pages.dev` origin. See the [product website README](../packages/theme-sitenera/README.md) for local preview and verification.
+
 ### Cloudflare document cache
 
 `npm run deploy:cloudflare -- --dry-run` validates release inputs. For a real public Worker deployment, set `CLOUDFLARE_DEPLOY_ORIGIN` to the exact HTTPS origin verified in Cloudflare. It must match the first `SERVICE_ORIGINS` entry. Set it on the dry run as well to validate the target. The private Wrangler profile supplies the Worker name and bindings. Worker deployment keeps existing dashboard environment variables and applies explicitly supplied updates.

@@ -1,0 +1,289 @@
+{
+  "date": "2026-11-30",
+  "path": "/ja-jp",
+  "compressionLevels": {
+    "gzip": 6,
+    "br": 5
+  },
+  "browser": {
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 2,
+    "lcpAsset": "november-exhibition-banner.webp",
+    "httpErrors": 0,
+    "note": "Alternating runs on separate loopback origins with pre-rendered HTML for both; from a same-origin blank navigation for the return visit. Observation at load plus 1.2 seconds. Browser transferSize includes headers and encoded response bytes for completed entries. No scrolling or playback."
+  },
+  "metrics": {
+    "cold": {
+      "wp": {
+        "fcp": {
+          "min": 96,
+          "p50": 104,
+          "max": 116
+        },
+        "lcp": {
+          "min": 96,
+          "p50": 104,
+          "max": 116
+        },
+        "load": {
+          "min": 68.70000000111759,
+          "p50": 96.40000000037253,
+          "max": 127.09999999962747
+        },
+        "bytes": {
+          "min": 545503,
+          "p50": 545503,
+          "max": 545504
+        },
+        "bytesAtLoad": {
+          "min": 545203,
+          "p50": 545203,
+          "max": 545204
+        },
+        "loadedImages": {
+          "min": 1,
+          "p50": 1,
+          "max": 1
+        },
+        "samples": 5,
+        "transferByTypeMedian": {
+          "html": 15965,
+          "images": 192988,
+          "video": 167356,
+          "js": 113606,
+          "css": 17768,
+          "fonts": 37820,
+          "other": 0
+        }
+      },
+      "sit": {
+        "fcp": {
+          "min": 104,
+          "p50": 128,
+          "max": 140
+        },
+        "lcp": {
+          "min": 104,
+          "p50": 128,
+          "max": 140
+        },
+        "load": {
+          "min": 77.79999999888241,
+          "p50": 85.09999999962747,
+          "max": 94
+        },
+        "bytes": {
+          "min": 1116616,
+          "p50": 1116616,
+          "max": 1116616
+        },
+        "bytesAtLoad": {
+          "min": 690648,
+          "p50": 1115752,
+          "max": 1115752
+        },
+        "loadedImages": {
+          "min": 21,
+          "p50": 21,
+          "max": 21
+        },
+        "samples": 5,
+        "transferByTypeMedian": {
+          "html": 38415,
+          "images": 943513,
+          "video": 0,
+          "js": 118515,
+          "css": 15873,
+          "fonts": 0,
+          "other": 300
+        }
+      }
+    },
+    "warm": {
+      "wp": {
+        "fcp": {
+          "min": 60,
+          "p50": 68,
+          "max": 80
+        },
+        "lcp": {
+          "min": 60,
+          "p50": 68,
+          "max": 80
+        },
+        "load": {
+          "min": 41.59999999962747,
+          "p50": 43.19999999925494,
+          "max": 47.59999999962747
+        },
+        "bytes": {
+          "min": 167656,
+          "p50": 167656,
+          "max": 167656
+        },
+        "bytesAtLoad": {
+          "min": 167356,
+          "p50": 167356,
+          "max": 167356
+        },
+        "loadedImages": {
+          "min": 1,
+          "p50": 1,
+          "max": 1
+        },
+        "samples": 5,
+        "transferByTypeMedian": {
+          "html": 0,
+          "images": 300,
+          "video": 167356,
+          "js": 0,
+          "css": 0,
+          "fonts": 0,
+          "other": 0
+        }
+      },
+      "sit": {
+        "fcp": {
+          "min": 96,
+          "p50": 108,
+          "max": 112
+        },
+        "lcp": {
+          "min": 96,
+          "p50": 108,
+          "max": 112
+        },
+        "load": {
+          "min": 50.29999999888241,
+          "p50": 56.19999999925494,
+          "max": 58.5
+        },
+        "bytes": {
+          "min": 300,
+          "p50": 300,
+          "max": 300
+        },
+        "bytesAtLoad": {
+          "min": 0,
+          "p50": 300,
+          "max": 300
+        },
+        "loadedImages": {
+          "min": 21,
+          "p50": 21,
+          "max": 21
+        },
+        "samples": 5,
+        "transferByTypeMedian": {
+          "html": 0,
+          "images": 0,
+          "video": 0,
+          "js": 0,
+          "css": 0,
+          "fonts": 0,
+          "other": 300
+        }
+      }
+    }
+  },
+  "html": {
+    "wp": {
+      "compressionBytes": {
+        "raw": 77986,
+        "gzip": 14870,
+        "br": 12961
+      },
+      "htmlCategoriesBytes": {
+        "styleBlocks": 16665,
+        "script": 8279,
+        "classAttributes": 15882,
+        "comments": 157,
+        "remainingMarkupAndText": 37003
+      },
+      "classTokenUses": 669,
+      "distinctClasses": 178,
+      "tags": {
+        "html": 1,
+        "head": 1,
+        "meta": 4,
+        "title": 1,
+        "link": 19,
+        "style": 6,
+        "script": 12,
+        "body": 1,
+        "div": 169,
+        "img": 18,
+        "a": 18,
+        "span": 6,
+        "p": 115,
+        "h1": 1,
+        "h2": 6,
+        "video": 1
+      }
+    },
+    "sit": {
+      "compressionBytes": {
+        "raw": 240206,
+        "gzip": 37550,
+        "br": 31808
+      },
+      "htmlCategoriesBytes": {
+        "styleAttributes": 3453,
+        "script": 22920,
+        "styleBlocks": 49917,
+        "classAttributes": 85846,
+        "svg": 15804,
+        "comments": 16,
+        "remainingMarkupAndText": 62250
+      },
+      "classTokenUses": 4014,
+      "distinctClasses": 316,
+      "tags": {
+        "html": 1,
+        "head": 1,
+        "meta": 17,
+        "script": 22,
+        "title": 1,
+        "link": 7,
+        "style": 15,
+        "body": 1,
+        "div": 439,
+        "span": 318,
+        "svg": 61,
+        "g": 60,
+        "path": 82,
+        "rect": 3,
+        "circle": 5,
+        "a": 210,
+        "details": 1,
+        "summary": 1,
+        "img": 54,
+        "ul": 1,
+        "li": 2,
+        "button": 47,
+        "form": 1,
+        "input": 6,
+        "main": 1,
+        "picture": 5,
+        "source": 11,
+        "yg-scroll-edges": 6,
+        "h1": 1,
+        "h2": 6,
+        "p": 6,
+        "strong": 7,
+        "br": 7,
+        "h3": 5,
+        "video": 1,
+        "dialog": 1,
+        "nav": 1,
+        "fieldset": 1,
+        "label": 5,
+        "astro-island": 1
+      }
+    }
+  }
+}

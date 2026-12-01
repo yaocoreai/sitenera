@@ -1,0 +1,65 @@
+---
+import type { Locale } from "./content";
+
+const { locale } = Astro.props as { locale: Locale };
+const flow = locale === "zh" ? {
+  caption: "一次发布，两条访问路径",
+  publish: "发布时生成",
+  stages: ["编辑保存内容", "后台生成 HTML", "切换公开版本"],
+  visit: "访问时交付",
+  request: "VPS 上的 Nginx 将访客请求转给 Node.js",
+  staticLabel: "已有公开版本",
+  staticAction: "直接返回 SSG HTML",
+  staticDetail: "Node.js 从持久目录读取发布文件。响应头中的 FILE 标识文件交付路径。",
+  dynamicLabel: "编辑预览或首次发布尚无产物",
+  dynamicAction: "由 SSR 托底",
+  recovery: "如果已发布的 HTML 文件暂时无法读取，Node.js 可以回退到 SSR。",
+} : {
+  caption: "One release, two request paths",
+  publish: "Generate at publish time",
+  stages: ["Editor saves content", "Background job generates HTML", "Public release switches"],
+  visit: "Serve at request time",
+  request: "Nginx on the VPS forwards visitor requests to Node.js",
+  staticLabel: "A public release is ready",
+  staticAction: "Return SSG HTML directly",
+  staticDetail: "Node.js reads the published file from persistent storage. The FILE response header value identifies file delivery.",
+  dynamicLabel: "Editor preview or first release pending",
+  dynamicAction: "Fall back to SSR",
+  recovery: "Node.js can fall back to SSR if a published HTML file becomes unreadable.",
+};
+---
+<figure class="delivery-flow">
+  <figcaption>{flow.caption}</figcaption>
+  <div class="lane">
+    <strong>{flow.publish}</strong>
+    <ol>{flow.stages.map((stage) => <li>{stage}</li>)}</ol>
+  </div>
+  <div class="lane">
+    <strong>{flow.visit}</strong>
+    <p class="request">{flow.request}</p>
+    <ul>
+      <li><span>{flow.staticLabel}</span><strong>{flow.staticAction}</strong><p class="static-detail">{flow.staticDetail}</p></li>
+      <li><span>{flow.dynamicLabel}</span><strong>{flow.dynamicAction}</strong></li>
+    </ul>
+  </div>
+  <p class="recovery">{flow.recovery}</p>
+</figure>
+
+<style>
+  .delivery-flow { margin: 24px 0; padding: clamp(14px, 3vw, 24px); background: #e8e1d6; border: var(--line); }
+  figcaption { font-weight: 900; font-size: 1.25rem; margin-bottom: 16px; }
+  .lane + .lane { margin-top: 16px; border-top: var(--line); padding-top: 16px; }
+  ol, ul { display: grid; gap: 8px; padding: 0; margin: 8px 0 0; list-style: none; }
+  ol { grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: publish-step; }
+  ol li, ul li { padding: 8px; border: var(--line); background: var(--paper); }
+  ol li::before { counter-increment: publish-step; content: counter(publish-step) ". "; font-weight: 800; }
+  ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  ul li:first-child { background: var(--orange); }
+  ul strong, ul span { display: block; }
+  .request, .recovery { margin-bottom: 0; }
+  .static-detail { margin: 6px 0 0; font-size: .9rem; }
+  .recovery { color: var(--muted); font-size: .9rem; }
+  @media (max-width: 600px) {
+    ol, ul { grid-template-columns: 1fr; }
+  }
+</style>

@@ -18,4 +18,4 @@ Before deploying to Cloudflare production, verify the Worker bound to the reques
 
 - Reply in the user's current conversation language.
 - Maintain repository documentation for agents in English under `docs/`. Start with `docs/architecture.md` when architecture or routing is relevant, and verify behavior against code.
-- Maintain user-facing documentation in both Simplified Chinese and English. Keep user-facing instructions self-contained.
+- Maintain public website documentation in both Simplified Chinese and English under `packages/theme-sitenera/docs/`. Keep user-facing instructions self-contained on the website.

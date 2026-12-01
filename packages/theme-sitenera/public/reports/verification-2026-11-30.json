@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-30",
+  "scope": "Current checkout, local repository regression. Test outcomes are distinct from browser and server performance measurements.",
+  "full": {
+    "command": "npm test",
+    "tests": 2581,
+    "pass": 2562,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 19,
+    "todo": 0
+  },
+  "focused": {
+    "command": "See the verification guide",
+    "tests": 115,
+    "pass": 115,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "functionalAssertions": {
+    "workerRegionalEdgeFirst": {
+      "r2ReadsOnColdFill": 2,
+      "r2ReadsOnCacheHit": 0,
+      "source": "apps/sitenera/tests/static-document-release.test.ts"
+    },
+    "workerStaticDocumentConfig": {
+      "edgeFirstLifetimeSeconds": 30,
+      "memoryBodyLimitBytes": 393216,
+      "source": "apps/sitenera/src/service/static-document-release.ts"
+    }
+  },
+  "benchmarks": {
+    "currentServer": "/reports/performance-retest-2026-11-30.json",
+    "currentBrowser": "/reports/browser-matched-2026-11-30.json",
+    "archivedNodePaths": "/reports/delivery-retest-2026-11-29.json",
+    "archivedWorkerStorage": "/reports/matched-html-delivery-2026-11-28.json"
+  }
+}

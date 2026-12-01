@@ -1,0 +1,4582 @@
+{
+  "date": "2026-11-30",
+  "route": "/ja-jp",
+  "protocol": {
+    "ladder": [
+      [
+        1,
+        12
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        32,
+        3
+      ],
+      [
+        64,
+        3
+      ],
+      [
+        128,
+        3
+      ],
+      [
+        254,
+        3
+      ]
+    ],
+    "paired": [
+      [
+        254,
+        3
+      ]
+    ],
+    "stateTiers": [
+      [
+        1,
+        3
+      ],
+      [
+        254,
+        3
+      ]
+    ],
+    "deadlineMs": 15000,
+    "pairedAlternatingOrder": true,
+    "route": "Japanese /ja-jp; WordPress uses canonical trailing slash",
+    "protocols": {
+      "ladder": "preconnected HTTP/1.1, no tracking parameter, warm data",
+      "paired": "254 warm requests on preconnected HTTP/1.1 sockets, no tracking parameter",
+      "cold": "flush only isolated cache DB before each test",
+      "save": "actual editor saves followed by new content validation",
+      "static": "prime Nginx first",
+      "process": "stop only backend processes; flush per-stack Redis; start and probe TCP from Nginx; then measure first dynamic response"
+    },
+    "success": "complete HTTP 200 Japanese HTML, and latest anchor after save"
+  },
+  "runtime": {
+    "measurement": "Instrumented copy, with test-only HTML cache bypass for Node; WordPress WP_CACHE is off",
+    "wordpress": "8.4.28 7.1.5",
+    "plugins": "* Plugin Name: Elementor\n * Version: 4.4.2\n * Plugin Name:       Polylang\n * Version:           3.9.2",
+    "fpmWorkers": 2,
+    "node": "v22.22.0",
+    "nodeWorkers": 2,
+    "mysql": "8.4.13",
+    "nodeRenderConcurrency": 1,
+    "nodeRenderQueueSize": 128,
+    "nginx": "nginx version: nginx/1.29.7",
+    "cpuPerBackend": 2,
+    "memoryMiBPerBackend": 768,
+    "redis": "fresh dedicated container, WP db 2, Sitenera db 4",
+    "artifactBootSha256": "a2476ad2edff2d32c9d809953a721f9507a4ef261738089d6baa77c5fd67e01e"
+  },
+  "retainedRuntime": {
+    "measurement": "Instrumented copy, with test-only HTML cache bypass for Node; WordPress WP_CACHE is off",
+    "wordpress": "8.4.28 7.1.5",
+    "plugins": "* Plugin Name: Elementor\n * Version: 4.4.2\n * Plugin Name:       Polylang\n * Version:           3.9.2",
+    "fpmWorkers": 2,
+    "node": "v22.22.0",
+    "nodeWorkers": 2,
+    "mysql": "8.4.13",
+    "nodeRenderConcurrency": 1,
+    "nodeRenderQueueSize": 128,
+    "nginx": "nginx version: nginx/1.29.7",
+    "cpuPerBackend": 2,
+    "memoryMiBPerBackend": 768,
+    "redis": "fresh dedicated container, WP db 2, Sitenera db 4",
+    "artifactBootSha256": "31e14e8cedbb8cb61e56b15dac2c26e17d71b3d5f76654c9fd7dac9bb6f58edb"
+  },
+  "currentScenarios": {
+    "gateway-hit": {
+      "1": {
+        "wp": {
+          "waves": 8,
+          "sent": 8,
+          "success": 8,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 8
+          },
+          "allCacheHits": true,
+          "ttfbMs": {
+            "n": 8,
+            "min": 0.515041999999994,
+            "p50": 0.5591665000001171,
+            "p95": 0.6772919999999658,
+            "max": 0.6772919999999658
+          },
+          "responseMs": {
+            "n": 8,
+            "min": 0.6498339999998279,
+            "p50": 0.7433960000000184,
+            "p95": 0.8707090000000335,
+            "max": 0.8707090000000335
+          },
+          "bytes": {
+            "n": 8,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {},
+          "sqlMs": null,
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": null,
+          "traceCoverage": 0
+        },
+        "sit": {
+          "waves": 8,
+          "sent": 8,
+          "success": 8,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 8
+          },
+          "allCacheHits": true,
+          "ttfbMs": {
+            "n": 8,
+            "min": 0.5445000000001983,
+            "p50": 0.6263120000000981,
+            "p95": 0.7729170000000067,
+            "max": 0.7729170000000067
+          },
+          "responseMs": {
+            "n": 8,
+            "min": 0.8659580000000915,
+            "p50": 0.9523120000000063,
+            "p95": 1.088041999999973,
+            "max": 1.088041999999973
+          },
+          "bytes": {
+            "n": 8,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {},
+          "sqlMs": null,
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": null,
+          "traceCoverage": 0
+        }
+      }
+    },
+    "equal-gzip-hit": {
+      "32": {
+        "wp": {
+          "waves": 3,
+          "sent": 96,
+          "success": 96,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 96
+          },
+          "allCacheHits": true,
+          "ttfbMs": {
+            "n": 96,
+            "min": 0.8949589999999716,
+            "p50": 1.8744169999997666,
+            "p95": 3.694834000000128,
+            "max": 3.804832999999917
+          },
+          "responseMs": {
+            "n": 96,
+            "min": 1.2352499999999509,
+            "p50": 2.491854500000045,
+            "p95": 4.353333999999904,
+            "max": 4.551707999999962
+          },
+          "bytes": {
+            "n": 96,
+            "min": 38851,
+            "p50": 38851.0,
+            "p95": 38851,
+            "max": 38851
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {},
+          "sqlMs": null,
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": null,
+          "traceCoverage": 0
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 96,
+          "success": 96,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 96
+          },
+          "allCacheHits": true,
+          "ttfbMs": {
+            "n": 96,
+            "min": 0.9509580000001279,
+            "p50": 2.0018954999999323,
+            "p95": 2.4450000000001637,
+            "max": 2.609083000000055
+          },
+          "responseMs": {
+            "n": 96,
+            "min": 1.318875000000162,
+            "p50": 2.7327289999999493,
+            "p95": 3.480874999999969,
+            "max": 3.5988330000000133
+          },
+          "bytes": {
+            "n": 96,
+            "min": 38851,
+            "p50": 38851.0,
+            "p95": 38851,
+            "max": 38851
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {},
+          "sqlMs": null,
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": null,
+          "traceCoverage": 0
+        }
+      },
+      "254": {
+        "sit": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": true,
+          "ttfbMs": {
+            "n": 762,
+            "min": 2.274832999999944,
+            "p50": 9.761687500000107,
+            "p95": 14.155708000000232,
+            "max": 15.325249999999869
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 2.807542000000012,
+            "p50": 14.26847900000007,
+            "p95": 23.977750000000015,
+            "max": 25.746000000000095
+          },
+          "bytes": {
+            "n": 762,
+            "min": 38851,
+            "p50": 38851.0,
+            "p95": 38851,
+            "max": 38851
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {},
+          "sqlMs": null,
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": null,
+          "traceCoverage": 0
+        },
+        "wp": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": true,
+          "ttfbMs": {
+            "n": 762,
+            "min": 2.500958999999966,
+            "p50": 7.889416500000152,
+            "p95": 15.27062500000011,
+            "max": 18.20483400000012
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 2.922458000000006,
+            "p50": 13.200041499999998,
+            "p95": 17.169916000000285,
+            "max": 18.28125
+          },
+          "bytes": {
+            "n": 762,
+            "min": 38851,
+            "p50": 38851.0,
+            "p95": 38851,
+            "max": 38851
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {},
+          "sqlMs": null,
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": null,
+          "traceCoverage": 0
+        }
+      }
+    },
+    "warm-plain-ladder": {
+      "1": {
+        "wp": {
+          "waves": 12,
+          "sent": 12,
+          "success": 12,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 12
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 12,
+            "min": 62.030415999999605,
+            "p50": 64.21145849999994,
+            "p95": 67.29762500000015,
+            "max": 67.29762500000015
+          },
+          "responseMs": {
+            "n": 12,
+            "min": 63.92833299999984,
+            "p50": 66.11441650000006,
+            "p95": 131.18462499999987,
+            "max": 131.18462499999987
+          },
+          "bytes": {
+            "n": 12,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 12
+          },
+          "sqlMs": {
+            "n": 12,
+            "min": 0.4482269287109375,
+            "p50": 0.6049871444702148,
+            "p95": 0.7739067077636719,
+            "max": 0.7739067077636719
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 12,
+            "min": 62.97779083251953,
+            "p50": 65.18411636352539,
+            "p95": 68.30501556396484,
+            "max": 68.30501556396484
+          },
+          "traceCoverage": 12
+        },
+        "sit": {
+          "waves": 12,
+          "sent": 12,
+          "success": 12,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 12
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 12,
+            "min": 17.09779200000048,
+            "p50": 21.606124999999793,
+            "p95": 27.547458000000006,
+            "max": 27.547458000000006
+          },
+          "responseMs": {
+            "n": 12,
+            "min": 17.67920800000047,
+            "p50": 22.530208499999617,
+            "p95": 28.2951250000001,
+            "max": 28.2951250000001
+          },
+          "bytes": {
+            "n": 12,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 12
+          },
+          "sqlMs": {
+            "n": 12,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 12,
+            "min": 0.0029579999991256045,
+            "p50": 0.003416999999899417,
+            "p95": 0.032707999998820014,
+            "max": 0.032707999998820014
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 12,
+            "min": 15.604542000000947,
+            "p50": 19.859666500000458,
+            "p95": 25.236666999999215,
+            "max": 25.236666999999215
+          },
+          "traceCoverage": 12,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "2": {
+        "sit": {
+          "waves": 6,
+          "sent": 12,
+          "success": 12,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 12
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 12,
+            "min": 18.50958400000036,
+            "p50": 26.687207999999828,
+            "p95": 117.6451249999991,
+            "max": 117.6451249999991
+          },
+          "responseMs": {
+            "n": 12,
+            "min": 19.172999999999774,
+            "p50": 28.505812500000047,
+            "p95": 120.49474999999802,
+            "max": 120.49474999999802
+          },
+          "bytes": {
+            "n": 12,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 12
+          },
+          "sqlMs": {
+            "n": 12,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 12,
+            "min": 0.0020000000004074536,
+            "p50": 0.003229500000088592,
+            "p95": 0.005791000003227964,
+            "max": 0.005791000003227964
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 12,
+            "min": 16.97516700000051,
+            "p50": 24.965083500002038,
+            "p95": 117.01291700000002,
+            "max": 117.01291700000002
+          },
+          "traceCoverage": 12,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "wp": {
+          "waves": 6,
+          "sent": 12,
+          "success": 10,
+          "http503": 0,
+          "timeouts": 2,
+          "outcomes": {
+            "success": 10,
+            "timeout": 2
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 10,
+            "min": 64.90216700000019,
+            "p50": 65.62314549999974,
+            "p95": 78.50775000000067,
+            "max": 78.50775000000067
+          },
+          "responseMs": {
+            "n": 10,
+            "min": 66.94654199999786,
+            "p50": 67.9152294999999,
+            "p95": 80.65558400000009,
+            "max": 80.65558400000009
+          },
+          "bytes": {
+            "n": 10,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            6,
+            6,
+            3,
+            6,
+            6,
+            6
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 10
+          },
+          "sqlMs": {
+            "n": 10,
+            "min": 0.42700767517089844,
+            "p50": 0.6340742111206055,
+            "p95": 0.7557868957519531,
+            "max": 0.7557868957519531
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 10,
+            "min": 66.0238265991211,
+            "p50": 66.91598892211914,
+            "p95": 79.20193672180176,
+            "max": 79.20193672180176
+          },
+          "traceCoverage": 10
+        }
+      },
+      "4": {
+        "wp": {
+          "waves": 5,
+          "sent": 20,
+          "success": 20,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 20
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 20,
+            "min": 64.99466599999869,
+            "p50": 106.86283350000122,
+            "p95": 160.04216599999927,
+            "max": 162.93945800000074
+          },
+          "responseMs": {
+            "n": 20,
+            "min": 66.8892909999995,
+            "p50": 109.31685450000077,
+            "p95": 167.16462500000125,
+            "max": 171.49262499999895
+          },
+          "bytes": {
+            "n": 20,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            11,
+            12,
+            12,
+            12,
+            12
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 20
+          },
+          "sqlMs": {
+            "n": 20,
+            "min": 0.3838539123535156,
+            "p50": 0.6120204925537109,
+            "p95": 1.0349750518798828,
+            "max": 1.8939971923828125
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 20,
+            "min": 64.82696533203125,
+            "p50": 66.26749038696289,
+            "p95": 83.95719528198242,
+            "max": 84.5799446105957
+          },
+          "traceCoverage": 20
+        },
+        "sit": {
+          "waves": 5,
+          "sent": 20,
+          "success": 20,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 20
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 20,
+            "min": 17.69720800000141,
+            "p50": 30.145791500000996,
+            "p95": 61.41691699999865,
+            "max": 65.57958299999882
+          },
+          "responseMs": {
+            "n": 20,
+            "min": 18.62487500000134,
+            "p50": 30.685354000001098,
+            "p95": 61.917459000000235,
+            "max": 66.0777919999964
+          },
+          "bytes": {
+            "n": 20,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 20
+          },
+          "sqlMs": {
+            "n": 20,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 20,
+            "min": 0.0019169999941368587,
+            "p50": 7.63739550000173,
+            "p95": 34.06604199999856,
+            "max": 43.37470900000335
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 20,
+            "min": 15.67237600000226,
+            "p50": 19.266624999996566,
+            "p95": 27.129832999999053,
+            "max": 29.084917000000132
+          },
+          "traceCoverage": 20,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "8": {
+        "sit": {
+          "waves": 4,
+          "sent": 32,
+          "success": 32,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 32
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 32,
+            "min": 17.730790999998135,
+            "p50": 56.141208000000915,
+            "p95": 129.5302499999998,
+            "max": 134.39854099999866
+          },
+          "responseMs": {
+            "n": 32,
+            "min": 18.916708000000654,
+            "p50": 56.809478999999556,
+            "p95": 130.38887500000055,
+            "max": 134.85329099999944
+          },
+          "bytes": {
+            "n": 32,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 32
+          },
+          "sqlMs": {
+            "n": 32,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 32,
+            "min": 0.0018749999944702722,
+            "p50": 30.887562500000058,
+            "p95": 101.54633299999841,
+            "max": 110.11158299999806
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 32,
+            "min": 13.00695899999846,
+            "p50": 20.544874999999593,
+            "p95": 55.90237500000512,
+            "max": 65.35212500000489
+          },
+          "traceCoverage": 32,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "wp": {
+          "waves": 4,
+          "sent": 32,
+          "success": 32,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 32
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 32,
+            "min": 65.14216700000179,
+            "p50": 165.5748954999999,
+            "p95": 272.48483300000225,
+            "max": 272.5958329999994
+          },
+          "responseMs": {
+            "n": 32,
+            "min": 67.29249999999956,
+            "p50": 167.51029149999886,
+            "p95": 274.4836660000001,
+            "max": 278.4547079999975
+          },
+          "bytes": {
+            "n": 32,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 32
+          },
+          "sqlMs": {
+            "n": 32,
+            "min": 0.43201446533203125,
+            "p50": 0.5371570587158203,
+            "p95": 0.6783008575439453,
+            "max": 0.6852149963378906
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 32,
+            "min": 64.49699401855469,
+            "p50": 66.47694110870361,
+            "p95": 70.59907913208008,
+            "max": 70.60909271240234
+          },
+          "traceCoverage": 32
+        }
+      },
+      "16": {
+        "wp": {
+          "waves": 3,
+          "sent": 48,
+          "success": 48,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 48
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 48,
+            "min": 66.013291999996,
+            "p50": 326.4073130000015,
+            "p95": 603.1550409999982,
+            "max": 670.8281669999997
+          },
+          "responseMs": {
+            "n": 48,
+            "min": 67.91491700000188,
+            "p50": 328.85654149999937,
+            "p95": 605.1089579999971,
+            "max": 672.5382090000021
+          },
+          "bytes": {
+            "n": 48,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            48,
+            47,
+            48
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 48
+          },
+          "sqlMs": {
+            "n": 48,
+            "min": 0.3409385681152344,
+            "p50": 0.4878044128417969,
+            "p95": 0.9009838104248047,
+            "max": 1.1670589447021484
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 48,
+            "min": 64.92400169372559,
+            "p50": 66.09940528869629,
+            "p95": 116.96696281433105,
+            "max": 119.22788619995117
+          },
+          "traceCoverage": 48
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 48,
+          "success": 48,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 48
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 48,
+            "min": 20.944084000002476,
+            "p50": 96.3904584999982,
+            "p95": 212.89629200000127,
+            "max": 215.1382500000036
+          },
+          "responseMs": {
+            "n": 48,
+            "min": 21.56429200000275,
+            "p50": 97.09464599999956,
+            "p95": 213.45262500000172,
+            "max": 215.60545899999852
+          },
+          "bytes": {
+            "n": 48,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 48
+          },
+          "sqlMs": {
+            "n": 48,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 48,
+            "min": 0.0020000000004074536,
+            "p50": 71.59952100000373,
+            "p95": 190.36904199999844,
+            "max": 194.74491699999635
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 48,
+            "min": 14.570665999999619,
+            "p50": 16.996499500000937,
+            "p95": 75.44162499999948,
+            "max": 79.65400100000261
+          },
+          "traceCoverage": 48,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "32": {
+        "sit": {
+          "waves": 3,
+          "sent": 96,
+          "success": 96,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 96
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 96,
+            "min": 20.23920800000633,
+            "p50": 274.5580204999969,
+            "p95": 484.7263329999987,
+            "max": 510.86012499999924
+          },
+          "responseMs": {
+            "n": 96,
+            "min": 22.304125000002387,
+            "p50": 275.32341649999944,
+            "p95": 485.36504100000457,
+            "max": 511.260291999999
+          },
+          "bytes": {
+            "n": 96,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 96
+          },
+          "sqlMs": {
+            "n": 96,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 96,
+            "min": 0.002125000006344635,
+            "p50": 199.3798124999994,
+            "p95": 447.4543330000015,
+            "max": 490.3875009999974
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 96,
+            "min": 12.943124999997963,
+            "p50": 18.3382500000007,
+            "p95": 78.29937499999505,
+            "max": 90.86937500000204
+          },
+          "traceCoverage": 96,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wp": {
+          "waves": 3,
+          "sent": 96,
+          "success": 96,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 96
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 96,
+            "min": 65.72174999999697,
+            "p50": 605.5110624999979,
+            "p95": 1076.8485410000067,
+            "max": 1171.1734999999971
+          },
+          "responseMs": {
+            "n": 96,
+            "min": 67.68216699999903,
+            "p50": 613.7816869999988,
+            "p95": 1079.0625410000066,
+            "max": 1173.4621669999979
+          },
+          "bytes": {
+            "n": 96,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            96,
+            95,
+            96
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 96
+          },
+          "sqlMs": {
+            "n": 96,
+            "min": 0.3039836883544922,
+            "p50": 0.48482418060302734,
+            "p95": 0.8242130279541016,
+            "max": 55.1760196685791
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 96,
+            "min": 64.59784507751465,
+            "p50": 65.98293781280518,
+            "p95": 73.74787330627441,
+            "max": 164.21008110046387
+          },
+          "traceCoverage": 96
+        }
+      },
+      "64": {
+        "wp": {
+          "waves": 3,
+          "sent": 192,
+          "success": 192,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 192
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 192,
+            "min": 66.61524999999529,
+            "p50": 1097.9692080000023,
+            "p95": 2065.1290420000005,
+            "max": 2173.502042
+          },
+          "responseMs": {
+            "n": 192,
+            "min": 68.72616699999344,
+            "p50": 1106.5127085000022,
+            "p95": 2067.9633749999994,
+            "max": 2175.1462500000052
+          },
+          "bytes": {
+            "n": 192,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            189,
+            190,
+            189
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 192
+          },
+          "sqlMs": {
+            "n": 192,
+            "min": 0.2872943878173828,
+            "p50": 0.45931339263916016,
+            "p95": 0.6110668182373047,
+            "max": 1.1589527130126953
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 192,
+            "min": 64.5592212677002,
+            "p50": 66.05541706085205,
+            "p95": 69.09894943237305,
+            "max": 86.25912666320801
+          },
+          "traceCoverage": 192
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 192,
+          "success": 192,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 192
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 192,
+            "min": 25.48962500000198,
+            "p50": 539.5089375000025,
+            "p95": 1029.6393329999992,
+            "max": 1115.0930829999998
+          },
+          "responseMs": {
+            "n": 192,
+            "min": 26.213999999999942,
+            "p50": 540.2308960000009,
+            "p95": 1030.3373329999959,
+            "max": 1115.4551250000004
+          },
+          "bytes": {
+            "n": 192,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 192
+          },
+          "sqlMs": {
+            "n": 192,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 192,
+            "min": 0.00204200000007404,
+            "p50": 515.461749500002,
+            "p95": 995.4767090000023,
+            "max": 1060.2662500000006
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 192,
+            "min": 13.109832999994978,
+            "p50": 17.604770999998436,
+            "p95": 78.70095800000126,
+            "max": 92.02091600000131
+          },
+          "traceCoverage": 192,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "128": {
+        "sit": {
+          "waves": 3,
+          "sent": 384,
+          "success": 384,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 384
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 384,
+            "min": 28.15245799999684,
+            "p50": 1129.856687499996,
+            "p95": 2081.7188749999987,
+            "max": 2367.8783750000002
+          },
+          "responseMs": {
+            "n": 384,
+            "min": 28.758249999998952,
+            "p50": 1130.7093749999985,
+            "p95": 2088.975040999998,
+            "max": 2369.498250000004
+          },
+          "bytes": {
+            "n": 384,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 384
+          },
+          "sqlMs": {
+            "n": 384,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 384,
+            "min": 0.0019170000014128163,
+            "p50": 1031.690917,
+            "p95": 1910.1352509999997,
+            "max": 2029.1537509999907
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 384,
+            "min": 13.496750000005704,
+            "p50": 18.136687500002154,
+            "p95": 79.91562500000873,
+            "max": 103.07520799999475
+          },
+          "traceCoverage": 384,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wp": {
+          "waves": 3,
+          "sent": 384,
+          "success": 384,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 384
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 384,
+            "min": 69.59595799999806,
+            "p50": 2187.3803130000015,
+            "p95": 4169.6867499999935,
+            "max": 4436.627833999999
+          },
+          "responseMs": {
+            "n": 384,
+            "min": 71.84391699999833,
+            "p50": 2189.314396499998,
+            "p95": 4171.7256669999915,
+            "max": 4438.517041999992
+          },
+          "bytes": {
+            "n": 384,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            382,
+            381,
+            383
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 384
+          },
+          "sqlMs": {
+            "n": 384,
+            "min": 0.28395652770996094,
+            "p50": 0.46694278717041016,
+            "p95": 0.6890296936035156,
+            "max": 2.6688575744628906
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 384,
+            "min": 64.16487693786621,
+            "p50": 66.28692150115967,
+            "p95": 76.2939453125,
+            "max": 114.82000350952148
+          },
+          "traceCoverage": 384
+        }
+      },
+      "254": {
+        "wp": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 71.05516700001317,
+            "p50": 4316.895875000002,
+            "p95": 8122.808624999991,
+            "max": 8561.889125000002
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 73.34666700000525,
+            "p50": 4318.823229499998,
+            "p95": 8124.5694169999915,
+            "max": 8563.934957999998
+          },
+          "bytes": {
+            "n": 762,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            758,
+            757,
+            757
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0.2818107604980469,
+            "p50": 0.4773139953613281,
+            "p95": 0.6518363952636719,
+            "max": 6.3228607177734375
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 64.14604187011719,
+            "p50": 66.23256206512451,
+            "p95": 68.97711753845215,
+            "max": 88.0742073059082
+          },
+          "traceCoverage": 762
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 40.212083000005805,
+            "p50": 2483.5786670000016,
+            "p95": 4630.343417000011,
+            "max": 5013.843875000006
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 41.73162500000035,
+            "p50": 2484.399604500002,
+            "p95": 4631.01333300001,
+            "max": 5014.247792000009
+          },
+          "bytes": {
+            "n": 762,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 762,
+            "min": 0.001959000001079403,
+            "p50": 2072.884313500006,
+            "p95": 3796.170001999999,
+            "max": 4085.491169000001
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 12.858542000001762,
+            "p50": 20.0257500000007,
+            "p95": 86.89087499999732,
+            "max": 162.72275000000081
+          },
+          "traceCoverage": 762,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "retainedScenarios": {
+    "gateway-hit": {
+      "1": {
+        "wp": {
+          "waves": 8,
+          "sent": 8,
+          "success": 8,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 8
+          },
+          "allCacheHits": true,
+          "ttfbMs": {
+            "n": 8,
+            "min": 0.47775000000001455,
+            "p50": 0.5106879999999592,
+            "p95": 0.6564999999999941,
+            "max": 0.6564999999999941
+          },
+          "responseMs": {
+            "n": 8,
+            "min": 0.6259999999999764,
+            "p50": 0.6661249999999654,
+            "p95": 0.8497920000000079,
+            "max": 0.8497920000000079
+          },
+          "bytes": {
+            "n": 8,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {},
+          "sqlMs": null,
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": null,
+          "traceCoverage": 0
+        },
+        "sit": {
+          "waves": 8,
+          "sent": 8,
+          "success": 8,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 8
+          },
+          "allCacheHits": true,
+          "ttfbMs": {
+            "n": 8,
+            "min": 0.5588749999999436,
+            "p50": 0.6010209999999176,
+            "p95": 0.6850829999999632,
+            "max": 0.6850829999999632
+          },
+          "responseMs": {
+            "n": 8,
+            "min": 0.9036250000000337,
+            "p50": 0.9857084999999586,
+            "p95": 1.1525000000000318,
+            "max": 1.1525000000000318
+          },
+          "bytes": {
+            "n": 8,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {},
+          "sqlMs": null,
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": null,
+          "traceCoverage": 0
+        }
+      }
+    },
+    "equal-gzip-hit": {
+      "32": {
+        "wp": {
+          "waves": 3,
+          "sent": 96,
+          "success": 96,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 96
+          },
+          "allCacheHits": true,
+          "ttfbMs": {
+            "n": 96,
+            "min": 1.0698749999999109,
+            "p50": 1.8632920000000013,
+            "p95": 4.075667000000067,
+            "max": 4.331417000000101
+          },
+          "responseMs": {
+            "n": 96,
+            "min": 1.6900000000000546,
+            "p50": 2.423000000000002,
+            "p95": 7.882292000000007,
+            "max": 8.477167000000009
+          },
+          "bytes": {
+            "n": 96,
+            "min": 38851,
+            "p50": 38851.0,
+            "p95": 38851,
+            "max": 38851
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {},
+          "sqlMs": null,
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": null,
+          "traceCoverage": 0
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 96,
+          "success": 96,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 96
+          },
+          "allCacheHits": true,
+          "ttfbMs": {
+            "n": 96,
+            "min": 0.9581250000001091,
+            "p50": 1.685145499999976,
+            "p95": 3.231499999999869,
+            "max": 3.5087079999998423
+          },
+          "responseMs": {
+            "n": 96,
+            "min": 1.1283329999998841,
+            "p50": 2.151916999999912,
+            "p95": 3.947750000000042,
+            "max": 4.147167000000081
+          },
+          "bytes": {
+            "n": 96,
+            "min": 38851,
+            "p50": 38851.0,
+            "p95": 38851,
+            "max": 38851
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {},
+          "sqlMs": null,
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": null,
+          "traceCoverage": 0
+        }
+      }
+    },
+    "warm-single": {
+      "1": {
+        "wp": {
+          "waves": 10,
+          "sent": 10,
+          "success": 10,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 10
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 10,
+            "min": 63.13779100000011,
+            "p50": 64.15506249999976,
+            "p95": 66.75049999999965,
+            "max": 66.75049999999965
+          },
+          "responseMs": {
+            "n": 10,
+            "min": 65.59141599999998,
+            "p50": 67.22747900000013,
+            "p95": 68.90112499999987,
+            "max": 68.90112499999987
+          },
+          "bytes": {
+            "n": 10,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 10
+          },
+          "sqlMs": {
+            "n": 10,
+            "min": 0.5590915679931641,
+            "p50": 0.6890296936035156,
+            "p95": 0.7939338684082031,
+            "max": 0.7939338684082031
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 10,
+            "min": 63.98487091064453,
+            "p50": 65.28544425964355,
+            "p95": 67.98219680786133,
+            "max": 67.98219680786133
+          },
+          "traceCoverage": 10
+        },
+        "sit": {
+          "waves": 10,
+          "sent": 10,
+          "success": 10,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 10
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 10,
+            "min": 17.478000000000065,
+            "p50": 22.433437500000082,
+            "p95": 28.52350000000024,
+            "max": 28.52350000000024
+          },
+          "responseMs": {
+            "n": 10,
+            "min": 18.480583000000024,
+            "p50": 23.085000000000036,
+            "p95": 28.998625000000175,
+            "max": 28.998625000000175
+          },
+          "bytes": {
+            "n": 10,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 10
+          },
+          "sqlMs": {
+            "n": 10,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 10,
+            "min": 0.0030000000006111804,
+            "p50": 0.003666499999781081,
+            "p95": 0.03333299999940209,
+            "max": 0.03333299999940209
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 10,
+            "min": 15.793582999999671,
+            "p50": 20.67989549999993,
+            "p95": 25.709666999999172,
+            "max": 25.709666999999172
+          },
+          "traceCoverage": 10,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "warm-ladder": {
+      "1": {
+        "wp": {
+          "waves": 12,
+          "sent": 12,
+          "success": 12,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 12
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 12,
+            "min": 63.00562499999978,
+            "p50": 64.03868749999992,
+            "p95": 72.86437500000466,
+            "max": 72.86437500000466
+          },
+          "responseMs": {
+            "n": 12,
+            "min": 65.1437079999996,
+            "p50": 65.8899164999998,
+            "p95": 74.75008399999933,
+            "max": 74.75008399999933
+          },
+          "bytes": {
+            "n": 12,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 12
+          },
+          "sqlMs": {
+            "n": 12,
+            "min": 0.5590915679931641,
+            "p50": 0.6295442581176758,
+            "p95": 0.7128715515136719,
+            "max": 0.7128715515136719
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 12,
+            "min": 63.56000900268555,
+            "p50": 64.54300880432129,
+            "p95": 72.81684875488281,
+            "max": 72.81684875488281
+          },
+          "traceCoverage": 12
+        },
+        "sit": {
+          "waves": 12,
+          "sent": 12,
+          "success": 12,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 12
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 12,
+            "min": 16.636666000000332,
+            "p50": 19.020771000000423,
+            "p95": 40.82166699999652,
+            "max": 40.82166699999652
+          },
+          "responseMs": {
+            "n": 12,
+            "min": 16.986791000000267,
+            "p50": 19.63739600000008,
+            "p95": 41.76137500000186,
+            "max": 41.76137500000186
+          },
+          "bytes": {
+            "n": 12,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 12
+          },
+          "sqlMs": {
+            "n": 12,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 12,
+            "min": 0.0019159999992552912,
+            "p50": 0.0033755000004020985,
+            "p95": 0.011416999999710242,
+            "max": 0.011416999999710242
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 12,
+            "min": 14.733667000000423,
+            "p50": 16.60058350000054,
+            "p95": 37.711999999999534,
+            "max": 37.711999999999534
+          },
+          "traceCoverage": 12,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "2": {
+        "sit": {
+          "waves": 6,
+          "sent": 12,
+          "success": 12,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 12
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 12,
+            "min": 17.039458999999624,
+            "p50": 32.74043750000055,
+            "p95": 67.13862499999959,
+            "max": 67.13862499999959
+          },
+          "responseMs": {
+            "n": 12,
+            "min": 17.687999999994645,
+            "p50": 33.469896000002336,
+            "p95": 67.98858399999881,
+            "max": 67.98858399999881
+          },
+          "bytes": {
+            "n": 12,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 12
+          },
+          "sqlMs": {
+            "n": 12,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 12,
+            "min": 0.0020000000004074536,
+            "p50": 6.947312500004045,
+            "p95": 34.71808299999975,
+            "max": 34.71808299999975
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 12,
+            "min": 14.355499999997846,
+            "p50": 18.62810449999961,
+            "p95": 36.51987499999814,
+            "max": 36.51987499999814
+          },
+          "traceCoverage": 12,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "wp": {
+          "waves": 6,
+          "sent": 12,
+          "success": 12,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 12
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 12,
+            "min": 65.13687499999651,
+            "p50": 65.79504149999775,
+            "p95": 66.21587500000169,
+            "max": 66.21587500000169
+          },
+          "responseMs": {
+            "n": 12,
+            "min": 67.18570899999759,
+            "p50": 67.8848539999999,
+            "p95": 68.40391600000294,
+            "max": 68.40391600000294
+          },
+          "bytes": {
+            "n": 12,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            6,
+            6,
+            6,
+            5,
+            6,
+            6
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 12
+          },
+          "sqlMs": {
+            "n": 12,
+            "min": 0.3829002380371094,
+            "p50": 0.6104707717895508,
+            "p95": 0.8530616760253906,
+            "max": 0.8530616760253906
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 12,
+            "min": 65.68503379821777,
+            "p50": 66.15602970123291,
+            "p95": 66.6658878326416,
+            "max": 66.6658878326416
+          },
+          "traceCoverage": 12
+        }
+      },
+      "4": {
+        "wp": {
+          "waves": 5,
+          "sent": 20,
+          "success": 20,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 20
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 20,
+            "min": 65.29599999999482,
+            "p50": 99.25964600000225,
+            "p95": 134.0401250000068,
+            "max": 134.16691600000195
+          },
+          "responseMs": {
+            "n": 20,
+            "min": 67.63112499999988,
+            "p50": 101.6871039999969,
+            "p95": 135.84279100000276,
+            "max": 136.0301249999975
+          },
+          "bytes": {
+            "n": 20,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            12,
+            11,
+            12,
+            12,
+            12
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 20
+          },
+          "sqlMs": {
+            "n": 20,
+            "min": 0.3807544708251953,
+            "p50": 0.5955696105957031,
+            "p95": 0.6742477416992188,
+            "max": 0.7531642913818359
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 20,
+            "min": 65.55986404418945,
+            "p50": 66.33341312408447,
+            "p95": 67.43907928466797,
+            "max": 67.44098663330078
+          },
+          "traceCoverage": 20
+        },
+        "sit": {
+          "waves": 5,
+          "sent": 20,
+          "success": 20,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 20
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 20,
+            "min": 18.63433300000179,
+            "p50": 31.804687499996362,
+            "p95": 48.57749999999942,
+            "max": 58.92937499999971
+          },
+          "responseMs": {
+            "n": 20,
+            "min": 19.221958000001905,
+            "p50": 32.329312499998196,
+            "p95": 49.64033300000301,
+            "max": 59.30895799999416
+          },
+          "bytes": {
+            "n": 20,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 20
+          },
+          "sqlMs": {
+            "n": 20,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 20,
+            "min": 0.0021249999990686774,
+            "p50": 7.643812500002241,
+            "p95": 30.212832999997772,
+            "max": 40.4487500000032
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 20,
+            "min": 14.544290999998339,
+            "p50": 16.829916499998944,
+            "p95": 27.58741700000246,
+            "max": 28.11187500000233
+          },
+          "traceCoverage": 20,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "8": {
+        "sit": {
+          "waves": 4,
+          "sent": 32,
+          "success": 32,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 32
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 32,
+            "min": 17.71154099999694,
+            "p50": 51.24637449999864,
+            "p95": 135.16187499999796,
+            "max": 137.52504100000078
+          },
+          "responseMs": {
+            "n": 32,
+            "min": 18.493999999998778,
+            "p50": 52.27527049999844,
+            "p95": 135.67958299999736,
+            "max": 137.9526659999974
+          },
+          "bytes": {
+            "n": 32,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 32
+          },
+          "sqlMs": {
+            "n": 32,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 32,
+            "min": 0.0022919999973964877,
+            "p50": 25.117104500001005,
+            "p95": 109.05483300000196,
+            "max": 118.2371670000066
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 32,
+            "min": 14.618707999994513,
+            "p50": 18.912333000000217,
+            "p95": 68.56804099999863,
+            "max": 70.28112499999406
+          },
+          "traceCoverage": 32,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "wp": {
+          "waves": 4,
+          "sent": 32,
+          "success": 32,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 32
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 32,
+            "min": 65.13837500000227,
+            "p50": 197.29460400000244,
+            "p95": 365.2797500000015,
+            "max": 366.9927910000042
+          },
+          "responseMs": {
+            "n": 32,
+            "min": 67.35804199999984,
+            "p50": 199.20577050000065,
+            "p95": 367.4876250000016,
+            "max": 369.43304100000387
+          },
+          "bytes": {
+            "n": 32,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 32
+          },
+          "sqlMs": {
+            "n": 32,
+            "min": 0.3211498260498047,
+            "p50": 0.5249977111816406,
+            "p95": 0.8912086486816406,
+            "max": 1.7461776733398438
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 32,
+            "min": 64.76688385009766,
+            "p50": 66.06149673461914,
+            "p95": 127.65097618103027,
+            "max": 127.86412239074707
+          },
+          "traceCoverage": 32
+        }
+      },
+      "16": {
+        "wp": {
+          "waves": 3,
+          "sent": 48,
+          "success": 48,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 48
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 48,
+            "min": 65.76887500000157,
+            "p50": 298.42554149999705,
+            "p95": 534.0601670000033,
+            "max": 534.4231249999939
+          },
+          "responseMs": {
+            "n": 48,
+            "min": 68.01954200000182,
+            "p50": 300.5185414999978,
+            "p95": 536.1648340000029,
+            "max": 536.9948749999967
+          },
+          "bytes": {
+            "n": 48,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            47,
+            48,
+            48
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 48
+          },
+          "sqlMs": {
+            "n": 48,
+            "min": 0.3368854522705078,
+            "p50": 0.49746036529541016,
+            "p95": 0.6101131439208984,
+            "max": 0.6730556488037109
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 48,
+            "min": 64.31007385253906,
+            "p50": 65.73593616485596,
+            "p95": 68.92180442810059,
+            "max": 72.55220413208008
+          },
+          "traceCoverage": 48
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 48,
+          "success": 48,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 48
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 48,
+            "min": 20.091958000004524,
+            "p50": 104.95795850000286,
+            "p95": 220.71833300000435,
+            "max": 276.9502500000017
+          },
+          "responseMs": {
+            "n": 48,
+            "min": 20.76637500000652,
+            "p50": 105.82445849999931,
+            "p95": 221.20791699999972,
+            "max": 277.375
+          },
+          "bytes": {
+            "n": 48,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 48
+          },
+          "sqlMs": {
+            "n": 48,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 48,
+            "min": 0.0022499999977299012,
+            "p50": 80.84889549999934,
+            "p95": 200.2554170000003,
+            "max": 206.05887499999517
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 48,
+            "min": 13.290000000000873,
+            "p50": 17.83618750000096,
+            "p95": 80.7374589999963,
+            "max": 92.09487499999523
+          },
+          "traceCoverage": 48,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "32": {
+        "sit": {
+          "waves": 3,
+          "sent": 96,
+          "success": 96,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 96
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 96,
+            "min": 23.280291999995825,
+            "p50": 246.3472284999989,
+            "p95": 507.96508399999584,
+            "max": 530.762333000006
+          },
+          "responseMs": {
+            "n": 96,
+            "min": 23.98283299999457,
+            "p50": 246.94931200000065,
+            "p95": 509.16670899999735,
+            "max": 531.1935000000012
+          },
+          "bytes": {
+            "n": 96,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 96
+          },
+          "sqlMs": {
+            "n": 96,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 96,
+            "min": 0.0022079999980633147,
+            "p50": 221.7860419999961,
+            "p95": 436.58779199999844,
+            "max": 498.2555000000066
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 96,
+            "min": 14.328291000005265,
+            "p50": 18.395562500001688,
+            "p95": 76.64483300000575,
+            "max": 91.76129200000287
+          },
+          "traceCoverage": 96,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wp": {
+          "waves": 3,
+          "sent": 96,
+          "success": 96,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 96
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 96,
+            "min": 68.12174999999843,
+            "p50": 564.9583544999987,
+            "p95": 1062.9799589999966,
+            "max": 1066.7907500000001
+          },
+          "responseMs": {
+            "n": 96,
+            "min": 70.24037500000122,
+            "p50": 566.8669584999989,
+            "p95": 1064.9311669999952,
+            "max": 1068.4747080000016
+          },
+          "bytes": {
+            "n": 96,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            95,
+            96,
+            94
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 96
+          },
+          "sqlMs": {
+            "n": 96,
+            "min": 0.32210350036621094,
+            "p50": 0.46455860137939453,
+            "p95": 0.6017684936523438,
+            "max": 0.675201416015625
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 96,
+            "min": 64.70108032226562,
+            "p50": 65.87612628936768,
+            "p95": 69.24986839294434,
+            "max": 70.20807266235352
+          },
+          "traceCoverage": 96
+        }
+      },
+      "64": {
+        "wp": {
+          "waves": 3,
+          "sent": 192,
+          "success": 192,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 192
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 192,
+            "min": 69.02058299999771,
+            "p50": 1102.2720210000007,
+            "p95": 2077.868333999999,
+            "max": 2168.4879999999976
+          },
+          "responseMs": {
+            "n": 192,
+            "min": 70.99008299999696,
+            "p50": 1104.3247710000032,
+            "p95": 2079.7715830000016,
+            "max": 2170.9116250000006
+          },
+          "bytes": {
+            "n": 192,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            192,
+            189,
+            191
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 192
+          },
+          "sqlMs": {
+            "n": 192,
+            "min": 0.3161430358886719,
+            "p50": 0.46193599700927734,
+            "p95": 0.6630420684814453,
+            "max": 1.7387866973876953
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 192,
+            "min": 64.63003158569336,
+            "p50": 65.96148014068604,
+            "p95": 70.0230598449707,
+            "max": 89.263916015625
+          },
+          "traceCoverage": 192
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 192,
+          "success": 192,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 192
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 192,
+            "min": 28.960291999996116,
+            "p50": 572.0617915000003,
+            "p95": 1076.9482500000013,
+            "max": 1172.1207910000012
+          },
+          "responseMs": {
+            "n": 192,
+            "min": 29.667749999993248,
+            "p50": 573.1399999999994,
+            "p95": 1077.8387500000026,
+            "max": 1172.8537080000024
+          },
+          "bytes": {
+            "n": 192,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 192
+          },
+          "sqlMs": {
+            "n": 192,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 192,
+            "min": 0.0022919999973964877,
+            "p50": 502.2627709999979,
+            "p95": 1017.666750000004,
+            "max": 1113.9292080000014
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 192,
+            "min": 12.708375000001979,
+            "p50": 18.669999999998254,
+            "p95": 86.07274999999936,
+            "max": 103.5659999999989
+          },
+          "traceCoverage": 192,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "128": {
+        "sit": {
+          "waves": 3,
+          "sent": 384,
+          "success": 384,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 384
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 384,
+            "min": 33.53204100000585,
+            "p50": 1222.599000000002,
+            "p95": 2248.1427919999987,
+            "max": 2566.922584
+          },
+          "responseMs": {
+            "n": 384,
+            "min": 34.42925000000105,
+            "p50": 1229.6058959999973,
+            "p95": 2249.7419999999984,
+            "max": 2567.503334000008
+          },
+          "bytes": {
+            "n": 384,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 384
+          },
+          "sqlMs": {
+            "n": 384,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 384,
+            "min": 0.002333000004000496,
+            "p50": 1078.1364170000015,
+            "p95": 1909.0712929999863,
+            "max": 2016.6231259999913
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 384,
+            "min": 12.84687500000291,
+            "p50": 18.823812499998894,
+            "p95": 86.89054200000828,
+            "max": 120.26483299999381
+          },
+          "traceCoverage": 384,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wp": {
+          "waves": 3,
+          "sent": 384,
+          "success": 384,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 384
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 384,
+            "min": 75.91095800000767,
+            "p50": 2179.598312500002,
+            "p95": 4088.74208299999,
+            "max": 4288.546249999999
+          },
+          "responseMs": {
+            "n": 384,
+            "min": 77.8927079999994,
+            "p50": 2181.485562499998,
+            "p95": 4090.5294999999896,
+            "max": 4290.281500000012
+          },
+          "bytes": {
+            "n": 384,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            382,
+            384,
+            383
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 384
+          },
+          "sqlMs": {
+            "n": 384,
+            "min": 0.2846717834472656,
+            "p50": 0.46253204345703125,
+            "p95": 0.6122589111328125,
+            "max": 0.7522106170654297
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 384,
+            "min": 64.10717964172363,
+            "p50": 66.18344783782959,
+            "p95": 69.28515434265137,
+            "max": 73.02308082580566
+          },
+          "traceCoverage": 384
+        }
+      },
+      "254": {
+        "wp": {
+          "waves": 3,
+          "sent": 762,
+          "success": 757,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 757,
+            "transport_error": 5
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 757,
+            "min": 83.40291600000637,
+            "p50": 4334.8162500000035,
+            "p95": 8094.518708000003,
+            "max": 8563.862542000003
+          },
+          "responseMs": {
+            "n": 757,
+            "min": 85.65320800000336,
+            "p50": 4337.255833000003,
+            "p95": 8096.546291999999,
+            "max": 8565.850583000007
+          },
+          "bytes": {
+            "n": 757,
+            "min": 77986,
+            "p50": 77986,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            743,
+            759,
+            755
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 757
+          },
+          "sqlMs": {
+            "n": 757,
+            "min": 0.2923011779785156,
+            "p50": 0.4749298095703125,
+            "p95": 0.6742477416992188,
+            "max": 6.039857864379883
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 757,
+            "min": 63.28392028808594,
+            "p50": 66.3459300994873,
+            "p95": 70.79911231994629,
+            "max": 86.82489395141602
+          },
+          "traceCoverage": 757
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 45.007832999996026,
+            "p50": 2581.3596875000003,
+            "p95": 4761.480749999988,
+            "max": 5244.342208999995
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 45.765625,
+            "p50": 2582.3080000000045,
+            "p95": 4762.371124999991,
+            "max": 5244.8055840000015
+          },
+          "bytes": {
+            "n": 762,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 762,
+            "min": 0.0017920000100275502,
+            "p50": 2103.1175010000006,
+            "p95": 3889.4297519999964,
+            "max": 4115.592001000012
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 13.27970899999491,
+            "p50": 20.01874950000638,
+            "p95": 92.04149999999208,
+            "max": 190.83600000001024
+          },
+          "traceCoverage": 762,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "warm-plain": {
+      "254": {
+        "wp": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 71.47500000000582,
+            "p50": 4307.504104500003,
+            "p95": 8125.517041000014,
+            "max": 8575.823459000007
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 73.34500000000116,
+            "p50": 4316.275291499995,
+            "p95": 8127.335541000008,
+            "max": 8578.056374999986
+          },
+          "bytes": {
+            "n": 762,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            760,
+            759,
+            758
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0.3039836883544922,
+            "p50": 0.48744678497314453,
+            "p95": 0.6601810455322266,
+            "max": 12.618064880371094
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 64.1021728515625,
+            "p50": 66.36309623718262,
+            "p95": 69.87190246582031,
+            "max": 91.10903739929199
+          },
+          "traceCoverage": 762
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 38.85004200000549,
+            "p50": 2579.3989374999946,
+            "p95": 4624.871833000012,
+            "max": 5049.787375000014
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 40.88066700001946,
+            "p50": 2580.5476460000064,
+            "p95": 4626.0587499999965,
+            "max": 5050.156083000009
+          },
+          "bytes": {
+            "n": 762,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 762,
+            "min": 0.0019169999868609011,
+            "p50": 2111.2384175000043,
+            "p95": 3832.823586000013,
+            "max": 4206.022544000007
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 13.141208999993978,
+            "p50": 19.633458500000415,
+            "p95": 89.51949999999488,
+            "max": 170.41500100001576
+          },
+          "traceCoverage": 762,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "warm-utm": {
+      "254": {
+        "wp": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 71.47816699999385,
+            "p50": 4301.357208500005,
+            "p95": 8111.16758400001,
+            "max": 8571.42854199998
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 73.48537499998929,
+            "p50": 4303.224021000002,
+            "p95": 8113.212334000011,
+            "max": 8573.48329199999
+          },
+          "bytes": {
+            "n": 762,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            758,
+            759,
+            758
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0.31495094299316406,
+            "p50": 0.4901885986328125,
+            "p95": 0.6558895111083984,
+            "max": 2.053976058959961
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 64.07690048217773,
+            "p50": 66.28215312957764,
+            "p95": 69.86284255981445,
+            "max": 101.36699676513672
+          },
+          "traceCoverage": 762
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 28.556833999988157,
+            "p50": 2596.5902705000044,
+            "p95": 4697.571999999986,
+            "max": 5246.719374999986
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 30.39124999998603,
+            "p50": 2597.714082999999,
+            "p95": 4698.527666999988,
+            "max": 5247.475249999989
+          },
+          "bytes": {
+            "n": 762,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 762,
+            "min": 0.0016670000040903687,
+            "p50": 2184.0812095,
+            "p95": 3921.101668999996,
+            "max": 4273.413209999999
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 12.98566700000083,
+            "p50": 20.152250000013737,
+            "p95": 88.95470800000476,
+            "max": 156.4472090000054
+          },
+          "traceCoverage": 762,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "cold-data": {
+      "1": {
+        "wp": {
+          "waves": 3,
+          "sent": 3,
+          "success": 3,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 3
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 3,
+            "min": 906.6952499999898,
+            "p50": 920.2539999999863,
+            "p95": 932.3235000000277,
+            "max": 932.3235000000277
+          },
+          "responseMs": {
+            "n": 3,
+            "min": 908.6796249999898,
+            "p50": 922.4085839999898,
+            "p95": 934.8310000000056,
+            "max": 934.8310000000056
+          },
+          "bytes": {
+            "n": 3,
+            "min": 77986,
+            "p50": 77986,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            99,
+            99,
+            99
+          ],
+          "sqlPerSuccessfulRequest": {
+            "99": 3
+          },
+          "sqlMs": {
+            "n": 3,
+            "min": 9.635448455810547,
+            "p50": 9.743690490722656,
+            "p95": 10.199308395385742,
+            "max": 10.199308395385742
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 3,
+            "min": 907.6530933380127,
+            "p50": 921.4098453521729,
+            "p95": 933.6340427398682,
+            "max": 933.6340427398682
+          },
+          "traceCoverage": 3
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 3,
+          "success": 3,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 3
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 3,
+            "min": 57.81362500000978,
+            "p50": 65.28345799999079,
+            "p95": 125.86820899997838,
+            "max": 125.86820899997838
+          },
+          "responseMs": {
+            "n": 3,
+            "min": 58.683334000001196,
+            "p50": 65.81708300000173,
+            "p95": 126.48533399999724,
+            "max": 126.48533399999724
+          },
+          "bytes": {
+            "n": 3,
+            "min": 240207,
+            "p50": 240207,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            40,
+            40,
+            40
+          ],
+          "sqlPerSuccessfulRequest": {
+            "40": 3
+          },
+          "sqlMs": {
+            "n": 3,
+            "min": 17.61141899996437,
+            "p50": 24.728623999893898,
+            "p95": 48.444378000102006,
+            "max": 48.444378000102006
+          },
+          "queueMs": {
+            "n": 3,
+            "min": 0.0018330000166315585,
+            "p50": 0.002082999999402091,
+            "p95": 0.0021659999911207706,
+            "max": 0.0021659999911207706
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 3,
+            "min": 55.6452500000014,
+            "p50": 63.69016699999338,
+            "p95": 123.58829200000037,
+            "max": 123.58829200000037
+          },
+          "traceCoverage": 3,
+          "visitorRouteBuildsByWave": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "254": {
+        "sit": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 94.27483299997402,
+            "p50": 2485.3334580000082,
+            "p95": 4500.44975,
+            "max": 4882.284083000006
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 94.73695799999405,
+            "p50": 2486.372854000001,
+            "p95": 4501.967375000007,
+            "max": 4882.940000000002
+          },
+          "bytes": {
+            "n": 762,
+            "min": 240207,
+            "p50": 240207.0,
+            "p95": 240207,
+            "max": 240207
+          },
+          "sqlPerWave": [
+            40,
+            40,
+            40
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 759,
+            "40": 3
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 46.736539000004996
+          },
+          "queueMs": {
+            "n": 762,
+            "min": 0.001791999995475635,
+            "p50": 2415.85185549999,
+            "p95": 4400.381668999995,
+            "max": 4801.130294000002
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 13.0863749999844,
+            "p50": 18.829812499985565,
+            "p95": 89.43512499998906,
+            "max": 284.31408300000476
+          },
+          "traceCoverage": 762,
+          "visitorRouteBuildsByWave": [
+            1,
+            1,
+            1
+          ]
+        },
+        "wp": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 925.198166999995,
+            "p50": 5143.733853999991,
+            "p95": 9000.391291999986,
+            "max": 9424.106250000012
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 927.7260419999948,
+            "p50": 5147.6505624999845,
+            "p95": 9002.269791999977,
+            "max": 9439.279041000002
+          },
+          "bytes": {
+            "n": 762,
+            "min": 77986,
+            "p50": 77986.0,
+            "p95": 77986,
+            "max": 77986
+          },
+          "sqlPerWave": [
+            941,
+            937,
+            950
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 752,
+            "6": 2,
+            "93": 2,
+            "89": 1,
+            "99": 1,
+            "98": 1,
+            "7": 2,
+            "96": 1
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0.27489662170410156,
+            "p50": 0.49316883087158203,
+            "p95": 0.6811618804931641,
+            "max": 11.895179748535156
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 63.64893913269043,
+            "p50": 66.30897521972656,
+            "p95": 71.76399230957031,
+            "max": 931.7619800567627
+          },
+          "traceCoverage": 762
+        }
+      }
+    },
+    "after-save": {
+      "1": {
+        "wp": {
+          "waves": 3,
+          "sent": 3,
+          "success": 3,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 3
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 3,
+            "min": 199.7034580000036,
+            "p50": 200.97220799999195,
+            "p95": 248.30991700000595,
+            "max": 248.30991700000595
+          },
+          "responseMs": {
+            "n": 3,
+            "min": 201.6557080000057,
+            "p50": 203.2154579999915,
+            "p95": 250.6452500000014,
+            "max": 250.6452500000014
+          },
+          "bytes": {
+            "n": 3,
+            "min": 77981,
+            "p50": 77981,
+            "p95": 77981,
+            "max": 77981
+          },
+          "sqlPerWave": [
+            31,
+            30,
+            30
+          ],
+          "sqlPerSuccessfulRequest": {
+            "31": 1,
+            "30": 2
+          },
+          "sqlMs": {
+            "n": 3,
+            "min": 18.04947853088379,
+            "p50": 19.943952560424805,
+            "p95": 57.47175216674805,
+            "max": 57.47175216674805
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 3,
+            "min": 200.76298713684082,
+            "p50": 202.29601860046387,
+            "p95": 249.70698356628418,
+            "max": 249.70698356628418
+          },
+          "traceCoverage": 3,
+          "saveMs": {
+            "n": 3,
+            "min": 119.417125,
+            "p50": 125.151958,
+            "p95": 154.382916,
+            "max": 154.382916
+          },
+          "editorSql": [
+            90,
+            76,
+            76
+          ],
+          "saveRouteBuilds": [
+            null,
+            null,
+            null
+          ],
+          "snapshotsAtReturn": [
+            null,
+            null,
+            null
+          ],
+          "lastSaveToVisitMs": {
+            "n": 3,
+            "min": 63.48045799997635,
+            "p50": 65.56312500001513,
+            "p95": 74.6062919999822,
+            "max": 74.6062919999822
+          },
+          "verifiedLatest": 3
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 3,
+          "success": 3,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 3
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 3,
+            "min": 17.20333399999072,
+            "p50": 27.34275000001071,
+            "p95": 33.179208999994444,
+            "max": 33.179208999994444
+          },
+          "responseMs": {
+            "n": 3,
+            "min": 17.89024999999674,
+            "p50": 28.027667000016663,
+            "p95": 33.51933399998234,
+            "max": 33.51933399998234
+          },
+          "bytes": {
+            "n": 3,
+            "min": 240231,
+            "p50": 240231,
+            "p95": 240231,
+            "max": 240231
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 3
+          },
+          "sqlMs": {
+            "n": 3,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 3,
+            "min": 0.0024170000106096268,
+            "p50": 0.0026660000148694962,
+            "p95": 0.002957999997306615,
+            "max": 0.002957999997306615
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 3,
+            "min": 15.370292000006884,
+            "p50": 25.571374999999534,
+            "p95": 30.825708999997005,
+            "max": 30.825708999997005
+          },
+          "traceCoverage": 3,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ],
+          "saveMs": {
+            "n": 3,
+            "min": 264.992334,
+            "p50": 265.83425,
+            "p95": 308.95633399999997,
+            "max": 308.95633399999997
+          },
+          "editorSql": [
+            35,
+            35,
+            35
+          ],
+          "saveRouteBuilds": [
+            1,
+            1,
+            1
+          ],
+          "snapshotsAtReturn": [
+            1,
+            1,
+            1
+          ],
+          "lastSaveToVisitMs": {
+            "n": 3,
+            "min": 86.30679199998849,
+            "p50": 87.70800000001327,
+            "p95": 88.47379099999671,
+            "max": 88.47379099999671
+          },
+          "verifiedLatest": 3
+        }
+      },
+      "254": {
+        "sit": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 30.031041999987792,
+            "p50": 2539.377562499998,
+            "p95": 4533.256915999984,
+            "max": 4950.483082999999
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 30.880541999998968,
+            "p50": 2541.2906670000084,
+            "p95": 4534.277041000023,
+            "max": 4950.942417000013
+          },
+          "bytes": {
+            "n": 762,
+            "min": 240233,
+            "p50": 240233.0,
+            "p95": 240233,
+            "max": 240233
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 762,
+            "min": 0.002166000020224601,
+            "p50": 2189.2092304999824,
+            "p95": 3837.2957109999843,
+            "max": 4120.8319600000395
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 13.421458999975584,
+            "p50": 18.886937500006752,
+            "p95": 91.05879099998856,
+            "max": 193.48845800000709
+          },
+          "traceCoverage": 762,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ],
+          "saveMs": {
+            "n": 3,
+            "min": 251.14129199999996,
+            "p50": 283.21170800000004,
+            "p95": 309.872167,
+            "max": 309.872167
+          },
+          "editorSql": [
+            35,
+            35,
+            35
+          ],
+          "saveRouteBuilds": [
+            1,
+            1,
+            1
+          ],
+          "snapshotsAtReturn": [
+            1,
+            1,
+            1
+          ],
+          "lastSaveToVisitMs": {
+            "n": 3,
+            "min": 82.35879200001364,
+            "p50": 84.22895799996331,
+            "p95": 86.0352079999866,
+            "max": 86.0352079999866
+          },
+          "verifiedLatest": 762
+        },
+        "wp": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 220.51233299996238,
+            "p50": 4427.809687500005,
+            "p95": 8337.441208000004,
+            "max": 8791.893457999977
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 223.01608299999498,
+            "p50": 4436.01439549998,
+            "p95": 8339.165957999998,
+            "max": 8793.694707999995
+          },
+          "bytes": {
+            "n": 762,
+            "min": 77983,
+            "p50": 77983.0,
+            "p95": 77983,
+            "max": 77983
+          },
+          "sqlPerWave": [
+            814,
+            824,
+            812
+          ],
+          "sqlPerSuccessfulRequest": {
+            "5": 1,
+            "30": 4,
+            "3": 750,
+            "27": 1,
+            "6": 3,
+            "10": 1,
+            "9": 1,
+            "29": 1
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0.25081634521484375,
+            "p50": 0.4870891571044922,
+            "p95": 0.6761550903320312,
+            "max": 46.67329788208008
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 64.17012214660645,
+            "p50": 66.3679838180542,
+            "p95": 69.98491287231445,
+            "max": 234.86018180847168
+          },
+          "traceCoverage": 762,
+          "saveMs": {
+            "n": 3,
+            "min": 127.769459,
+            "p50": 132.367292,
+            "p95": 1457.544584,
+            "max": 1457.544584
+          },
+          "editorSql": [
+            76,
+            75,
+            75
+          ],
+          "saveRouteBuilds": [
+            null,
+            null,
+            null
+          ],
+          "snapshotsAtReturn": [
+            null,
+            null,
+            null
+          ],
+          "lastSaveToVisitMs": {
+            "n": 3,
+            "min": 71.28829100000439,
+            "p50": 73.95487499999581,
+            "p95": 73.96974999998929,
+            "max": 73.96974999998929
+          },
+          "verifiedLatest": 762
+        }
+      }
+    },
+    "render-limit-2": {
+      "254": {
+        "wp": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 71.99354200001108,
+            "p50": 4330.354875000019,
+            "p95": 8174.23333399999,
+            "max": 8644.87066700001
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 74.0554580000462,
+            "p50": 4332.513229000004,
+            "p95": 8176.221084000019,
+            "max": 8646.962875000027
+          },
+          "bytes": {
+            "n": 762,
+            "min": 77983,
+            "p50": 77983.0,
+            "p95": 77983,
+            "max": 77983
+          },
+          "sqlPerWave": [
+            757,
+            759,
+            758
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0.3032684326171875,
+            "p50": 0.47707557678222656,
+            "p95": 0.6952285766601562,
+            "max": 58.87889862060547
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 63.680171966552734,
+            "p50": 66.47157669067383,
+            "p95": 70.56093215942383,
+            "max": 125.51212310791016
+          },
+          "traceCoverage": 762
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 69.50587499997346,
+            "p50": 2648.9281669999764,
+            "p95": 4621.255249999987,
+            "max": 4981.641249999986
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 70.53858299995773,
+            "p50": 2651.7617709999904,
+            "p95": 4622.440833000001,
+            "max": 4982.34812499996
+          },
+          "bytes": {
+            "n": 762,
+            "min": 240233,
+            "p50": 240233.0,
+            "p95": 240233,
+            "max": 240233
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 762,
+            "min": 0.0017499999994470272,
+            "p50": 1984.2097299999996,
+            "p95": 3425.939085,
+            "max": 3951.480585000001
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 14.402833999996801,
+            "p50": 79.0923329999996,
+            "p95": 137.43779200000426,
+            "max": 252.84495799999968
+          },
+          "traceCoverage": 762,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "render-limit-4": {
+      "254": {
+        "wp": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 73.13362500001676,
+            "p50": 4550.7700625,
+            "p95": 8702.491500000004,
+            "max": 9346.322207999998
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 75.13650000002235,
+            "p50": 4552.863417000015,
+            "p95": 8704.67074999999,
+            "max": 9348.46654200001
+          },
+          "bytes": {
+            "n": 762,
+            "min": 77983,
+            "p50": 77983.0,
+            "p95": 77983,
+            "max": 77983
+          },
+          "sqlPerWave": [
+            759,
+            758,
+            754
+          ],
+          "sqlPerSuccessfulRequest": {
+            "3": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0.2899169921875,
+            "p50": 0.4881620407104492,
+            "p95": 0.7891654968261719,
+            "max": 4.8847198486328125
+          },
+          "queueMs": null,
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 64.87703323364258,
+            "p50": 70.11854648590088,
+            "p95": 77.30698585510254,
+            "max": 195.9540843963623
+          },
+          "traceCoverage": 762
+        },
+        "sit": {
+          "waves": 3,
+          "sent": 762,
+          "success": 762,
+          "http503": 0,
+          "timeouts": 0,
+          "outcomes": {
+            "success": 762
+          },
+          "allCacheHits": false,
+          "ttfbMs": {
+            "n": 762,
+            "min": 208.2371249999851,
+            "p50": 2658.6093959999853,
+            "p95": 4826.9352090000175,
+            "max": 5090.115541999985
+          },
+          "responseMs": {
+            "n": 762,
+            "min": 209.49820899998304,
+            "p50": 2670.0452499999956,
+            "p95": 4844.81912499998,
+            "max": 5091.593874999962
+          },
+          "bytes": {
+            "n": 762,
+            "min": 240233,
+            "p50": 240233.0,
+            "p95": 240233,
+            "max": 240233
+          },
+          "sqlPerWave": [
+            0,
+            0,
+            0
+          ],
+          "sqlPerSuccessfulRequest": {
+            "0": 762
+          },
+          "sqlMs": {
+            "n": 762,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "queueMs": {
+            "n": 762,
+            "min": 0.0010419999998703133,
+            "p50": 1473.3843965000005,
+            "p95": 3223.935334,
+            "max": 3489.4279599999973
+          },
+          "appToCompleteExcludingQueueMs": {
+            "n": 762,
+            "min": 87.98379099999875,
+            "p50": 173.79104149999876,
+            "p95": 233.87512600000082,
+            "max": 418.17954199999804
+          },
+          "traceCoverage": 762,
+          "visitorRouteBuildsByWave": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "matchedGzipSHA256": "064bfc88fb1b49f492467f5c4fdee9e9063b8314da52ef91618d5f2288060a1e",
+  "matchedGzipBytes": 38851,
+  "coldProcess": [
+    {
+      "target": "wp",
+      "readyMs": 58.834957999992184,
+      "firstDynamicTTFBMs": 1259.7261249999865,
+      "launchToFirstByteMs": 1318.5610829999787,
+      "sql": 99
+    },
+    {
+      "target": "sit",
+      "readyMs": 668.2821669999976,
+      "firstDynamicTTFBMs": 242.24620799999684,
+      "launchToFirstByteMs": 910.5283749999944,
+      "sql": 40
+    },
+    {
+      "target": "sit",
+      "readyMs": 675.580333000049,
+      "firstDynamicTTFBMs": 242.94887500000186,
+      "launchToFirstByteMs": 918.5292080000509,
+      "sql": 40
+    },
+    {
+      "target": "wp",
+      "readyMs": 57.82741700002225,
+      "firstDynamicTTFBMs": 1233.8648749999702,
+      "launchToFirstByteMs": 1291.6922919999924,
+      "sql": 99
+    }
+  ],
+  "editorSave": {
+    "wp": {
+      "saveMs": {
+        "n": 6,
+        "min": 119.417125,
+        "p50": 130.0683755,
+        "p95": 1457.544584,
+        "max": 1457.544584
+      },
+      "updateLocaleMs": null,
+      "publisherPreopenMs": null
+    },
+    "sit": {
+      "saveMs": {
+        "n": 6,
+        "min": 251.14129199999996,
+        "p50": 274.522979,
+        "p95": 309.872167,
+        "max": 309.872167
+      },
+      "updateLocaleMs": {
+        "n": 6,
+        "min": 2.0593750000000455,
+        "p50": 3.037583500000011,
+        "p95": 8.370542000000114,
+        "max": 8.370542000000114
+      },
+      "publisherPreopenMs": {
+        "n": 6,
+        "min": 29.843000000000018,
+        "p50": 40.35231250000001,
+        "p95": 265.230583,
+        "max": 265.230583
+      }
+    }
+  },
+  "workersPublicProbe": {
+    "edgeHit": {
+      "ttfbMs": {
+        "n": 48,
+        "min": 100.3,
+        "p50": 130.0,
+        "p95": 165.2,
+        "max": 169.0
+      },
+      "workerMs": {
+        "n": 48,
+        "min": 2.0,
+        "p50": 4.0,
+        "p95": 8.0,
+        "max": 9.0
+      },
+      "connectionMs": {
+        "n": 48,
+        "min": 0.1,
+        "p50": 0.1,
+        "p95": 0.2,
+        "max": 0.2
+      },
+      "status": {
+        "200": 48
+      }
+    },
+    "edgeMissStaticHit": {
+      "ttfbMs": {
+        "n": 23,
+        "min": 460.7,
+        "p50": 559.4,
+        "p95": 867.7,
+        "max": 904.6
+      },
+      "workerMs": {
+        "n": 23,
+        "min": 95.0,
+        "p50": 120.0,
+        "p95": 162.0,
+        "max": 174.0
+      },
+      "connectionMs": {
+        "n": 23,
+        "min": 225.3,
+        "p50": 253.3,
+        "p95": 310.7,
+        "max": 312.1
+      },
+      "status": {
+        "200": 23
+      }
+    },
+    "edgeMissStaticMiss": {
+      "ttfbMs": {
+        "n": 1,
+        "min": 997.9,
+        "p50": 997.9,
+        "p95": 997.9,
+        "max": 997.9
+      },
+      "workerMs": {
+        "n": 1,
+        "min": 276.0,
+        "p50": 276.0,
+        "p95": 276.0,
+        "max": 276.0
+      },
+      "connectionMs": {
+        "n": 1,
+        "min": 294.9,
+        "p50": 294.9,
+        "p95": 294.9,
+        "max": 294.9
+      },
+      "status": {
+        "200": 1
+      }
+    },
+    "jaHomeEdgeHit": {
+      "ttfbMs": {
+        "n": 6,
+        "min": 100.3,
+        "p50": 115.6,
+        "p95": 126.5,
+        "max": 126.5
+      },
+      "workerMs": {
+        "n": 6,
+        "min": 4.0,
+        "p50": 5.0,
+        "p95": 7.0,
+        "max": 7.0
+      },
+      "connectionMs": {
+        "n": 6,
+        "min": 0.1,
+        "p50": 0.1,
+        "p95": 0.1,
+        "max": 0.1
+      },
+      "status": {
+        "200": 6
+      }
+    },
+    "requests": 72
+  },
+  "postWaveProbes": [
+    {
+      "target": "sit",
+      "concurrency": 128,
+      "wave": 1,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 16.144374999996217
+    },
+    {
+      "target": "wp",
+      "concurrency": 128,
+      "wave": 1,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 66.27670800000487
+    },
+    {
+      "target": "wp",
+      "concurrency": 128,
+      "wave": 2,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 66.20204099999683
+    },
+    {
+      "target": "sit",
+      "concurrency": 128,
+      "wave": 2,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 16.59004200000345
+    },
+    {
+      "target": "sit",
+      "concurrency": 128,
+      "wave": 3,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 15.01729200000409
+    },
+    {
+      "target": "wp",
+      "concurrency": 128,
+      "wave": 3,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 68.3815409999952
+    },
+    {
+      "target": "wp",
+      "concurrency": 254,
+      "wave": 1,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 65.43179200000304
+    },
+    {
+      "target": "sit",
+      "concurrency": 254,
+      "wave": 1,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 15.900416999997105
+    },
+    {
+      "target": "sit",
+      "concurrency": 254,
+      "wave": 2,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 16.924167000004672
+    },
+    {
+      "target": "wp",
+      "concurrency": 254,
+      "wave": 2,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 68.96508300000278
+    },
+    {
+      "target": "wp",
+      "concurrency": 254,
+      "wave": 3,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 65.52074999999604
+    },
+    {
+      "target": "sit",
+      "concurrency": 254,
+      "wave": 3,
+      "outcome": "success",
+      "httpStatus": 200,
+      "ttfbMs": 15.255290999994031
+    }
+  ],
+  "twoConcurrentTimeoutObservation": {
+    "count": 2,
+    "clientDeadlineMs": 15000,
+    "completedPhpTraces": [
+      {
+        "work": 17512.707948684692,
+        "sql": 0.14400482177734375,
+        "template": 17500.96297264099,
+        "queryCount": 1
+      },
+      {
+        "work": 17540.339946746826,
+        "sql": 17466.87602996826,
+        "template": 17528.60188484192,
+        "queryCount": 2
+      }
+    ]
+  },
+  "catalog": {
+    "sameContentBrowser": "/reports/browser-matched-2026-11-30.json",
+    "olderBrowserFixture": "/reports/browser-retest-2026-11-30.json",
+    "november29Archive": "/reports/delivery-retest-2026-11-29.json"
+  },
+  "twoConcurrentConfirmation": {
+    "wp": {
+      "outcomes": {
+        "success": 24
+      },
+      "ttfbMs": {
+        "p50": 66.35431200000005,
+        "p95": 76.65687499999999
+      }
+    },
+    "sit": {
+      "outcomes": {
+        "success": 24
+      },
+      "ttfbMs": {
+        "p50": 26.826582999999914,
+        "p95": 33.84416599999997
+      }
+    }
+  },
+  "singleWorkerReplacement": [
+    {
+      "target": "wp",
+      "trial": 0,
+      "samples": 2,
+      "success": 2,
+      "errors": {},
+      "replacementMs": 201.77233300000034
+    },
+    {
+      "target": "sit",
+      "trial": 1,
+      "samples": 14,
+      "success": 14,
+      "errors": {},
+      "replacementMs": 1444.9982080000004
+    },
+    {
+      "target": "sit",
+      "trial": 2,
+      "samples": 92,
+      "success": 92,
+      "errors": {},
+      "replacementMs": 9409.963625
+    },
+    {
+      "target": "wp",
+      "trial": 3,
+      "samples": 2,
+      "success": 2,
+      "errors": {},
+      "replacementMs": 208.2715420000004
+    }
+  ],
+  "singleWorkerReplacementProtocol": "One worker killed with a warm surviving worker on each backend. PHP-FPM spawned a replacement. The test supervisor launched a new Node process on the same port. About 10 requests per second until the first verified replacement response. Two trials per backend.",
+  "workersR2ReadBreakdown": {
+    "date": "2026-11-29",
+    "location": "NRT",
+    "encoding": "gzip",
+    "pages": 6,
+    "samples": 48,
+    "scope": "Separate read-only probe Worker against published artifacts. Time includes reading and consuming the release pointer and HTML. No D1 timing was collected by this probe.",
+    "releasePointerMs": {
+      "min": 94,
+      "p50": 102.5,
+      "max": 165
+    },
+    "htmlMs": {
+      "min": 90,
+      "p50": 104.5,
+      "max": 127
+    },
+    "sequentialReadsMs": {
+      "min": 184,
+      "p50": 209.0,
+      "max": 270
+    }
+  }
+}

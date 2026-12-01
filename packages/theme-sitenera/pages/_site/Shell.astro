@@ -1,0 +1,68 @@
+---
+import { copy, repository, url, type Locale } from "./content";
+import logoUrl from "../../../../apps/admin/src/assets/sitenera.svg?url&no-inline";
+import "./site.css";
+
+interface Props {
+  locale: Locale;
+  path?: string;
+  title: string;
+  description: string;
+}
+const { locale, path = "", title, description } = Astro.props;
+const t = copy[locale];
+const other = locale === "zh" ? "en" : "zh";
+const nav = ["", "docs", "about"];
+const pageTitle = `${title} · Sitenera`;
+const site = Astro.site;
+const absolute = (target: Locale) => new URL(url(target, path), site).href;
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f4f0e7" />
+    <title>{pageTitle}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sitenera" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {!site && <meta name="robots" content="noindex" />}
+    {site && (
+      <>
+        <link rel="canonical" href={absolute(locale)} />
+        <meta property="og:url" content={absolute(locale)} />
+        <link rel="alternate" hreflang="zh-CN" href={absolute("zh")} />
+        <link rel="alternate" hreflang="en" href={absolute("en")} />
+        <link rel="alternate" hreflang="x-default" href={absolute("zh")} />
+      </>
+    )}
+    <link rel="icon" type="image/svg+xml" href={logoUrl} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={url(locale)}><span aria-hidden="true"><span class="brand-mark" style={{ maskImage: `url(${JSON.stringify(logoUrl)})` }}></span></span>Sitenera</a>
+        <nav aria-label={locale === "zh" ? "主导航" : "Main navigation"}>
+          {nav.map((item, i) => <a href={url(locale, item)} class:list={{ selected: item === path || (item === "docs" && path.startsWith("docs/")) }} aria-current={item === path ? "page" : undefined}>{t.nav[i]}</a>)}
+        </nav>
+        <div class="utilities">
+          <a href={url(other, path)} lang={copy[other].lang} hreflang={copy[other].lang}>{t.other}</a>
+          <a class="github" href={repository}>GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <div class="wrap footer-inner">
+        <a class="brand" href={url(locale)}><span aria-hidden="true"><span class="brand-mark" style={{ maskImage: `url(${JSON.stringify(logoUrl)})` }}></span></span>Sitenera</a>
+        <small>{t.footer}</small>
+        <a href={url(locale, "about")}>{t.aboutTitle}</a>
+        <a href={repository + "/issues"}>{t.issues} ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>

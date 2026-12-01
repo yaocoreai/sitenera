@@ -1,0 +1,1818 @@
+{
+  "date": "2026-11-30",
+  "scope": "Isolated local dynamic champion comparison. The Japanese homepage was rebuilt from source content in native Elementor containers and widgets. Browser checks exercised the menu, hero navigation, and search form presence. Browser paint timings, exact layout parity, and third-party business integrations are outside this timed server test.",
+  "protocol": {
+    "phase": "native-elementor-plain-warm",
+    "path": "/ja-jp",
+    "wpCanonicalTrailingSlash": true,
+    "nodeHtmlCache": "isolated build bypass",
+    "wpPageCache": "disabled",
+    "upstreamConnectionReuse": {
+      "wp": false,
+      "sit": false
+    },
+    "upstreamResponseBuffering": {
+      "enabled": true,
+      "initialKiB": 32,
+      "bufferCount": 8,
+      "bufferKiB": 32,
+      "busyKiB": 64,
+      "tempFileSpill": false
+    },
+    "applicationTracing": false,
+    "clientTransport": "preconnected HTTP/1.1; identity encoding",
+    "cpuPerBackend": 2,
+    "memoryMiBPerBackend": 768,
+    "processesPerBackend": 2,
+    "renderSlotsPerNodeProcess": 1,
+    "nodeWaitingQueuePerProcess": 128,
+    "deadlineMs": 15000,
+    "ladder": [
+      [
+        1,
+        12
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        32,
+        3
+      ],
+      [
+        64,
+        3
+      ],
+      [
+        128,
+        3
+      ],
+      [
+        254,
+        3
+      ]
+    ],
+    "success": "complete HTTP 200 Japanese HTML with matched fixture and no HTML cache or tracing markers"
+  },
+  "runtime": {
+    "measurement": "No application tracing; Sitenera copy only bypasses full-page HTML cache; WordPress WP_CACHE is off",
+    "wordpress": "8.4.28 7.1.5",
+    "plugins": "* Plugin Name: Elementor\n * Version: 4.4.2\n * Plugin Name:       Polylang\n * Version:           3.9.2",
+    "fpmWorkers": 2,
+    "node": "v22.22.0",
+    "nodeWorkers": 2,
+    "mysql": "8.4.13",
+    "nodeRenderConcurrency": 1,
+    "nodeRenderQueueSize": 128,
+    "nginx": "nginx version: nginx/1.29.7",
+    "cpuPerBackend": 2,
+    "memoryMiBPerBackend": 768,
+    "redis": "fresh dedicated container, WP db 2, Sitenera db 4",
+    "artifactBootSha256": "32dc871ccc37d552d5213f7b8569fa74d0b92f4f4671c5479659629802d67706"
+  },
+  "fixture": {
+    "topLevelContainers": 12,
+    "widgetTypes": {
+      "image": 53,
+      "text-editor": 53,
+      "button": 77,
+      "icon-list": 1,
+      "shortcode": 1,
+      "heading": 7,
+      "video": 1
+    },
+    "imageOccurrences": 53,
+    "imageURLs": 51,
+    "linkURLs": 88,
+    "productURLs": 43,
+    "video": 1,
+    "searchForms": 1,
+    "sections": [
+      "hero",
+      "stats",
+      "products",
+      "factories",
+      "credentials",
+      "environment",
+      "overview",
+      "benefits",
+      "contact"
+    ],
+    "actualImageOccurrences": 53,
+    "sourceImageOccurrences": 54,
+    "checkedJpHeadings": 7,
+    "missingLinks": [],
+    "missingImages": [],
+    "videoPreload": "none",
+    "htmlWidgets": 0
+  },
+  "gatewaySettings": {
+    "fastcgiKeepConn": "off",
+    "proxyConnection": "close",
+    "responseBuffering": {
+      "enabled": true,
+      "initialKiB": 32,
+      "bufferCount": 8,
+      "bufferKiB": 32,
+      "busyKiB": 64,
+      "tempFileSpill": false
+    }
+  },
+  "wordpressOpcacheEnabled": true,
+  "htmlFixtureBytes": {
+    "wp": 157420,
+    "sit": 240207
+  },
+  "concurrency": {
+    "1": {
+      "wp": {
+        "sent": 12,
+        "success": 12,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 12
+        },
+        "ttfbMs": {
+          "min": 52.97691599999962,
+          "p50": 55.15037550000011,
+          "p95": 60.445000000000164,
+          "max": 60.445000000000164
+        },
+        "bodyBytes": {
+          "min": 157420,
+          "p50": 157420.0,
+          "p95": 157420,
+          "max": 157420
+        },
+        "responseMs": {
+          "min": 54.660915999999816,
+          "p50": 56.891771500000004,
+          "p95": 62.63816600000018,
+          "max": 62.63816600000018
+        },
+        "sqlByWave": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 3,
+            "elapsedMs": 62.70920799999976,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 3,
+            "elapsedMs": 57.34162500000002,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 3,
+            "elapsedMs": 56.21220799999992,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 4,
+            "sql": 3,
+            "elapsedMs": 56.512666999999965,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 5,
+            "sql": 3,
+            "elapsedMs": 59.89879199999996,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 6,
+            "sql": 3,
+            "elapsedMs": 58.03987499999994,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 7,
+            "sql": 3,
+            "elapsedMs": 56.06637499999988,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 8,
+            "sql": 3,
+            "elapsedMs": 59.405583000000206,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 9,
+            "sql": 3,
+            "elapsedMs": 58.2052920000001,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 10,
+            "sql": 3,
+            "elapsedMs": 55.012666999999965,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 11,
+            "sql": 3,
+            "elapsedMs": 56.015667000000576,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 12,
+            "sql": 3,
+            "elapsedMs": 54.70208399999956,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "sit": {
+        "sent": 12,
+        "success": 12,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 12
+        },
+        "ttfbMs": {
+          "min": 16.277624999999716,
+          "p50": 17.39770850000059,
+          "p95": 26.107375000000047,
+          "max": 26.107375000000047
+        },
+        "bodyBytes": {
+          "min": 240207,
+          "p50": 240207.0,
+          "p95": 240207,
+          "max": 240207
+        },
+        "responseMs": {
+          "min": 16.756917000000158,
+          "p50": 17.748124999999845,
+          "p95": 26.342583000000104,
+          "max": 26.342583000000104
+        },
+        "sqlByWave": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 0,
+            "elapsedMs": 20.271624999999858,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 0,
+            "elapsedMs": 19.898957999999766,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 0,
+            "elapsedMs": 17.526208000000224,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 4,
+            "sql": 0,
+            "elapsedMs": 16.804916999999932,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 5,
+            "sql": 0,
+            "elapsedMs": 18.667917000000216,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 6,
+            "sql": 0,
+            "elapsedMs": 16.797000000000025,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 7,
+            "sql": 0,
+            "elapsedMs": 17.812333000000308,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 8,
+            "sql": 0,
+            "elapsedMs": 17.33070799999996,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 9,
+            "sql": 0,
+            "elapsedMs": 26.3728329999999,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 10,
+            "sql": 0,
+            "elapsedMs": 25.905416999999943,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 11,
+            "sql": 0,
+            "elapsedMs": 17.727708000000348,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 12,
+            "sql": 0,
+            "elapsedMs": 17.746916000000056,
+            "outcomes": {
+              "success": 1
+            },
+            "status": {
+              "200": 1
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "siteneraMinusWordPressP95Ms": -34.337625000000116
+    },
+    "2": {
+      "wp": {
+        "sent": 12,
+        "success": 12,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 12
+        },
+        "ttfbMs": {
+          "min": 55.231416999999965,
+          "p50": 55.85614600000008,
+          "p95": 56.13337500000034,
+          "max": 56.13337500000034
+        },
+        "bodyBytes": {
+          "min": 157420,
+          "p50": 157420.0,
+          "p95": 157420,
+          "max": 157420
+        },
+        "responseMs": {
+          "min": 57.23662500000046,
+          "p50": 57.800500000000284,
+          "p95": 69.97662500000024,
+          "max": 69.97662500000024
+        },
+        "sqlByWave": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 6,
+            "elapsedMs": 57.94783300000017,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 6,
+            "elapsedMs": 70.07887499999924,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 6,
+            "elapsedMs": 57.684416000000056,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 4,
+            "sql": 6,
+            "elapsedMs": 57.62879199999952,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 5,
+            "sql": 6,
+            "elapsedMs": 69.95283399999971,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 6,
+            "sql": 6,
+            "elapsedMs": 58.09308300000066,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "sit": {
+        "sent": 12,
+        "success": 12,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 12
+        },
+        "ttfbMs": {
+          "min": 15.16937499999949,
+          "p50": 17.4096040000004,
+          "p95": 38.93525000000045,
+          "max": 38.93525000000045
+        },
+        "bodyBytes": {
+          "min": 240207,
+          "p50": 240207.0,
+          "p95": 240207,
+          "max": 240207
+        },
+        "responseMs": {
+          "min": 15.69774999999936,
+          "p50": 17.74035400000048,
+          "p95": 39.30345900000066,
+          "max": 39.30345900000066
+        },
+        "sqlByWave": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 0,
+            "elapsedMs": 30.7368749999996,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 0,
+            "elapsedMs": 39.34229200000027,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 0,
+            "elapsedMs": 31.955958000000464,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 4,
+            "sql": 0,
+            "elapsedMs": 17.939416999999594,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 5,
+            "sql": 0,
+            "elapsedMs": 19.15770799999973,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 6,
+            "sql": 0,
+            "elapsedMs": 21.561083999999937,
+            "outcomes": {
+              "success": 2
+            },
+            "status": {
+              "200": 2
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "siteneraMinusWordPressP95Ms": -17.19812499999989
+    },
+    "4": {
+      "wp": {
+        "sent": 20,
+        "success": 20,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 20
+        },
+        "ttfbMs": {
+          "min": 54.90712499999972,
+          "p50": 85.47929099999965,
+          "p95": 118.1191659999995,
+          "max": 157.42554100000052
+        },
+        "bodyBytes": {
+          "min": 157420,
+          "p50": 157420.0,
+          "p95": 157420,
+          "max": 157420
+        },
+        "responseMs": {
+          "min": 57.15070800000012,
+          "p50": 93.71106249999957,
+          "p95": 130.28699999999935,
+          "max": 159.28187500000058
+        },
+        "sqlByWave": [
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 12,
+            "elapsedMs": 113.37987500000054,
+            "outcomes": {
+              "success": 4
+            },
+            "status": {
+              "200": 4
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 12,
+            "elapsedMs": 114.56950000000052,
+            "outcomes": {
+              "success": 4
+            },
+            "status": {
+              "200": 4
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 12,
+            "elapsedMs": 159.36641599999984,
+            "outcomes": {
+              "success": 4
+            },
+            "status": {
+              "200": 4
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 4,
+            "sql": 12,
+            "elapsedMs": 116.85637499999939,
+            "outcomes": {
+              "success": 4
+            },
+            "status": {
+              "200": 4
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 5,
+            "sql": 12,
+            "elapsedMs": 130.41475000000082,
+            "outcomes": {
+              "success": 4
+            },
+            "status": {
+              "200": 4
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "sit": {
+        "sent": 20,
+        "success": 20,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 20
+        },
+        "ttfbMs": {
+          "min": 17.48108299999967,
+          "p50": 28.063041500000054,
+          "p95": 46.71862500000043,
+          "max": 50.20562500000051
+        },
+        "bodyBytes": {
+          "min": 240207,
+          "p50": 240207.0,
+          "p95": 240207,
+          "max": 240207
+        },
+        "responseMs": {
+          "min": 18.376374999999825,
+          "p50": 29.01245800000015,
+          "p95": 47.114959000000454,
+          "max": 50.67095800000061
+        },
+        "sqlByWave": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 0,
+            "elapsedMs": 46.36204199999975,
+            "outcomes": {
+              "success": 4
+            },
+            "status": {
+              "200": 4
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 0,
+            "elapsedMs": 45.26104200000009,
+            "outcomes": {
+              "success": 4
+            },
+            "status": {
+              "200": 4
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 0,
+            "elapsedMs": 35.31566700000076,
+            "outcomes": {
+              "success": 4
+            },
+            "status": {
+              "200": 4
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 4,
+            "sql": 0,
+            "elapsedMs": 50.798124999999345,
+            "outcomes": {
+              "success": 4
+            },
+            "status": {
+              "200": 4
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 5,
+            "sql": 0,
+            "elapsedMs": 47.166708000000654,
+            "outcomes": {
+              "success": 4
+            },
+            "status": {
+              "200": 4
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "siteneraMinusWordPressP95Ms": -71.40054099999907
+    },
+    "8": {
+      "wp": {
+        "sent": 32,
+        "success": 32,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 32
+        },
+        "ttfbMs": {
+          "min": 57.01312499999949,
+          "p50": 145.29945850000058,
+          "p95": 237.91941700000007,
+          "max": 238.2921669999996
+        },
+        "bodyBytes": {
+          "min": 157420,
+          "p50": 157420.0,
+          "p95": 157420,
+          "max": 157420
+        },
+        "responseMs": {
+          "min": 59.180875000000015,
+          "p50": 147.4290630000005,
+          "p95": 239.8178340000004,
+          "max": 247.57174999999916
+        },
+        "sqlByWave": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 24,
+            "elapsedMs": 231.72541700000056,
+            "outcomes": {
+              "success": 8
+            },
+            "status": {
+              "200": 8
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 24,
+            "elapsedMs": 239.9569590000001,
+            "outcomes": {
+              "success": 8
+            },
+            "status": {
+              "200": 8
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 24,
+            "elapsedMs": 228.49724999999853,
+            "outcomes": {
+              "success": 8
+            },
+            "status": {
+              "200": 8
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 4,
+            "sql": 24,
+            "elapsedMs": 247.61854200000016,
+            "outcomes": {
+              "success": 8
+            },
+            "status": {
+              "200": 8
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "sit": {
+        "sent": 32,
+        "success": 32,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 32
+        },
+        "ttfbMs": {
+          "min": 18.034708999999566,
+          "p50": 50.746666500000174,
+          "p95": 138.09141600000112,
+          "max": 145.23904100000073
+        },
+        "bodyBytes": {
+          "min": 240207,
+          "p50": 240207.0,
+          "p95": 240207,
+          "max": 240207
+        },
+        "responseMs": {
+          "min": 18.647750000000087,
+          "p50": 51.487771000000066,
+          "p95": 138.8323330000003,
+          "max": 145.76491600000008
+        },
+        "sqlByWave": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 0,
+            "elapsedMs": 78.68304199999966,
+            "outcomes": {
+              "success": 8
+            },
+            "status": {
+              "200": 8
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 0,
+            "elapsedMs": 92.84612500000003,
+            "outcomes": {
+              "success": 8
+            },
+            "status": {
+              "200": 8
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 0,
+            "elapsedMs": 145.9439999999995,
+            "outcomes": {
+              "success": 8
+            },
+            "status": {
+              "200": 8
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 4,
+            "sql": 0,
+            "elapsedMs": 121.85925000000134,
+            "outcomes": {
+              "success": 8
+            },
+            "status": {
+              "200": 8
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "siteneraMinusWordPressP95Ms": -99.82800099999895
+    },
+    "16": {
+      "wp": {
+        "sent": 48,
+        "success": 48,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 48
+        },
+        "ttfbMs": {
+          "min": 57.60754199999974,
+          "p50": 259.94877050000014,
+          "p95": 459.756707999999,
+          "max": 474.67416700000103
+        },
+        "bodyBytes": {
+          "min": 157420,
+          "p50": 157420.0,
+          "p95": 157420,
+          "max": 157420
+        },
+        "responseMs": {
+          "min": 59.779583999999886,
+          "p50": 268.1968955000002,
+          "p95": 461.39858300000014,
+          "max": 476.54654200000004
+        },
+        "sqlByWave": [
+          48,
+          48,
+          48
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 48,
+            "elapsedMs": 461.5310420000005,
+            "outcomes": {
+              "success": 16
+            },
+            "status": {
+              "200": 16
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 48,
+            "elapsedMs": 476.66470800000025,
+            "outcomes": {
+              "success": 16
+            },
+            "status": {
+              "200": 16
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 48,
+            "elapsedMs": 453.71991699999853,
+            "outcomes": {
+              "success": 16
+            },
+            "status": {
+              "200": 16
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "sit": {
+        "sent": 48,
+        "success": 48,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 48
+        },
+        "ttfbMs": {
+          "min": 18.66204099999959,
+          "p50": 96.46131250000053,
+          "p95": 227.7744590000002,
+          "max": 296.7484999999997
+        },
+        "bodyBytes": {
+          "min": 240207,
+          "p50": 240207.0,
+          "p95": 240207,
+          "max": 240207
+        },
+        "responseMs": {
+          "min": 19.3659579999985,
+          "p50": 97.16241650000029,
+          "p95": 228.15999999999985,
+          "max": 297.2729159999999
+        },
+        "sqlByWave": [
+          0,
+          0,
+          0
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 0,
+            "elapsedMs": 208.23695899999984,
+            "outcomes": {
+              "success": 16
+            },
+            "status": {
+              "200": 16
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 0,
+            "elapsedMs": 205.05845800000134,
+            "outcomes": {
+              "success": 16
+            },
+            "status": {
+              "200": 16
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 0,
+            "elapsedMs": 297.4224579999991,
+            "outcomes": {
+              "success": 16
+            },
+            "status": {
+              "200": 16
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "siteneraMinusWordPressP95Ms": -231.98224899999877
+    },
+    "32": {
+      "wp": {
+        "sent": 96,
+        "success": 96,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 96
+        },
+        "ttfbMs": {
+          "min": 56.44233399999939,
+          "p50": 482.6753335000003,
+          "p95": 907.9520840000005,
+          "max": 985.4820830000008
+        },
+        "bodyBytes": {
+          "min": 157420,
+          "p50": 157420.0,
+          "p95": 157420,
+          "max": 157420
+        },
+        "responseMs": {
+          "min": 58.49604200000067,
+          "p50": 484.78937550000046,
+          "p95": 909.8935839999995,
+          "max": 987.3735420000012
+        },
+        "sqlByWave": [
+          96,
+          96,
+          96
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 96,
+            "elapsedMs": 908.9390409999996,
+            "outcomes": {
+              "success": 32
+            },
+            "status": {
+              "200": 32
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 96,
+            "elapsedMs": 910.072709,
+            "outcomes": {
+              "success": 32
+            },
+            "status": {
+              "200": 32
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 96,
+            "elapsedMs": 987.4742499999993,
+            "outcomes": {
+              "success": 32
+            },
+            "status": {
+              "200": 32
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "sit": {
+        "sent": 96,
+        "success": 96,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 96
+        },
+        "ttfbMs": {
+          "min": 18.88787500000035,
+          "p50": 231.4439999999995,
+          "p95": 448.5434580000001,
+          "max": 539.3188329999994
+        },
+        "bodyBytes": {
+          "min": 240207,
+          "p50": 240207.0,
+          "p95": 240207,
+          "max": 240207
+        },
+        "responseMs": {
+          "min": 20.31225000000086,
+          "p50": 232.27337499999976,
+          "p95": 451.12375000000065,
+          "max": 539.6212909999995
+        },
+        "sqlByWave": [
+          0,
+          0,
+          0
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 0,
+            "elapsedMs": 539.8303749999995,
+            "outcomes": {
+              "success": 32
+            },
+            "status": {
+              "200": 32
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 0,
+            "elapsedMs": 512.5352089999997,
+            "outcomes": {
+              "success": 32
+            },
+            "status": {
+              "200": 32
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 0,
+            "elapsedMs": 442.04025,
+            "outcomes": {
+              "success": 32
+            },
+            "status": {
+              "200": 32
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "siteneraMinusWordPressP95Ms": -459.40862600000037
+    },
+    "64": {
+      "wp": {
+        "sent": 192,
+        "success": 192,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 192
+        },
+        "ttfbMs": {
+          "min": 57.96804200000042,
+          "p50": 978.3946460000006,
+          "p95": 1880.2248749999999,
+          "max": 1974.648000000001
+        },
+        "bodyBytes": {
+          "min": 157420,
+          "p50": 157420.0,
+          "p95": 157420,
+          "max": 157420
+        },
+        "responseMs": {
+          "min": 60.04866700000275,
+          "p50": 980.3296249999985,
+          "p95": 1882.3739580000001,
+          "max": 1988.3147919999974
+        },
+        "sqlByWave": [
+          192,
+          189,
+          190
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 192,
+            "elapsedMs": 1882.890916999997,
+            "outcomes": {
+              "success": 64
+            },
+            "status": {
+              "200": 64
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 189,
+            "elapsedMs": 1965.9569999999985,
+            "outcomes": {
+              "success": 64
+            },
+            "status": {
+              "200": 64
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 190,
+            "elapsedMs": 1988.609209000002,
+            "outcomes": {
+              "success": 64
+            },
+            "status": {
+              "200": 64
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "sit": {
+        "sent": 192,
+        "success": 192,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 192
+        },
+        "ttfbMs": {
+          "min": 22.88737499999843,
+          "p50": 612.0914375000011,
+          "p95": 1118.9405000000006,
+          "max": 1197.8658340000002
+        },
+        "bodyBytes": {
+          "min": 240207,
+          "p50": 240207.0,
+          "p95": 240207,
+          "max": 240207
+        },
+        "responseMs": {
+          "min": 24.040124999999534,
+          "p50": 612.6993540000003,
+          "p95": 1120.208375000002,
+          "max": 1198.130709000001
+        },
+        "sqlByWave": [
+          0,
+          0,
+          0
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 0,
+            "elapsedMs": 1146.6347920000007,
+            "outcomes": {
+              "success": 64
+            },
+            "status": {
+              "200": 64
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 0,
+            "elapsedMs": 1151.0505830000002,
+            "outcomes": {
+              "success": 64
+            },
+            "status": {
+              "200": 64
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 0,
+            "elapsedMs": 1198.540917000002,
+            "outcomes": {
+              "success": 64
+            },
+            "status": {
+              "200": 64
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "siteneraMinusWordPressP95Ms": -761.2843749999993
+    },
+    "128": {
+      "wp": {
+        "sent": 384,
+        "success": 384,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 384
+        },
+        "ttfbMs": {
+          "min": 57.50841699999728,
+          "p50": 1932.924332999999,
+          "p95": 3688.4990000000034,
+          "max": 4052.058416
+        },
+        "bodyBytes": {
+          "min": 157420,
+          "p50": 157420.0,
+          "p95": 157420,
+          "max": 157420
+        },
+        "responseMs": {
+          "min": 59.44287500000064,
+          "p50": 1938.2699795000008,
+          "p95": 3690.5002079999977,
+          "max": 4053.8378329999978
+        },
+        "sqlByWave": [
+          381,
+          382,
+          377
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 381,
+            "elapsedMs": 3798.2191669999993,
+            "outcomes": {
+              "success": 128
+            },
+            "status": {
+              "200": 128
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 382,
+            "elapsedMs": 3690.8300420000014,
+            "outcomes": {
+              "success": 128
+            },
+            "status": {
+              "200": 128
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 377,
+            "elapsedMs": 4054.2324169999993,
+            "outcomes": {
+              "success": 128
+            },
+            "status": {
+              "200": 128
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "sit": {
+        "sent": 384,
+        "success": 384,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 384
+        },
+        "ttfbMs": {
+          "min": 22.128458999999566,
+          "p50": 1175.957437500001,
+          "p95": 2177.616667000002,
+          "max": 2416.1485410000023
+        },
+        "bodyBytes": {
+          "min": 240207,
+          "p50": 240207.0,
+          "p95": 240207,
+          "max": 240207
+        },
+        "responseMs": {
+          "min": 24.51454200000444,
+          "p50": 1176.9474164999992,
+          "p95": 2178.2057090000017,
+          "max": 2416.4798329999976
+        },
+        "sqlByWave": [
+          0,
+          0,
+          0
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 0,
+            "elapsedMs": 2135.541416,
+            "outcomes": {
+              "success": 128
+            },
+            "status": {
+              "200": 128
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 0,
+            "elapsedMs": 2240.277666000002,
+            "outcomes": {
+              "success": 128
+            },
+            "status": {
+              "200": 128
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 0,
+            "elapsedMs": 2416.806499999999,
+            "outcomes": {
+              "success": 128
+            },
+            "status": {
+              "200": 128
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "siteneraMinusWordPressP95Ms": -1510.8823330000014
+    },
+    "254": {
+      "wp": {
+        "sent": 762,
+        "success": 762,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 762
+        },
+        "ttfbMs": {
+          "min": 60.99762500000361,
+          "p50": 3726.0560620000033,
+          "p95": 7040.563500000004,
+          "max": 7398.8239170000015
+        },
+        "bodyBytes": {
+          "min": 157420,
+          "p50": 157420.0,
+          "p95": 157420,
+          "max": 157420
+        },
+        "responseMs": {
+          "min": 63.03229100000317,
+          "p50": 3728.095228500002,
+          "p95": 7042.567666999996,
+          "max": 7400.632582999999
+        },
+        "sqlByWave": [
+          761,
+          757,
+          759
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 761,
+            "elapsedMs": 7401.501833000002,
+            "outcomes": {
+              "success": 254
+            },
+            "status": {
+              "200": 254
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 757,
+            "elapsedMs": 7390.832166,
+            "outcomes": {
+              "success": 254
+            },
+            "status": {
+              "200": 254
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 759,
+            "elapsedMs": 7365.331374999994,
+            "outcomes": {
+              "success": 254
+            },
+            "status": {
+              "200": 254
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "sit": {
+        "sent": 762,
+        "success": 762,
+        "http503": 0,
+        "timeout": 0,
+        "outcomes": {
+          "success": 762
+        },
+        "ttfbMs": {
+          "min": 20.27929199999926,
+          "p50": 2449.5760625000003,
+          "p95": 4449.651290999987,
+          "max": 5088.038667000001
+        },
+        "bodyBytes": {
+          "min": 240207,
+          "p50": 240207.0,
+          "p95": 240207,
+          "max": 240207
+        },
+        "responseMs": {
+          "min": 21.305249999997613,
+          "p50": 2450.417125,
+          "p95": 4450.321249999994,
+          "max": 5088.394167000006
+        },
+        "sqlByWave": [
+          0,
+          0,
+          0
+        ],
+        "waves": [
+          {
+            "id": 1,
+            "sql": 0,
+            "elapsedMs": 4494.252541000002,
+            "outcomes": {
+              "success": 254
+            },
+            "status": {
+              "200": 254
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 2,
+            "sql": 0,
+            "elapsedMs": 4158.536166999998,
+            "outcomes": {
+              "success": 254
+            },
+            "status": {
+              "200": 254
+            },
+            "timeoutsByStage": {}
+          },
+          {
+            "id": 3,
+            "sql": 0,
+            "elapsedMs": 5089.012417000005,
+            "outcomes": {
+              "success": 254
+            },
+            "status": {
+              "200": 254
+            },
+            "timeoutsByStage": {}
+          }
+        ]
+      },
+      "siteneraMinusWordPressP95Ms": -2590.9122090000164
+    }
+  }
+}
