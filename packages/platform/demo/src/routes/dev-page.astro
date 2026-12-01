@@ -1,0 +1,22 @@
+---
+import VisitorView from "@platform/theme/visitor-view.astro";
+import { pageAt, inspectPage } from "../catalog.ts";
+import { demoPageSeo } from "../page-seo.ts";
+import { useMockRuntime } from "../runtime.ts";
+import { queryHomeEntries, withHomeSections } from "../home-sections.ts";
+
+export const prerender = false;
+const source = pageAt(Astro.url.pathname);
+if (!source) {
+  if (Astro.url.pathname === "/") return Astro.redirect("/_demo");
+  return new Response("Demo page not found", { status: 404 });
+}
+const { payload, issues } = inspectPage(source, Astro.url);
+if (issues.length) return new Response(issues.join("\n"), {
+  status: 422, headers: { "Content-Type": "text/plain; charset=utf-8" },
+});
+const home = source.page.path === "/";
+useMockRuntime(Astro.locals, source.page.path, home ? queryHomeEntries : undefined);
+const shown = home ? withHomeSections(payload, Astro.locals) : payload;
+---
+<VisitorView payload={demoPageSeo(shown)} />

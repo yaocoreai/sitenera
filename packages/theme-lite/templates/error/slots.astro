@@ -1,0 +1,7 @@
+---
+import SlotLayout from "@platform/theme/slot-layout.astro";
+import type { SlotPreviewRuntime } from "@platform/theme/slot-preview.ts";
+
+const { runtime } = Astro.props as { runtime: SlotPreviewRuntime };
+---
+<SlotLayout runtime={runtime} />

@@ -1,0 +1,67 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sitenera",
+  "main": "./apps/sitenera/src/service/workers-entry.ts",
+  "compatibility_date": "2026-08-27",
+  "compatibility_flags": ["nodejs_compat", "enable_request_signal"],
+  "workers_dev": true,
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
+  "env": {
+    "cloudflare": {
+      "name": "sitenera-cloudflare",
+      "workers_dev": false,
+      "preview_urls": false,
+      "observability": { "logs": { "enabled": true, "invocation_logs": false } },
+      // This environment declares its own D1, KV, R2, queues, durable objects, analytics, and variables.
+      // These placeholder resource identifiers are for local simulation. Use private bindings for remote access.
+      // The local:cloudflare sync target also uses this environment.
+      "d1_databases": [
+        { "binding": "DB", "database_name": "sitenera-local", "database_id": "00000000-0000-0000-0000-000000000001" }
+      ],
+      "kv_namespaces": [
+        { "binding": "SERVICE_CACHE", "id": "00000000000000000000000000000001" }
+      ],
+      // Uncomment the example R2 binding after configuring a remote bucket. Browser uploads use presigned S3 API URLs.
+      "r2_buckets": [
+        { "binding": "STORAGE", "bucket_name": "sitenera-local" },
+        { "binding": "TELEMETRY_HISTORY", "bucket_name": "sitenera-local-telemetry-history" }
+      ],
+      // The dataset becomes queryable after its first write. Configure SQL API credentials separately.
+      "analytics_engine_datasets": [
+        { "binding": "TELEMETRY_SITE_TRAFFIC_V2", "dataset": "site_traffic_v2" }
+      ],
+      "queues": {
+        "producers": [
+          { "binding": "QUEUE", "queue": "sitenera-default" },
+          { "binding": "QUEUE_DLQ", "queue": "sitenera-default-dlq" }
+        ],
+        "consumers": [
+          {
+            "queue": "sitenera-default",
+            "dead_letter_queue": "sitenera-default-dlq",
+            "max_batch_size": 20,
+            "max_batch_timeout": 1,
+            "max_retries": 3
+          }
+        ]
+      },
+      // Heartbeats, job recovery, and coordination locks require this binding.
+      "durable_objects": {
+        "bindings": [
+          { "name": "COORDINATION", "class_name": "CoordinationDurableObject" },
+          { "name": "DOCUMENT_ARCHIVE", "class_name": "DocumentArchiveDurableObject" },
+          { "name": "TRANSLATION_PUBLICATION", "class_name": "TranslationPublicationDurableObject" },
+          { "name": "DOCUMENT_VERSION_PUBLICATION", "class_name": "DocumentVersionPublicationDurableObject" }
+        ]
+      },
+      "migrations": [
+        { "tag": "v1", "new_sqlite_classes": ["CoordinationDurableObject"] },
+        { "tag": "v2", "new_sqlite_classes": ["DocumentArchiveDurableObject"] },
+        { "tag": "v3", "new_sqlite_classes": ["TranslationPublicationDurableObject"] },
+        { "tag": "v4", "new_sqlite_classes": ["DocumentVersionPublicationDurableObject"] }
+      ]
+    }
+  }
+}

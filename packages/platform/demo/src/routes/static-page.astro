@@ -1,0 +1,16 @@
+---
+import VisitorView from "@platform/theme/visitor-view.astro";
+import { exportedPages, inspectPage, pageAt } from "../catalog.ts";
+import { demoPageSeo } from "../page-seo.ts";
+import { useMockRuntime } from "../runtime.ts";
+
+export function getStaticPaths() {
+  return exportedPages().map(({ page }) => ({ params: { path: page.path.slice(1) || undefined } }));
+}
+
+const source = pageAt(Astro.url.pathname);
+if (!source) throw new Error(`Unknown demo page: ${Astro.url.pathname}`);
+const { payload } = inspectPage(source, Astro.url);
+useMockRuntime(Astro.locals, source.page.path);
+---
+<VisitorView payload={demoPageSeo(payload)} />

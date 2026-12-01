@@ -1,0 +1,36 @@
+---
+import type { ErrorPayload, PagePayload } from "@platform/theme/payload.ts";
+import { documentRootAttributes } from "@platform/theme/document-root.ts";
+import { readString } from "@platform/theme/refs.ts";
+import { seoContract } from "@platform/theme/seo-contract.ts";
+import CmsKernel from "@platform/theme/cms-kernel.astro";
+import Seo from "@platform/theme/seo.astro";
+import Injections from "@platform/theme/document-injections.astro";
+import Link from "@platform/theme/ui/link.astro";
+import { documentLanguage } from "@platform/theme/ui/link.ts";
+import "../assets/theme.css";
+
+const { payload } = Astro.props as { payload: PagePayload | ErrorPayload };
+const title = readString(payload.site?.fields?.[seoContract.site.title]) || "Sitenera Lite";
+---
+<!doctype html>
+<html lang={documentLanguage(payload.locale)} {...documentRootAttributes(payload, Astro.request, Astro.locals)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <CmsKernel payload={payload} />
+    <Injections payload={payload} mode="subscriptions" />
+    <Seo payload={payload} />
+    <Injections payload={payload} placement="head-start" />
+    <Injections payload={payload} placement="head-end" />
+  </head>
+  <body>
+    <Injections payload={payload} placement="body-start" />
+    <header class="lite-header">
+      <div class="lite-wrap"><Link payload={payload} href="/">{title}</Link></div>
+    </header>
+    <main id="main" class="lite-wrap"><slot /></main>
+    <footer class="lite-footer"><div class="lite-wrap">{title}</div></footer>
+    <Injections payload={payload} placement="body-end" />
+  </body>
+</html>

@@ -1,0 +1,42 @@
+server {
+  listen 80;
+  server_name _;
+  root /usr/share/nginx/html;
+
+  location = /healthz {
+    access_log off;
+    proxy_pass http://127.0.0.1:3041;
+    proxy_pass_request_body off;
+    proxy_set_header Content-Length "";
+    proxy_set_header Authorization "";
+    proxy_hide_header Cache-Control;
+    add_header Cache-Control "no-store" always;
+  }
+
+  # Cache hashed scripts long term. Missing old hashes must bypass caching so a dynamic import can recover.
+  location /assets/ {
+    try_files $uri @missing_asset;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+  }
+
+  location @missing_asset {
+    internal;
+    add_header Cache-Control "no-store" always;
+    add_header CDN-Cache-Control "no-store" always;
+    return 404;
+  }
+
+  location ~ ^/(llms\.txt$|llms(/|$)) {
+    proxy_pass http://127.0.0.1:3041;
+    proxy_pass_request_body off;
+    proxy_set_header Content-Length "";
+    proxy_set_header Authorization $http_authorization;
+    proxy_intercept_errors on;
+    error_page 502 503 504 =404 @missing_asset;
+  }
+
+  location / {
+    add_header Cache-Control "no-cache" always;
+    try_files $uri $uri/ /index.html;
+  }
+}

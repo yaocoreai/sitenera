@@ -1,0 +1,203 @@
+---
+import type { SurveyRecord } from "@platform/theme/refs.ts";
+import { blankItems, blankSource, fileInputAccept, scaleStops, surveyInputType, surveyRootAttrs, surveyView } from "./survey.ts";
+
+interface Props {
+  survey: SurveyRecord;
+  locale: string;
+  entryId?: string;
+  blockId?: string;
+}
+
+const { survey, locale, entryId, blockId } = Astro.props;
+const pageEntryId = entryId && /^[0-9a-f-]{36}$/i.test(entryId) ? entryId : undefined;
+const pageBlockId = blockId?.trim().slice(0, 64) || undefined;
+const view = surveyView(survey);
+const rootAttrs = surveyRootAttrs({ locale, entryId: pageEntryId, blockId: pageBlockId });
+const surveyKind = view.kind === "survey";
+const questions = surveyKind ? view.questions.map((question) => ({ ...question, width: 1 as const })) : view.questions;
+const field = "grid gap-1.5";
+const label = "m-0 text-sm font-medium text-foreground";
+const description = "m-0 text-xs text-muted";
+const choice = "relative cursor-pointer rounded-md border border-hairline bg-background text-foreground shadow-xs has-[:checked]:border-transparent has-[:checked]:bg-ink has-[:checked]:text-background";
+const clip = "sr-only";
+const control = "box-border h-9 w-full rounded-md border border-hairline bg-transparent px-3 text-sm text-foreground shadow-xs placeholder:text-muted";
+const rank = "flex min-h-9 w-full cursor-grab touch-none select-none items-center gap-2 rounded-md border border-hairline bg-background px-3 py-2 text-left font-[inherit] text-foreground shadow-xs data-[rank-placeholder]:border-dashed data-[rank-placeholder]:bg-muted/20 data-[rank-placeholder]:opacity-30 data-[rank-placeholder]:shadow-none data-[rank-placeholder]:[&>*]:opacity-0 data-[rank-overlay]:z-50 data-[rank-overlay]:cursor-grabbing data-[rank-overlay]:shadow-lg";
+
+function span(width: 1 | 2 | 3) {
+  if (surveyKind || width === 1) return "min-[834px]:col-span-6";
+  if (width === 3) return "min-[834px]:col-span-2";
+  return "min-[834px]:col-span-3";
+}
+---
+<div class="mt-10 text-sm text-foreground" {...rootAttrs}>
+  <script type="application/json" data-survey-payload set:html={JSON.stringify(view).replaceAll("<", "\\u003c")} />
+  <div class="grid gap-3 min-[834px]:grid-cols-6">
+    {questions.map((question) => question.type === "heading" ? (
+      <div class:list={[field, span(question.width)]}>
+        <h3 class="m-0 text-sm font-semibold text-foreground">{question.label}</h3>
+        {question.description ? <p class={description}>{question.description}</p> : null}
+      </div>
+    ) : question.type === "description" ? (
+      <div class:list={[field, span(question.width)]}>
+        <p class={description}>{question.label}</p>
+        {question.description ? <p class={description}>{question.description}</p> : null}
+      </div>
+    ) : question.type === "divider" ? (
+      <div class:list={[field, span(question.width)]}>
+        <hr class="m-0 w-full border-0 border-t border-hairline" />
+      </div>
+    ) : question.type === "hidden" ? (
+      <input type="hidden" name={question.key} value={question.placeholder} />
+    ) : question.type === "checkbox" && surveyKind ? (
+      <div class:list={[field, span(question.width)]}>
+        <span class={label}>{question.label}{question.required ? <span> *</span> : null}</span>
+        {question.description ? <p class={description}>{question.description}</p> : null}
+        <span class="flex flex-col gap-2">
+          {question.options.map((option) => (
+            <label class:list={[choice, "flex items-center px-3 py-2 font-normal"]}>
+              <input class={clip} type="checkbox" name={question.key} value={option.value} />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </span>
+      </div>
+    ) : question.type === "checkbox" && question.options.length > 1 ? (
+      <div class:list={[field, span(question.width)]}>
+        <span class={label}>{question.label}{question.required ? <span> *</span> : null}</span>
+        {question.description ? <p class={description}>{question.description}</p> : null}
+        <span class="grid gap-2">
+          {question.options.map((option) => (
+            <label class="flex items-center gap-2 text-sm text-foreground">
+              <input class="m-0" type="checkbox" name={question.key} value={option.value} />
+              {option.label}
+            </label>
+          ))}
+        </span>
+      </div>
+    ) : question.type === "image_choice" ? (
+      <div class:list={[field, span(question.width)]}>
+        <span class={label}>{question.label}{question.required ? <span> *</span> : null}</span>
+        {question.description ? <p class={description}>{question.description}</p> : null}
+        <span class="grid grid-cols-2 gap-2">
+          {question.options.map((option) => (
+            <label class:list={[choice, "flex flex-col items-center justify-center gap-2 p-3 text-center"]}>
+              <input class={clip} type="radio" name={question.key} value={option.value} />
+              {option.image ? <img class="size-16 rounded-md object-contain" src={option.image} alt="" /> : null}
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </span>
+      </div>
+    ) : question.type === "radio" ? (
+      <div class:list={[field, span(question.width)]}>
+        <span class={label}>{question.label}{question.required ? <span> *</span> : null}</span>
+        {question.description ? <p class={description}>{question.description}</p> : null}
+        <span class="flex flex-col gap-2">
+          {question.options.map((option) => (
+            <label class:list={[choice, "flex items-center px-3 py-2 font-normal"]}>
+              <input class={clip} type="radio" name={question.key} value={option.value} />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </span>
+      </div>
+    ) : question.type === "rank" ? (
+      <div class:list={[field, span(question.width)]}>
+        <span class={label}>{question.label}{question.required ? <span> *</span> : null}</span>
+        {question.description ? <p class={description}>{question.description}</p> : null}
+        <span class="relative grid gap-2" data-rank={question.key}>
+          {question.options.map((option, index) => (
+            <button type="button" class={rank} data-rank-value={option.value}>
+              <span class="w-6 shrink-0 text-xs text-muted tabular-nums" data-rank-index>{index + 1}</span>
+              <span class="min-w-0 flex-1">{option.label}</span>
+              <svg class="size-4 shrink-0 text-muted" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="12" r="1" />
+                <circle cx="9" cy="5" r="1" />
+                <circle cx="9" cy="19" r="1" />
+                <circle cx="15" cy="12" r="1" />
+                <circle cx="15" cy="5" r="1" />
+                <circle cx="15" cy="19" r="1" />
+              </svg>
+            </button>
+          ))}
+        </span>
+      </div>
+    ) : question.type === "blank" ? (
+      <div class:list={[field, span(question.width)]}>
+        {question.description ? <p class={description}>{question.description}</p> : null}
+        <span class="whitespace-pre-wrap leading-7" data-blank-line>
+          {blankItems(blankSource(question)).map((item, index, items) => item.kind === "text" ? (
+            <span>{item.text}{question.required && index === items.findIndex((entry) => entry.kind === "text") ? <span> *</span> : null}</span>
+          ) : (
+            <span class="group relative inline-grid max-w-full min-w-16 align-baseline data-[blank-wrap]:w-full" data-blank-slot>
+              <span class="pointer-events-none invisible absolute box-border whitespace-nowrap px-1" data-blank-probe aria-hidden="true">{item.placeholder || "\u00a0"}</span>
+              <span class="invisible col-start-1 row-start-1 box-border min-w-16 whitespace-nowrap border-0 border-b border-transparent bg-transparent px-1 group-data-[blank-wrap]:overflow-hidden group-data-[blank-wrap]:whitespace-nowrap" data-blank-mirror aria-hidden="true">{item.placeholder || "\u00a0"}</span>
+              <input class="col-start-1 row-start-1 box-border h-full min-w-0 appearance-none overflow-hidden whitespace-nowrap rounded-none border-0 border-b border-hairline bg-transparent px-1 text-inherit outline-none placeholder:text-muted focus-visible:border-foreground group-data-[blank-wrap]:overflow-hidden group-data-[blank-wrap]:whitespace-nowrap" data-blank={question.key} data-blank-input type="text" placeholder={item.placeholder || undefined} />
+            </span>
+          ))}
+          {question.required && blankItems(blankSource(question)).every((entry) => entry.kind !== "text") ? <span>*</span> : null}
+        </span>
+      </div>
+    ) : question.type === "nps" && question.scale ? (
+      <div class:list={[field, span(question.width)]}>
+        <span class={label}>{question.label}{question.required ? <span> *</span> : null}</span>
+        {question.description ? <p class={description}>{question.description}</p> : null}
+        <span class="grid gap-2">
+          <span class="flex flex-wrap gap-2">
+            {scaleStops(question.scale).map((stop) => (
+              <label class:list={[choice, "inline-flex h-8 min-w-8 items-center justify-center px-2 tabular-nums"]}>
+                <input class={clip} type="radio" name={question.key} value={stop} />
+                <span>{stop}</span>
+              </label>
+            ))}
+          </span>
+          <span class="flex justify-between text-xs text-muted">
+            <span>{question.scale.minLabel ?? question.scale.min}</span>
+            <span>{question.scale.maxLabel ?? question.scale.max}</span>
+          </span>
+        </span>
+      </div>
+    ) : (
+      <label class:list={[field, span(question.width)]}>
+        {question.type === "hidden" ? null : <span class={label}>{question.label}{question.required ? <span> *</span> : null}</span>}
+        {question.type === "hidden" || !question.description ? null : <p class={description}>{question.description}</p>}
+        {question.type === "textarea" && <textarea class:list={[control, "h-auto min-h-16 py-2"]} name={question.key} placeholder={question.placeholder} rows={question.rows || 3} minlength={question.minLength} maxlength={question.maxLength} />}
+        {question.type === "select" && (
+          <span class="relative block w-full min-w-0">
+            <select class:list={[control, "appearance-none pr-9"]} name={question.key}>
+              <option value="">{question.placeholder || ""}</option>
+              {question.options.map((option) => <option value={option.value}>{option.label}</option>)}
+            </select>
+            <svg class="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted opacity-50" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        )}
+        {question.type === "slider" && question.scale && (
+          <span class="grid gap-2">
+            <input class="w-full accent-ink" type="range" data-scale name={question.key} min={question.scale.min} max={question.scale.max} value={question.scale.min} />
+            <span class="flex justify-between text-xs text-muted">
+              <span>{question.scale.minLabel ?? question.scale.min}</span>
+              <span>{question.scale.maxLabel ?? question.scale.max}</span>
+            </span>
+          </span>
+        )}
+        {question.type === "file" && (
+          <input class:list={[control, "flex items-center py-0 file:my-0 file:mr-3 file:h-7 file:border-0 file:bg-transparent file:p-0 file:text-sm file:font-medium file:text-foreground"]} type="file" name={question.key} accept={fileInputAccept(question)} multiple={Boolean(question.maxFiles && question.maxFiles > 1)} />
+        )}
+        {question.type === "checkbox" && question.options.length <= 1 && <input class="m-0 justify-self-start self-start" type="checkbox" name={question.key} value={question.options[0]?.value || "yes"} />}
+        {question.type === "switch" && <input class="m-0 justify-self-start self-start" type="checkbox" name={question.key} value={question.options[0]?.value || "on"} />}
+        {surveyInputType(question.type) && question.type !== "hidden" && (
+          <input class={control} type={surveyInputType(question.type)} name={question.key} placeholder={question.placeholder} min={question.min} max={question.max} minlength={question.minLength} maxlength={question.maxLength} />
+        )}
+      </label>
+    ))}
+  </div>
+  <p class="mt-4 text-sm text-foreground" data-survey-message hidden></p>
+  <button class="mt-4 inline-flex h-9 items-center justify-center rounded-md border-0 bg-ink px-4 text-sm font-medium text-background hover:opacity-90" type="button" data-survey-submit>Send</button>
+</div>
+<script>
+  import { mountSurvey } from "./survey.client.ts";
+  for (const root of document.querySelectorAll<HTMLElement>("[data-survey-root]")) mountSurvey(root);
+</script>

@@ -1,0 +1,84 @@
+---
+import "@theme/assets/theme.css";
+import "./ui/asset.css";
+import type { PagePayload } from "./payload.ts";
+import type { SectionInstance } from "./slots.ts";
+import { themeCatalog } from "./catalog.ts";
+import { loadSectionViews, sectionStyles } from "./section-loader.ts";
+import { messageDefaults } from "./define.ts";
+import { sectionPreviewPayload, sectionPreviewSetting } from "./section-preview.ts";
+import { themePreviewAttributes } from "./surface.ts";
+import { prepareSectionData } from "./section-data.ts";
+
+interface Props {
+  sectionKey: string;
+  payload?: PagePayload;
+  section?: SectionInstance;
+  scroll?: boolean;
+}
+
+const { sectionKey } = Astro.props;
+const definition = themeCatalog.sections.find((item) => item.key === sectionKey);
+const views = await loadSectionViews([sectionKey]);
+const locals = Astro.locals as { sectionStyleSeen?: Set<string> };
+const seen = locals.sectionStyleSeen ??= new Set<string>();
+const styles = sectionStyles([sectionKey], seen);
+const View = views.get(sectionKey);
+if (!definition || !View) throw new Error(`Unknown section preview: ${sectionKey}`);
+const payload = Astro.props.payload ?? sectionPreviewPayload(Astro.url.origin);
+const fontViews = import.meta.glob<{ default: (props: { payload: PagePayload }) => unknown }>("@theme/layout/fonts.astro");
+const loadFonts = Object.values(fontViews)[0];
+const Fonts = (await loadFonts?.())?.default;
+const section: SectionInstance = Astro.props.section ?? {
+  id: sectionKey,
+  key: sectionKey,
+  setting: sectionPreviewSetting(definition.settings),
+  messages: messageDefaults(definition.messages),
+};
+const prepared = await prepareSectionData(payload, Astro.locals, Astro.url, section);
+---
+<!doctype html>
+<html class={Astro.props.scroll ? "scroll-preview" : undefined} {...themePreviewAttributes(Astro.url, payload)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {Fonts && <Fonts payload={payload} />}
+    <style is:inline>
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      .scroll-preview,
+      .scroll-preview body { overflow: auto; }
+    </style>
+    {styles.map((css) => <style is:inline set:html={css} />)}
+  </head>
+  <body>
+    <View payload={prepared} section={section} />
+    <script is:inline>
+      const boxes = (element) => {
+        if (!(element instanceof HTMLElement)) return [];
+        if (getComputedStyle(element).position === "fixed") return [];
+        if (getComputedStyle(element).display === "contents") {
+          return [...element.children].flatMap((child) => boxes(child));
+        }
+        return [...element.getClientRects()];
+      };
+      const report = () => {
+        const nodes = [...document.body.children].filter((element) => element.tagName !== "SCRIPT" && element.tagName !== "STYLE");
+        const rectangles = nodes.flatMap((element) => boxes(element)).filter((rect) => rect.width > 0 || rect.height > 0);
+        const bottom = rectangles.length ? Math.max(...rectangles.map((rect) => rect.bottom)) : 10;
+        const height = Math.max(10, Math.ceil(bottom));
+        const width = Math.max(1, Math.ceil(document.documentElement.clientWidth));
+        if (window.parent !== window) window.parent.postMessage({ type: "cms.preview.resize", version: 1, revision: 0, width, height }, "*");
+      };
+      const observer = new ResizeObserver(report);
+      observer.observe(document.documentElement);
+      observer.observe(document.body);
+      addEventListener("load", report);
+      document.fonts?.ready.then(report);
+      report();
+    </script>
+  </body>
+</html>

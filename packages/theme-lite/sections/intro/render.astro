@@ -1,0 +1,28 @@
+---
+import { useSection, type SectionProps } from "@platform/theme/use.ts";
+import { asRecord, entryHref, findEntry, findLink, readString } from "@platform/theme/refs.ts";
+import Link from "@platform/theme/ui/link.astro";
+import { openHref } from "@platform/theme/ui/link.ts";
+
+const section = useSection(Astro.props as SectionProps);
+const primary = section.value("primary") === true;
+const Heading = primary ? "h1" : "h2";
+const link = section.value("href");
+const record = asRecord(link);
+const reference = readString(record?.reference);
+const entry = reference.startsWith("module.")
+  ? findEntry(section.payload, readString(record?.id), reference.slice("module.".length))
+  : undefined;
+const address = entry ? entryHref(entry, section.payload)
+  : findLink(section.payload, link)?.href || readString(link) || readString(record?.href);
+const href = openHref(section.payload, address, Astro.url.href);
+const newTab = record?.target === "_blank";
+const title = section.text("title");
+const description = section.text("description");
+const label = section.text("linkLabel");
+---
+<section class:list={["lite-panel", primary && "lite-panel-primary"]} data-cms-fragment={section.id}>
+  {title && <Heading>{title}</Heading>}
+  {description && <p>{description}</p>}
+  {label && href && <Link class="lite-button" href={href} target={newTab ? "_blank" : undefined} rel={newTab ? "noopener noreferrer" : undefined}>{label} <span aria-hidden="true">→</span></Link>}
+</section>

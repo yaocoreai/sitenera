@@ -1,0 +1,94 @@
+---
+import { themeCatalog } from "./catalog.ts";
+import { indexThemeModules, requireThemeKeys } from "./theme-files.ts";
+import type { SlotPreviewRuntime } from "./slot-preview.ts";
+import { themePreviewAttributes } from "./surface.ts";
+
+const modules = import.meta.glob<{ default: (props: { runtime: SlotPreviewRuntime }) => unknown }>("@theme/templates/*/slots.astro", { eager: true });
+const views = indexThemeModules(modules, "template slots");
+requireThemeKeys([...views.keys()], themeCatalog.templates.map((item) => item.key), "template slots");
+const runtime = Astro.props.runtime as SlotPreviewRuntime;
+const View = views.get(runtime.templateKey);
+if (!View) throw new Error(`Theme template has no slots.astro: ${runtime.templateKey}`);
+---
+<!doctype html>
+<html {...themePreviewAttributes(Astro.url, { preview: true })}>
+<head><meta name="viewport" content="width=device-width, initial-scale=1" /></head>
+<body>
+<View runtime={runtime} />
+
+<style is:inline>
+  html,
+  body {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    background: #f4f4f5;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow: hidden;
+  }
+</style>
+<script is:inline define:vars={{ templateKey: runtime.templateKey, activeSlot: runtime.activeSlot ?? "" }}>
+  const notify = (message) => {
+    if (window.parent !== window) window.parent.postMessage(message, "*");
+  };
+  const measure = () => {
+    const width = Math.max(1, Math.ceil(document.documentElement.clientWidth));
+    const body = document.body;
+    if (!body) return { width, height: 10 };
+    const rectangles = [body, ...body.querySelectorAll("*")]
+      .filter((element) => {
+        const style = getComputedStyle(element);
+        return style.display !== "none" && style.visibility !== "hidden" && style.position !== "fixed";
+      })
+      .flatMap((element) => Array.from(element.getClientRects()))
+      .filter((rect) => rect.width > 0 || rect.height > 0);
+    if (rectangles.length === 0) return { width, height: 10 };
+    const top = Math.min(...rectangles.map((rect) => rect.top));
+    const bottom = Math.max(...rectangles.map((rect) => rect.bottom));
+    return { width, height: Math.max(10, Math.ceil(bottom - top)) };
+  };
+  const report = (type) => notify({ type, version: 1, revision: 0, ...measure() });
+  const activate = (slot) => {
+    document.querySelectorAll("[data-cms-slot]").forEach((element) => {
+      const selected = element.getAttribute("data-cms-slot") === slot;
+      element.classList.toggle("cms-slot-area--selected", selected);
+      element.setAttribute("aria-pressed", String(selected));
+    });
+  };
+  addEventListener("message", (event) => {
+    const data = event.data;
+    if (!data || data.version !== 1) return;
+    if (data.type === "cms.preview.connect") {
+      notify({ type: "cms.preview.ready", version: 1, target: { type: "template", key: templateKey } });
+      report("cms.preview.rendered");
+    }
+    if (data.type === "cms.preview.slot.activate") activate(data.slot || "");
+  });
+  document.addEventListener("click", (event) => {
+    const source = event.target instanceof Element ? event.target : null;
+    const area = source?.closest("[data-cms-slot]");
+    if (!(area instanceof HTMLElement)) return;
+    event.preventDefault();
+    const slot = area.getAttribute("data-cms-slot") || "";
+    activate(slot);
+    notify({
+      type: "cms.preview.slot.select",
+      version: 1,
+      revision: 0,
+      templateKey,
+      slot,
+      label: area.getAttribute("data-cms-slot-label") || slot,
+    });
+  });
+  if (activeSlot) activate(activeSlot);
+  addEventListener("load", () => report("cms.preview.rendered"));
+  new ResizeObserver(() => report("cms.preview.resize")).observe(document.documentElement);
+</script>
+</body>
+</html>

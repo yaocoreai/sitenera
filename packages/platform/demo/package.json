@@ -1,0 +1,9 @@
+{
+  "name": "@sitenera/demo",
+  "private": true,
+  "type": "module",
+  "dependencies": { "mrmime": "^2.0.1" },
+  "exports": {
+    "./mock": "./src/mock/index.ts"
+  }
+}

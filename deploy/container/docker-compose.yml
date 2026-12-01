@@ -1,0 +1,87 @@
+name: sitenera
+services:
+  mysql:
+    image: ${MYSQL_IMAGE:-mysql:8.4}
+    env_file: ${MYSQL_ENV:?Set MYSQL_ENV}
+    environment:
+      MYSQL_ROOT_HOST: localhost
+    command: ["--innodb-buffer-pool-size=512M","--character-set-server=utf8mb4","--collation-server=utf8mb4_bin"]
+    ports: ["127.0.0.1:${MYSQL_PORT:-3307}:3306"]
+    volumes:
+      - type: bind
+        source: ${MYSQL_DIR:?Set MYSQL_DIR}
+        target: /var/lib/mysql
+        bind: {create_host_path: false}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=tcp -h127.0.0.1 -u"$$MYSQL_USER" "$$MYSQL_DATABASE" -e 'SELECT 1' >/dev/null
+      interval: 5s
+      timeout: 4s
+      start_period: 60s
+      retries: 20
+    restart: unless-stopped
+  web: &web
+    image: ${SITE_IMAGE:?Set SITE_IMAGE}
+    env_file: ${WEB_ENV:?Set WEB_ENV}
+    environment:
+      SERVICE_DEPLOYMENT: container
+      SERVICE_ROLE: ${SERVICE_ROLE:-all}
+      DATABASE_DRIVER: mysql
+      QUEUE_REDIS_URL: redis://redis:6379/0
+      CACHE_REDIS_URL: redis://redis:6379/1
+      COORDINATION_REDIS_URL: redis://redis:6379/2
+      CMS_STATIC_DOCUMENT_DIR: /app/static-documents
+      TELEMETRY_DUCKDB_SOCKET: /app/ipc/telemetry.sock
+      PORT: 3000
+      HOST: 0.0.0.0
+      HEALTH_HOST: ${HEALTH_HOST:?Set HEALTH_HOST}
+    ports: ["127.0.0.1:${WEB_PORT:?Set WEB_PORT}:3000"]
+    volumes: ["ipc:/app/ipc:ro", "static_documents:/app/static-documents"]
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      duckdb: {condition: service_healthy}
+    restart: unless-stopped
+  web-2:
+    <<: *web
+    container_name: ${COMPOSE_PROJECT_NAME}-web-2
+    ports: ["127.0.0.1:${WEB2_PORT:-19484}:3000"]
+  admin:
+    image: ${ADMIN_IMAGE:?Set ADMIN_IMAGE}
+    ports: ["127.0.0.1:${ADMIN_PORT:?Set ADMIN_PORT}:80"]
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes"]
+    volumes: ["${REDIS_DIR:-./redis/data}:/data"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+    restart: unless-stopped
+  duckdb:
+    image: ${SITE_IMAGE:?Set SITE_IMAGE}
+    command: ["node","./dist/telemetry.mjs"]
+    network_mode: none
+    environment:
+      TELEMETRY_DUCKDB_SOCKET: /app/ipc/telemetry.sock
+      TELEMETRY_DUCKDB_PATH: /state/telemetry.duckdb
+    volumes:
+      - ipc:/app/ipc
+      - type: bind
+        source: ${DUCKDB_DIR:?Set DUCKDB_DIR}
+        target: /state
+        bind: {create_host_path: false}
+    healthcheck:
+      test: ["CMD","node","-e","const s=require('net').connect('/app/ipc/telemetry.sock',()=>s.end());s.on('error',()=>process.exit(1))"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+    restart: unless-stopped
+volumes:
+  ipc:
+  redis:
+  static_documents:

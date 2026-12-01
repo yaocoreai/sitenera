@@ -1,0 +1,32 @@
+---
+import { previewBridgeScript } from "./preview-bridge-script.ts";
+
+const { revision, templateKey, targetType, activeSection = "" } = Astro.props as {
+  revision: number;
+  templateKey: string;
+  targetType?: "template" | "theme";
+  activeSection?: string;
+};
+const bridgeScript = previewBridgeScript({ revision, templateKey, targetType, activeSection });
+---
+<style is:global>
+  [data-cms-section] {
+    display: block !important;
+    position: relative;
+  }
+
+  .cms-preview-section--selected:not(:has(.cms-preview-fixed-selected))::after {
+    content: "";
+    position: absolute;
+    z-index: 2147483647;
+    inset: 0;
+    border: 3px dashed #ef4444;
+    pointer-events: none;
+  }
+
+  .cms-preview-fixed-selected {
+    outline: 3px dashed #ef4444;
+    outline-offset: -3px;
+  }
+</style>
+<script is:inline set:html={bridgeScript}></script>

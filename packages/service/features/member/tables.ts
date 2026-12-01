@@ -1,0 +1,85 @@
+import { schema } from "@platform/database/schema.ts";
+
+export const memberAccountTable = schema.define("member_accounts", (t) => [
+  t.string("id", 36).primary(),
+  t.string("account", 64),
+  t.string("email", 320).nullable(),
+  t.string("name", 128),
+  t.string("password_hash", 256),
+  t.string("status", 16),
+  t.string("last_login_at", 64).nullable(),
+  t.string("created_at", 64),
+  t.string("updated_at", 64),
+  t.unique(["account"], "member_accounts_account_idx"),
+  t.unique(["email"], "member_accounts_email_idx", "email is not null"),
+  t.index(["status"], "member_accounts_status_idx"),
+  t.index(["created_at", "id"], "member_accounts_created_idx"),
+  t.check("member_accounts_status_check", "status in ('active','inactive')"),
+]);
+
+export const memberSessionTable = schema.define("member_sessions", (t) => [
+  t.string("id", 36).primary(),
+  t.string("account_id", 36),
+  t.string("token_hash", 128),
+  t.string("device_id", 96),
+  t.string("device_name", 128).nullable(),
+  t.string("client_type", 32),
+  t.string("ip_address", 64).nullable(),
+  t.string("user_agent", 512).nullable(),
+  t.string("last_seen_at", 64),
+  t.string("expires_at", 64),
+  t.string("revoked_at", 64).nullable(),
+  t.string("created_at", 64),
+  t.string("updated_at", 64),
+  t.text("variables").nullable(),
+  t.string("access_token_hash", 128).nullable(),
+  t.unique(["token_hash"], "member_sessions_token_hash_idx"),
+  t.index(["account_id", "device_id"], "member_sessions_account_device_idx"),
+  t.index(["account_id", "expires_at"], "member_sessions_account_expires_idx"),
+  t.index(["created_at", "id"], "member_sessions_created_idx"),
+  t.index(["last_seen_at"], "member_sessions_last_seen_idx"),
+  t.index(["revoked_at"], "member_sessions_revoked_idx"),
+  t.foreign(["account_id"], "member_sessions_account_id_fk", "member_accounts", ["id"], "restrict"),
+]);
+
+export const memberIdentityTable = schema.define("member_identities", (t) => [
+  t.string("id", 36).primary(),
+  t.string("identity_id", 36),
+  t.string("guest_account_id", 36).nullable(),
+  t.string("member_account_id", 36).nullable(),
+  t.string("admin_account_id", 36).nullable(),
+  t.string("match", 8),
+  t.string("created_at", 64),
+  t.index(["identity_id"], "member_identities_identity_idx"),
+  t.unique(["guest_account_id"], "member_identities_guest_account_idx", "guest_account_id is not null"),
+  t.unique(["member_account_id"], "member_identities_member_account_idx", "member_account_id is not null"),
+  t.unique(["admin_account_id"], "member_identities_admin_account_idx", "admin_account_id is not null"),
+  t.foreign(
+    ["guest_account_id"],
+    "member_identities_guest_account_id_fk",
+    "guest_accounts",
+    ["id"],
+    "cascade",
+  ),
+  t.foreign(
+    ["member_account_id"],
+    "member_identities_member_account_id_fk",
+    "member_accounts",
+    ["id"],
+    "cascade",
+  ),
+  t.foreign(
+    ["admin_account_id"],
+    "member_identities_admin_account_id_fk",
+    "admin_accounts",
+    ["id"],
+    "cascade",
+  ),
+  t.check("member_identities_match_check", "\"match\" = 'email'"),
+  t.check(
+    "member_identities_subject_check",
+    "(guest_account_id is not null and member_account_id is null and admin_account_id is null) or (guest_account_id is null and member_account_id is not null and admin_account_id is null) or (guest_account_id is null and member_account_id is null and admin_account_id is not null)",
+  ),
+]);
+
+export const memberTables = [memberAccountTable, memberSessionTable, memberIdentityTable] as const;

@@ -1,0 +1,11 @@
+---
+import { collectFaqQuestions, type FaqQuestion } from "./collection.ts";
+
+interface Props {
+  questions: readonly FaqQuestion[];
+  enabled?: boolean;
+}
+
+const { questions, enabled = true } = Astro.props;
+if (enabled) collectFaqQuestions(Astro.locals, questions);
+---

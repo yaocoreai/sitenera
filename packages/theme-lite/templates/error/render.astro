@@ -1,0 +1,16 @@
+---
+import type { ErrorPayload } from "@platform/theme/payload.ts";
+import { errorPage } from "@platform/theme/error-page.ts";
+import Layout from "../../layout/render.astro";
+
+const { payload } = Astro.props as { payload: ErrorPayload };
+const error = errorPage(payload, Astro.url.href);
+---
+<Layout payload={payload}>
+  <section class="lite-panel">
+    <p>{error.status}</p>
+    <h1>{error.title}</h1>
+    <p>{error.detail}</p>
+    <a class="lite-button" href={error.homeHref}>{error.home}</a>
+  </section>
+</Layout>

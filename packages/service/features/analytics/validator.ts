@@ -1,0 +1,35 @@
+import { defineValidator } from "../../common/route/validator.ts";
+
+export const analyticsValidator = defineValidator((s) => ({
+  collect: s.object({
+    nonce: s.string().uuid(),
+    sessionId: s.string().uuid(),
+    pageviewId: s.string().uuid(),
+    path: s.string().min(1).max(500),
+    entryId: s.string().max(64).optional(),
+    pageSequence: s.integer().min(1).max(10_000),
+    engagementMs: s.integer().min(0).max(3_600_000),
+    engaged: s.integer().min(0).max(1),
+    source: s.string().max(255).optional(),
+    medium: s.string().max(100).optional(),
+    campaign: s.string().max(100).optional(),
+    referrerHost: s.string().max(255).optional(),
+    clickId: s.boolean().optional(),
+    locale: s.string().max(35).optional(),
+    sessionStartDay: s.string().max(10).optional(),
+    sessionStartedAt: s.integer().min(0).optional(),
+    channel: s.string().max(32).optional(),
+    leave: s.boolean().optional(),
+    preview: s.boolean().optional(),
+    kind: s.enum(["click", "external", "copy", "share", "download", "video", "scroll", "search", "search-empty", "search-click", "conversion", "feature", "vital", "error"] as const).optional(),
+    action: s.string().max(100).optional(),
+    screen: s.integer().min(0).max(4).optional(),
+    metric: s.integer().min(0).max(600_000).optional(),
+  }),
+  settingsRead: s.object({ siteId: s.single(s.string().trim().min(1).max(64)).optional() }),
+  overview: s.object({
+    siteId: s.single(s.string().trim().min(1).max(64)).optional(),
+    from: s.single(s.string().date()),
+    to: s.single(s.string().date()),
+  }),
+}));

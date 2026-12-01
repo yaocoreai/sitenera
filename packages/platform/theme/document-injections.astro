@@ -1,0 +1,72 @@
+---
+import { cmsConsentClient } from "./consent-mode.ts";
+import { serializeDeferredDocumentInjections, type DeferredInjectionStep } from "./deferred-injections.ts";
+import { documentPageContext } from "./page-context.ts";
+import {
+  documentInjectionPlacements,
+  resolveDocumentInjections,
+  type DocumentInjectionPlacement,
+  type ResolvedDocumentInjections,
+} from "./document-injections.ts";
+import type { ErrorPayload, PagePayload } from "./payload.ts";
+import { consentChoiceCookieName, injectionConsentVersion, visitorConsentCookie } from "./refs.ts";
+import { sandboxSnippetSrcdoc } from "./sandbox-frame.ts";
+import { themePreviewContext } from "./surface.ts";
+
+type InjectionPayload = PagePayload | ErrorPayload;
+
+type Props = Readonly<{
+  payload: InjectionPayload;
+  placement?: DocumentInjectionPlacement | string;
+  mode?: "snippets" | "subscriptions";
+  deferred?: readonly DeferredInjectionStep[];
+}>;
+
+const cacheKey = "sitenera:document-injections";
+const props = Astro.props as Props;
+const mode = props.mode === "subscriptions" ? "subscriptions" : "snippets";
+const placement = String(props.placement ?? "");
+const previewDocument = themePreviewContext(Astro.url, props.payload).surface !== "live";
+const deferred = previewDocument ? undefined : props.deferred;
+const locals = Astro.locals as Record<string, unknown>;
+const cache =
+  (locals[cacheKey] as WeakMap<InjectionPayload, ResolvedDocumentInjections> | undefined) ??
+  (() => {
+    const next = new WeakMap<InjectionPayload, ResolvedDocumentInjections>();
+    locals[cacheKey] = next;
+    return next;
+  })();
+const consentCookie = deferred ? undefined : visitorConsentCookie(
+  props.payload.consent,
+  props.payload.consentVisit,
+  Astro.isPrerendered ? undefined : Astro.cookies.get(consentChoiceCookieName)?.value,
+);
+const emptyInjections: ResolvedDocumentInjections = {
+  snippetsByPlacement: { "head-start": [], "head-end": [], "body-start": [], "body-end": [] },
+  subscriptions: [],
+};
+let resolved = previewDocument ? emptyInjections : cache.get(props.payload);
+if (!resolved) {
+  resolved = resolveDocumentInjections(
+    props.payload.injections ?? [],
+    consentCookie,
+    injectionConsentVersion(props.payload.consent),
+  );
+  cache.set(props.payload, resolved);
+}
+const snippets =
+  mode === "snippets" && documentInjectionPlacements.includes(placement as DocumentInjectionPlacement)
+    ? resolved.snippetsByPlacement[placement as DocumentInjectionPlacement]
+    : [];
+const subscriptions = mode === "subscriptions" ? resolved.subscriptions : [];
+const consent = cmsConsentClient(props.payload.consent, consentCookie);
+const page = documentPageContext(props.payload);
+---
+{mode === "snippets"
+  ? snippets.map((snippet) => snippet.sandbox
+    ? <iframe sandbox="allow-scripts" data-cms-sandbox="1" title="" srcdoc={sandboxSnippetSrcdoc(snippet.code, { page, consent })} style="position:absolute;width:0;height:0;border:0"></iframe>
+    : <Fragment set:html={snippet.code} />)
+  : subscriptions.map((code) => <script is:inline set:html={code} />)}
+{deferred && (mode === "subscriptions"
+  ? <script is:inline type="application/json" data-cms-consent-injections set:html={serializeDeferredDocumentInjections(deferred)} />
+  : documentInjectionPlacements.includes(placement as DocumentInjectionPlacement) && <template data-cms-injection-slot={placement}></template>)}

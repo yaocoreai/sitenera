@@ -1,0 +1,32 @@
+---
+import SectionPreview from "@platform/theme/section-preview.astro";
+import { hasSectionView } from "@platform/theme/section-loader.ts";
+import { demoSectionIssues, demoSections } from "../catalog.ts";
+import { loadSectionCases, sectionCaseView } from "../section-cases.ts";
+import { useMockRuntime } from "../runtime.ts";
+
+export const prerender = false;
+const key = Astro.url.searchParams.get("key") ?? "";
+const name = Astro.url.searchParams.get("case") || "default";
+const schemaIssue = demoSectionIssues.get(key);
+if (Astro.url.searchParams.get("type") === "section" && schemaIssue) {
+  return new Response(schemaIssue, { status: 422, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
+const { cases } = await loadSectionCases(Astro.url);
+const source = cases.find(({ scenario }) => scenario.key === key && scenario.name === name);
+if (Astro.url.searchParams.get("type") !== "section" || !demoSections.some(section => section.key === key) || (name !== "default" && !source)) {
+  return new Response("Demo section case not found", { status: 404 });
+}
+if (!hasSectionView(key)) {
+  return new Response(`Section "${key}" is missing render.astro.`, { status: 422 });
+}
+const issues = source?.issues ?? [];
+if (issues.length) return new Response(issues.join("\n"), {
+  status: 422, headers: { "Content-Type": "text/plain; charset=utf-8" },
+});
+const path = source?.scenario.page ? "/_demo/section" : "/_preview_";
+if (Astro.url.pathname !== path) return Astro.redirect(path + Astro.url.search);
+const { payload, section } = source?.view ?? sectionCaseView(key, Astro.url);
+useMockRuntime(Astro.locals, `${key}/${name}`);
+---
+<SectionPreview sectionKey={key} payload={payload} section={section} scroll />

@@ -1,0 +1,58 @@
+---
+import { verifyEditorTicket } from "../call.ts";
+import { readCompatibleRequest } from "../compatible.ts";
+import { compatibleCatalogContent } from "../catalog.ts";
+import { themeCors } from "../cors.ts";
+import { editorTicket } from "../editor-ticket.ts";
+import type { ErrorPayload } from "../payload.ts";
+import { themeSettingData } from "../setting-data.ts";
+import { loadThemeError, visitorStatusText } from "../visitor.ts";
+import VisitorView from "../visitor-view.astro";
+
+let concealed: ErrorPayload | undefined;
+
+async function conceal() {
+  const loaded = await loadThemeError(Astro.request, Astro.locals);
+  for (const [name, value] of loaded.headers) Astro.response.headers.set(name, value);
+  Astro.response.status = loaded.payload.status;
+  Astro.response.statusText = visitorStatusText(loaded.payload.status);
+  concealed = loaded.payload;
+}
+
+const methods = "GET, POST, OPTIONS";
+const method = Astro.request.method;
+if (method === "OPTIONS") {
+  const headers = themeCors(Astro.request, Astro.locals, methods);
+  if (headers && Astro.request.headers.get("origin")) return new Response(null, { status: 204, headers });
+  await conceal();
+} else if (method === "GET") {
+  const headers = themeCors(Astro.request, Astro.locals, methods);
+  const ticket = editorTicket(Astro.request);
+  const origin = new URL(Astro.request.url).origin;
+  if (headers && ticket && await verifyEditorTicket(Astro.locals, ticket, "setting", origin)) {
+    headers.set("content-type", "application/json; charset=utf-8");
+    return new Response(JSON.stringify({ data: themeSettingData() }), { status: 200, headers });
+  }
+  await conceal();
+} else if (method === "POST") {
+  const headers = themeCors(Astro.request, Astro.locals, methods);
+  const ticket = editorTicket(Astro.request);
+  const origin = new URL(Astro.request.url).origin;
+  if (headers && ticket && await verifyEditorTicket(Astro.locals, ticket, "setting", origin)) {
+    let body: unknown;
+    try {
+      body = await Astro.request.json();
+    } catch {
+      body = undefined;
+    }
+    const request = readCompatibleRequest(body);
+    headers.set("content-type", "application/json; charset=utf-8");
+    if (!request) return new Response(JSON.stringify({ error: "Invalid theme content" }), { status: 400, headers });
+    return new Response(JSON.stringify({ data: compatibleCatalogContent(request.type, request.key, request.content) }), { status: 200, headers });
+  }
+  await conceal();
+} else {
+  await conceal();
+}
+---
+{concealed ? <VisitorView payload={concealed} /> : null}

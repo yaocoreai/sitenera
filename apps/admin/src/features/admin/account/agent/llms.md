@@ -1,0 +1,8 @@
+# Admin accounts, sessions, and Agent credentials
+
+Use `/account/profile` for the current administrator's profile, email, and password, and `/account/credentials` for Agent tokens and OPS access.
+
+1. Read the profile and session list first. Change account and name fields through the profile API. Binding the first email requires a verification ticket for the new address and `currentPassword`. Changing the address requires verifying both addresses. For a signed-in password change, call `POST /_/admin/admin-profile/password` with `{currentPassword, password}`. This revokes the administrator's other sign-in sessions. Calling it with an Agent token revokes all the administrator's sign-in sessions. Use the separate Agent token deletion endpoint to revoke a token.
+2. To revoke an individual session, use its listed ID and reread the list. Revocation affects the corresponding session in the current deployment.
+3. Create a token with `POST /_/admin/admin-agent/create` and `{name, currentPassword}`. Ask the administrator to confirm the password in the Admin credentials UI and save `data.token` from the create response. `GET /_/admin/admin-agent/list` returns `data.credentials` with `id`, `accountId`, `name`, `remark`, and `createdAt`. Update only the remark with `{id, remark}`. Delete with `{id}` and expect `{deleted: true}`. On a deployed Admin, verify revocation by requesting an Admin document with the old token and expecting 404. Development document access without a token is available for content checks.
+4. OPS controls and keys enable remote operations. Read OPS status first and identify which connections use the OPS key or Agent token. Verify dependent connections after changing the OPS key or disabling OPS.

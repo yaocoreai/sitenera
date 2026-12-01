@@ -1,0 +1,44 @@
+---
+import type { ErrorPayload, PagePayload } from "./payload.ts";
+import { pageSlot, sectionAnchor, sectionRenderPayload, slotInstances, type SectionInstance } from "./slots.ts";
+import { loadSectionViews, sectionStyles } from "./section-loader.ts";
+
+type SlotPayload = PagePayload | ErrorPayload;
+
+type Props = {
+  payload: SlotPayload;
+  scope: "layout" | "template" | "page";
+  name: string;
+  fallback?: string[];
+};
+
+const { payload, scope, name, fallback = [] } = Astro.props;
+const page = payload.kind === "page" ? payload.page : undefined;
+const instances = scope === "layout"
+  ? slotInstances(payload.theme, name, fallback)
+  : scope === "template"
+    ? slotInstances(payload.template, name, fallback)
+    : pageSlot(payload.template, page, name, fallback);
+const sectionKeys = [...new Set(instances.map((instance) => instance.key))];
+const views = await loadSectionViews(sectionKeys);
+const locals = Astro.locals as { sectionStyleSeen?: Set<string> };
+const seen = locals.sectionStyleSeen ??= new Set<string>();
+const styles = sectionStyles(sectionKeys, seen);
+---
+{styles.map((css) => <style is:inline set:html={css} />)}
+<div data-cms-slot={name} data-cms-slot-scope={scope} style="display:contents">
+  {instances.map((instance: SectionInstance) => {
+    const View = views.get(instance.key);
+    const anchor = sectionAnchor(instance.id);
+    const context = sectionRenderPayload(Astro.locals, instance.id);
+    const input = context && payload.kind === "page"
+      ? { ...context, sectionData: payload.sectionData, sectionLists: payload.sectionLists }
+      : context ?? payload;
+    return View ? (
+      <div data-cms-section={instance.id ? `${scope}:${name}:${instance.id}` : undefined} style="display:contents">
+        {anchor && <span id={anchor} aria-hidden="true" style="position:absolute;width:1px;height:1px;pointer-events:none"></span>}
+        <View payload={input} section={instance} />
+      </div>
+    ) : null;
+  })}
+</div>

@@ -1,0 +1,8 @@
+/bench/*.zip
+/bench/*.phar
+/*.jsonl
+/*.log
+/*.csv
+/*.tsv
+/__pycache__/
+/bench/*.download

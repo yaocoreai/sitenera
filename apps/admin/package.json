@@ -1,0 +1,23 @@
+{
+  "name": "@sitenera/admin",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yaocoreai/sitenera.git",
+    "directory": "apps/admin"
+  },
+  "type": "module",
+  "dependencies": {
+    "serve-static": "^2.2.1"
+  },
+  "scripts": {
+    "i18n:check": "node ./scripts/i18n/check.ts",
+    "dev": "node scripts/dev.mjs standalone",
+    "build:standalone": "node ../../node_modules/typescript/bin/tsc -b --pretty false && node scripts/build.mjs standalone",
+    "start:standalone": "node scripts/start-standalone.mjs",
+    "build:container": "node ../../node_modules/typescript/bin/tsc -b --pretty false && node scripts/build.mjs container",
+    "deploy:container": "node scripts/deploy-container.mjs",
+    "build:cloudflare": "node ../../node_modules/typescript/bin/tsc -b --pretty false && node scripts/build.mjs cloudflare",
+    "deploy:cloudflare": "npm run build:cloudflare && node scripts/deploy-cloudflare.mjs"
+  }
+}

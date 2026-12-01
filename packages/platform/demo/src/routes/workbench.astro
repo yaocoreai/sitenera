@@ -1,0 +1,133 @@
+---
+import { defaultSection, demoPageIssues, demoPages, demoSectionIssues, demoSections, demoSiteIssue, demoTemplateIssues, demoTheme, inspectPage, inspectSlots } from "../catalog.ts";
+import { useSection } from "@platform/theme/use.ts";
+import { loadSectionCases } from "../section-cases.ts";
+
+export const prerender = false;
+const query = Astro.url.searchParams;
+const selectedPage = demoPages.find(source => source.page.path === query.get("page"));
+const sectionKey = query.get("section") ?? "";
+const selectedSection = demoSections.find(section => section.key === sectionKey);
+const { cases, issues: caseIssues } = await loadSectionCases(Astro.url);
+const variants = cases.filter(({ scenario }) => scenario.key === sectionKey);
+const selectedCase = variants.find(({ scenario }) => scenario.name === query.get("case"));
+const inspected = selectedPage && inspectPage(selectedPage, Astro.url);
+const slots = inspected && inspectSlots(inspected.payload);
+const missingCase = query.get("case");
+const issues = inspected?.issues ?? selectedCase?.issues
+  ?? (selectedSection && missingCase && missingCase !== "default" ? [`Unknown section case "${sectionKey}/${missingCase}".`] : []);
+const pageLink = (path: string) => `/_demo?${new URLSearchParams({ page: path })}`;
+const caseLink = (section: string, name = "default") => `/_demo?${new URLSearchParams({ section, case: name })}`;
+const previewPath = selectedCase?.scenario.page ? "/_demo/section" : "/_preview_";
+const sectionUrl = selectedSection && `${previewPath}?${new URLSearchParams({ type: "section", key: sectionKey, case: selectedCase?.scenario.name ?? "default" })}`;
+const previewUrl = selectedPage?.page.path || sectionUrl;
+const settings = selectedCase ? useSection(selectedCase.view).setting : defaultSection(sectionKey).setting;
+const references = selectedSection && demoPages.filter(source => inspectSlots(inspectPage(source, Astro.url).payload)
+  .some(slot => slot.sections.some(section => section.key === sectionKey)));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{demoTheme} · Theme Demo</title>
+  </head>
+  <body>
+    <aside>
+      <a class="home" href="/_demo">Theme Demo</a>
+      <p class="theme">{demoTheme}</p>
+      <nav aria-label="Demo pages">
+        <h2>Pages</h2>
+        {demoPages.length ? demoPages.map(({ page }) => <a href={pageLink(page.path)} aria-current={selectedPage?.page.path === page.path ? "page" : undefined}>{page.path}</a>)
+          : <p>Add a page in <code>mocks/pages/</code>.</p>}
+      </nav>
+      <nav aria-label="Theme sections" data-sections>
+        <h2>Sections</h2>
+        <label for="section-search">Find a section</label>
+        <input type="search" id="section-search" placeholder="Name or key" />
+        <div data-section-list>
+          {demoSections.map(section => <a href={caseLink(section.key)} aria-current={sectionKey === section.key ? "page" : undefined}>{section.label}<small>{section.key}</small></a>)}
+        </div>
+        <p data-no-sections hidden>No matching sections</p>
+      </nav>
+    </aside>
+    <main>
+      {demoSiteIssue && !selectedPage && <section class="issues"><h2>Site definition issue</h2><p>{demoSiteIssue}</p></section>}
+      {demoPageIssues.length > 0 && <section class="issues"><h2>Page definition issues</h2><ul>{demoPageIssues.map(issue => <li>{issue}</li>)}</ul></section>}
+      {demoTemplateIssues.size > 0 && <section class="issues"><h2>Template definition issues</h2><ul>{Array.from(demoTemplateIssues.values(), issue => <li>{issue}</li>)}</ul></section>}
+      {demoSectionIssues.size > 0 && <section class="issues"><h2>Section definition issues</h2><ul>{Array.from(demoSectionIssues.values(), issue => <li>{issue}</li>)}</ul></section>}
+      {caseIssues.length > 0 && <section class="issues"><h2>Section case issues</h2><ul>{caseIssues.map(issue => <li>{issue}</li>)}</ul></section>}
+      {previewUrl ? (
+        <>
+          <header>
+            <div>
+              <h1>{selectedPage?.page.path ?? selectedSection?.label}</h1>
+              <p>{selectedPage?.page.templateKey ?? selectedSection?.key}</p>
+            </div>
+            {issues.length === 0 && <a href={previewUrl} target="_blank" rel="noopener">Open preview ↗</a>}
+          </header>
+          {selectedSection && <nav class="scenarios" aria-label="Section cases">
+            <a href={caseLink(sectionKey)} aria-current={!missingCase || missingCase === "default" ? "page" : undefined}>Default</a>
+            {variants.map(({ scenario }) => <a href={caseLink(sectionKey, scenario.name)} aria-current={selectedCase?.scenario.name === scenario.name ? "page" : undefined}>{scenario.label}</a>)}
+          </nav>}
+          {issues.length > 0
+            ? <section class="issues"><h2>Data issues</h2><ul>{issues.map(issue => <li>{issue}</li>)}</ul></section>
+            : <iframe src={previewUrl} title="Theme preview"></iframe>}
+          {slots && <details><summary>Slots and settings</summary>
+            {slots.map(slot => <div class="slot"><strong>{slot.name}</strong> <span>{slot.scope}</span>
+              {slot.sections.map(section => <details><summary>{section.key} · {section.id}</summary><pre>{JSON.stringify(section.settings, null, 2)}</pre></details>)}
+              {slot.sections.length === 0 && <p>Empty</p>}
+            </div>)}
+          </details>}
+          {selectedSection && <details><summary>Case settings</summary><pre>{JSON.stringify(settings, null, 2)}</pre></details>}
+          {!!references?.length && <nav class="scenarios" aria-label="Pages using the section">
+            {references.map(({ page }) => <a href={pageLink(page.path)}>{page.path}</a>)}
+          </nav>}
+        </>
+      ) : (
+        <section class="welcome"><h1>Theme Demo</h1><p>Open a page or section to preview it.</p></section>
+      )}
+    </main>
+  </body>
+</html>
+<script>
+  const input = document.querySelector<HTMLInputElement>("#section-search");
+  const sections = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-section-list] a"));
+  const empty = document.querySelector<HTMLElement>("[data-no-sections]");
+  input?.addEventListener("input", () => {
+    const filter = input.value.toLocaleLowerCase().trim();
+    for (const section of sections) section.hidden = !section.textContent?.toLocaleLowerCase().includes(filter);
+    if (empty) empty.hidden = sections.some(section => !section.hidden);
+  });
+</script>
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0; background: #f5f6f8; color: #1b2534; font: 15px/1.55 system-ui, sans-serif; }
+  :global(a) { color: #244c8b; text-decoration: none; }
+  :global(a:hover) { text-decoration: underline; }
+  :global([hidden]) { display: none !important; }
+  body { display: grid; grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); }
+  aside { height: 100dvh; position: sticky; top: 0; overflow: auto; padding: 1.5rem; border-right: 1px solid #d8e0ea; background: #fff; }
+  .home { color: inherit; font-weight: 700; font-size: 1.2rem; }
+  .theme, header p, .slot span, small { color: #506077; }
+  h2 { font-size: 0.9rem; margin: 1.4rem 0 0.45rem; }
+  nav a { display: block; padding: 0.28rem 0.55rem; border-radius: 0.3rem; }
+  nav a[aria-current] { background: #e6efff; color: #173768; }
+  label { display: block; font-size: 0.82rem; }
+  input { width: 100%; padding: 0.45rem; border: 1px solid #a7b5c8; border-radius: 0.3rem; margin: 0.25rem 0 0.4rem; }
+  small { margin-left: 0.5rem; }
+  main { min-width: 0; padding: clamp(0.8rem, 3vw, 2rem); }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  h1 { font-size: 1.65rem; margin: 0; overflow-wrap: anywhere; }
+  p { margin: 0.2rem 0 0.8rem; }
+  iframe { width: 100%; height: 70vh; border: 1px solid #d8e0ea; background: #fff; border-radius: 0.45rem; }
+  .scenarios { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0.4rem 0 0.75rem; }
+  details, .issues, .slot { background: #fff; padding: 0.65rem 0.85rem; margin-top: 0.45rem; border: 1px solid #d8e0ea; border-radius: 0.35rem; }
+  summary { cursor: pointer; }
+  pre { overflow: auto; }
+  .issues { border-color: #e7acac; color: #802d2d; overflow-wrap: anywhere; }
+  @media (max-width: 46rem) {
+    body { display: block; }
+    aside { position: static; height: auto; max-height: 40vh; }
+  }
+</style>

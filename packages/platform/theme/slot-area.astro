@@ -1,0 +1,28 @@
+---
+import type { SlotPreviewRuntime } from "./slot-preview.ts";
+import SlotAreaStyle from "./slot-area-style.astro";
+
+const { runtime, slotKey, size = "md", class: className } = Astro.props as {
+  runtime: SlotPreviewRuntime;
+  slotKey: string;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+};
+const definition = runtime.slots.find((item) => item.key === slotKey);
+if (!definition) throw new Error(`Unknown slot preview area: ${runtime.templateKey} -> ${slotKey}`);
+const selected = runtime.activeSlot === slotKey;
+---
+<SlotAreaStyle />
+<button
+  class:list={["cms-slot-area", `cms-slot-area--${size}`, className, { "cms-slot-area--selected": selected, "cms-slot-area--unavailable": !definition.available }]}
+  data-cms-slot={slotKey}
+  data-cms-slot-label={definition.label}
+  data-cms-slot-available={definition.available ? "true" : "false"}
+  data-cms-template={runtime.templateKey}
+  aria-pressed={selected}
+  aria-disabled={!definition.available}
+  disabled={!definition.available}
+  type="button"
+>
+  <span>{definition.label}</span>
+</button>

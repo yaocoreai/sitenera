@@ -1,0 +1,14 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "paths": {
+      "@platform/*": ["./packages/platform/*"],
+      "@service/*": ["./packages/service/*"],
+      "@theme/*": ["./packages/theme-lite/*"],
+      "@sitenera/*": ["./apps/sitenera/src/*"],
+      "@admin/*": ["./apps/admin/src/*"]
+    }
+  },
+  "include": ["packages", "apps/sitenera", "database"],
+  "exclude": ["dist", "apps/admin"]
+}

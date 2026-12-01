@@ -1,0 +1,48 @@
+---
+import { mediaAddress, resolvedMedia } from "./media.ts";
+import type { PlaceholderName } from "./placeholder/index.ts";
+
+interface Props {
+  src?: string;
+  alt?: string;
+  class?: string;
+  width?: number;
+  height?: number;
+  placeholder?: PlaceholderName | false;
+  controls?: boolean;
+  poster?: string;
+  priority?: boolean;
+}
+
+const props = Astro.props as Props;
+const media = await resolvedMedia(props.src, props.placeholder, "video", props.width, props.height);
+const poster = mediaAddress(props.poster ?? "");
+const controls = props.controls !== false;
+---
+{media.address ? (
+  <video
+    src={media.address}
+    class={props.class}
+    width={media.width}
+    height={media.height}
+    controls={controls}
+    preload={props.priority ? "metadata" : "none"}
+    poster={poster || undefined}
+    aria-label={props.alt || undefined}
+    data-placeholder={media.name}
+  ></video>
+) : media.source && (
+  <img
+    src={media.source}
+    alt={props.alt ?? ""}
+    class={props.class}
+    width={media.width}
+    height={media.height}
+    decoding="async"
+    loading="lazy"
+  />
+)}
+<script>
+  import { mountMediaFallback } from "./media-fallback.client.ts";
+  mountMediaFallback();
+</script>

@@ -1,0 +1,130 @@
+{
+  "GET admin.analytics.search-drop-pages": {
+    "id": "get_admin_analytics_search-drop-pages",
+    "method": "GET",
+    "path": "/_/admin/analytics/search-drop-pages",
+    "query": {
+      "type": "object",
+      "properties": {
+        "siteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "keyword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "endDay": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "siteId",
+        "keyword",
+        "endDay",
+        "revision"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "GET admin.analytics.search-drop-summary": {
+    "id": "get_admin_analytics_search-drop-summary",
+    "method": "GET",
+    "path": "/_/admin/analytics/search-drop-summary",
+    "query": {
+      "type": "object",
+      "properties": {
+        "siteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "GET admin.cms-file.list": {
+    "id": "get_admin_cms-file_list",
+    "method": "GET",
+    "path": "/_/admin/cms-file/list",
+    "query": {
+      "type": "object",
+      "properties": {
+        "siteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "POST admin.cms-file.resolve": {
+    "id": "post_admin_cms-file_resolve",
+    "method": "POST",
+    "path": "/_/admin/cms-file/resolve",
+    "body": {
+      "type": "object",
+      "properties": {
+        "siteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "ids"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "GET admin.cms-seo.landing-diagnostics": {
+    "id": "get_admin_cms-seo_landing-diagnostics",
+    "method": "GET",
+    "path": "/_/admin/cms-seo/landing-diagnostics",
+    "query": {
+      "type": "object",
+      "properties": {
+        "siteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "siteId",
+        "host",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

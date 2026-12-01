@@ -1,0 +1,12 @@
+{
+  "name": "@sitenera/sitenera",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@sitenera/platform": "*",
+    "@sitenera/service": "*"
+  }
+}

@@ -1,0 +1,45 @@
+x-web-environment: &web-environment
+  CACHE_PUBLICATION_REDIS_URL: redis://publication-cache:6379/0
+  DATABASE_POOL_MAX: "8"
+  NODE_OPTIONS: --max-old-space-size=384
+
+x-publication-dependency: &publication-dependency
+  publication-cache: {condition: service_healthy}
+
+services:
+  mysql:
+    command:
+      - --innodb-buffer-pool-size=256M
+      - --max-connections=48
+      - --temptable-max-ram=64M
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_bin
+  web:
+    environment: *web-environment
+    depends_on: *publication-dependency
+  web-2:
+    environment: *web-environment
+    depends_on: *publication-dependency
+  publication-cache:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 384mb
+      - --maxmemory-policy
+      - volatile-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+    restart: unless-stopped
+  duckdb:
+    environment:
+      TELEMETRY_DUCKDB_MEMORY_LIMIT: 192MiB
+      TELEMETRY_DUCKDB_THREADS: "1"
+      TELEMETRY_DUCKDB_MAX_TEMP_SIZE: 1GiB

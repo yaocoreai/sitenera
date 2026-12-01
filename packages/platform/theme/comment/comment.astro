@@ -1,0 +1,35 @@
+---
+interface Props {
+  targetType: string;
+  targetId: string;
+  preview?: boolean;
+}
+
+const { targetType, targetId, preview = false } = Astro.props;
+---
+<section
+  class="font-sans text-[15px] leading-5 text-foreground"
+  data-comment-root
+  data-target-type={targetType}
+  data-target-id={targetId}
+  data-preview={preview ? "true" : "false"}
+  hidden
+>
+  <h2 class="border-b border-hairline px-4 py-3 text-xl font-extrabold tracking-tight">Comments</h2>
+  <p class="px-4 text-[15px] text-primary empty:hidden" data-comment-message></p>
+  <form class="flex gap-3 border-b border-hairline px-4 py-3" data-comment-form hidden>
+    <div class="mt-1 grid size-10 shrink-0 place-items-center rounded-full bg-fog text-[15px] font-bold text-ink" data-comment-composer-avatar aria-hidden="true"></div>
+    <div class="min-w-0 flex-1">
+      <div class="mb-1 flex flex-wrap gap-2" data-comment-identities></div>
+      <div class="flex items-end gap-3">
+        <textarea class="max-h-40 min-h-10 flex-1 resize-none bg-transparent py-2 text-[17px] leading-6 outline-none placeholder:text-muted" data-comment-body maxlength="10000" rows="1" placeholder="Post your reply"></textarea>
+        <button class="mb-1 h-9 shrink-0 rounded-full bg-primary px-4 text-[15px] font-bold text-white hover:bg-primary/90 disabled:opacity-50" type="submit">Post</button>
+      </div>
+    </div>
+  </form>
+  <div data-comment-list></div>
+</section>
+<script>
+  import { mountComment } from "./comment.client.ts";
+  for (const root of document.querySelectorAll<HTMLElement>("[data-comment-root]")) mountComment(root);
+</script>

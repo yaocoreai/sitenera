@@ -1,0 +1,8 @@
+{
+  "name": "@sitenera/platform",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./*"
+  }
+}

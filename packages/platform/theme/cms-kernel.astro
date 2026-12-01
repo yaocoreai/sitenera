@@ -1,0 +1,68 @@
+---
+import { analyticsConsentCookieName, analyticsConsentGranted } from "./analytics-consent.ts";
+import { analyticsVisitorCookie, scopedAnalyticsVisitorCookie, scopesAnalyticsVisitorCookie } from "@platform/http/analytics-visitor-cookie.ts";
+import { readServiceHost } from "@platform/service/host.ts";
+import { issuedVisitorCookie } from "./document-visitor.ts";
+import { cmsKernelScript, type CmsPageContext } from "./cms-client.ts";
+import { documentPageContext } from "./page-context.ts";
+import { cmsConsentClient } from "./consent-mode.ts";
+import { readPublicDocumentCapture } from "./document-capture.ts";
+import type { ErrorPayload, PagePayload } from "./payload.ts";
+import { consentChoiceCookieName, consentVersion, visitorConsentCookie } from "./refs.ts";
+import { themePreviewContext } from "./surface.ts";
+import fingerprintUrl from "@fingerprintjs/fingerprintjs/dist/fp.esm.js?url&no-inline";
+import "./ui/asset.css";
+
+type Props = Readonly<{
+  payload?: PagePayload | ErrorPayload;
+  page?: CmsPageContext;
+}>;
+
+const props = Astro.props as Props;
+const payload = props.payload;
+const page = props.page ?? documentPageContext(payload);
+const deferredConsent = readPublicDocumentCapture(Astro.request)?.browserConsentRendered;
+const cookies = Astro.isPrerendered || deferredConsent ? undefined : Astro.cookies;
+const consentCookie = cookies?.get(consentChoiceCookieName)?.value;
+const cookie = payload
+  ? visitorConsentCookie(
+      payload.consent,
+      payload.consentVisit,
+      consentCookie,
+    )
+  : undefined;
+const consent = cmsConsentClient(payload?.consent, cookie);
+const consentVersionValue = payload ? consentVersion(payload.consent) : 0;
+const requirement = payload?.consentVisit?.analytics;
+const collectAllowed = Boolean(
+  payload?.analytics?.enabled &&
+  requirement &&
+  analyticsConsentGranted(
+    requirement,
+    consentVersionValue,
+    cookies?.get(analyticsConsentCookieName)?.value,
+  ),
+);
+const host = cookies && payload?.analytics?.enabled && requirement ? readServiceHost(Astro.locals) : undefined;
+const scopedVisitor = host?.deployment === "workers" && scopesAnalyticsVisitorCookie(host.environment, Astro.url.hostname);
+if (cookies && payload?.analytics?.enabled && requirement && !collectAllowed) {
+  const options = { httpOnly: true, sameSite: "lax" as const, secure: import.meta.env.PROD };
+  cookies.delete(analyticsVisitorCookie.name, { ...options, path: analyticsVisitorCookie.path });
+  if (scopedVisitor) {
+    cookies.delete(scopedAnalyticsVisitorCookie.name, { ...options, path: scopedAnalyticsVisitorCookie.path });
+  }
+}
+const issued = collectAllowed && !scopedVisitor && cookies ? issuedVisitorCookie(cookies.get("wu_a")?.value) : undefined;
+if (issued) {
+  cookies?.set("wu_a", issued, { path: "/", httpOnly: true, maxAge: 400 * 24 * 60 * 60, sameSite: "lax", secure: import.meta.env.PROD });
+}
+const script = cmsKernelScript(page, {
+  consent,
+  deferredConsent,
+  preview: themePreviewContext(Astro.url, payload).surface !== "live",
+  device: consentVersionValue
+    ? { url: fingerprintUrl, consentVersion: consentVersionValue }
+    : undefined,
+});
+---
+<script is:inline set:html={script} />

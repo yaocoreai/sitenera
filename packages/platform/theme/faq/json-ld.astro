@@ -1,0 +1,13 @@
+---
+import { readFaqQuestions } from "./collection.ts";
+import { mergeFaqJsonLd } from "./json-ld.ts";
+
+interface Props {
+  manualBlocks: readonly string[];
+  documentUrl: string;
+}
+
+const { manualBlocks, documentUrl } = Astro.props;
+const blocks = mergeFaqJsonLd(manualBlocks, readFaqQuestions(Astro.locals), documentUrl);
+---
+{blocks.map((block) => <script type="application/ld+json" is:inline set:html={block} />)}

@@ -1,0 +1,177 @@
+---
+import { editorTicket } from "../editor-ticket.ts";
+import { readPreviewRefs, readPublicPage, verifyEditorTicket } from "../call.ts";
+import { loadThemeError, renderPayload, visitorStatusText } from "../visitor.ts";
+import type { ErrorPayload, PagePayload } from "../payload.ts";
+import { applyPreviewDocuments, mergePreviewRefs, previewErrorSource, previewPagePath, previewRefBag, readPreviewUpdate } from "../preview-update.ts";
+import { slotPreviewRuntime, type SlotPreviewRuntime } from "../slot-preview.ts";
+import { themeCatalog } from "../catalog.ts";
+import { previewShellDocument } from "../preview-bridge-script.ts";
+import SectionPreview from "../section-preview.astro";
+import SlotCanvas from "../slot-canvas.astro";
+import VisitorView from "../visitor-view.astro";
+import { hasThemePreview } from "../theme-preview.ts";
+import { asRecord } from "../refs.ts";
+import { sectionPreviewPayload } from "../section-preview.ts";
+import { themePreviewContext } from "../surface.ts";
+
+const ticket = editorTicket(Astro.request);
+const url = new URL(Astro.request.url);
+let runtime: SlotPreviewRuntime | undefined;
+let payload: PagePayload | ErrorPayload | undefined;
+let sectionPayload: PagePayload | undefined;
+let concealed: ErrorPayload | undefined;
+let previewRevision = 0;
+let activeSection: string | undefined;
+let sectionInstance: { id?: string; key: string; setting: Record<string, unknown>; settingBinds?: Record<string, unknown>; messages?: Record<string, unknown> } | undefined;
+
+async function conceal() {
+  const loaded = await loadThemeError(Astro.request, Astro.locals);
+  for (const [name, value] of loaded.headers) Astro.response.headers.set(name, value);
+  Astro.response.status = loaded.payload.status;
+  Astro.response.statusText = visitorStatusText(loaded.payload.status);
+  concealed = loaded.payload;
+}
+
+const requestedKey = url.searchParams.get("key") ?? "";
+const { surface } = themePreviewContext(url);
+const themePreview = surface === "theme";
+const slotsOnly = surface === "slots";
+const sectionKey = surface === "section" ? requestedKey : "";
+if (Astro.request.method !== "GET" && Astro.request.method !== "POST") {
+  await conceal();
+} else if (!ticket) {
+  await conceal();
+} else if (themePreview && !hasThemePreview) {
+  await conceal();
+} else if (surface === "section") {
+  if (!await verifyEditorTicket(Astro.locals, ticket, "preview", url.origin)) await conceal();
+  else if (!sectionKey || !themeCatalog.sections.some((item) => item.key === sectionKey)) await conceal();
+  else {
+    if (Astro.request.method === "POST") {
+      const update = await readPreviewUpdate(Astro.request);
+      const record = update ? asRecord(update.section) : undefined;
+      const setting = asRecord(record?.setting);
+      if (record?.key !== sectionKey || !setting) await conceal();
+      else {
+        const settingBinds = asRecord(record.settingBinds);
+        const messages = asRecord(record.messages);
+        sectionInstance = {
+          key: sectionKey,
+          setting,
+          ...(typeof record.id === "string" ? { id: record.id } : {}),
+          ...(settingBinds ? { settingBinds } : {}),
+          ...(messages ? { messages } : {}),
+        };
+      }
+    }
+    if (!concealed) {
+      const base = sectionPreviewPayload(url.origin, Astro.request.method === "GET");
+      if (Astro.request.method === "POST" && sectionInstance) {
+        const resolved = await readPreviewRefs(Astro.locals, {
+          host: url.hostname.toLowerCase().replace(/\.$/, ""),
+          ticket,
+          webOrigin: url.origin,
+          documents: [sectionInstance],
+        });
+        if (resolved instanceof Response) await conceal();
+        else sectionPayload = mergePreviewRefs(base, previewRefBag(resolved.refs));
+      } else {
+        sectionPayload = base;
+      }
+    }
+    if (!concealed) {
+      Astro.response.headers.set("content-type", "text/html; charset=utf-8");
+      Astro.response.headers.set("cache-control", "no-store");
+    }
+  }
+} else if (slotsOnly) {
+  if (!await verifyEditorTicket(Astro.locals, ticket, "preview", url.origin)) await conceal();
+  else {
+    const slot = url.searchParams.get("slot") || undefined;
+    runtime = requestedKey ? slotPreviewRuntime(requestedKey, slot, url.searchParams.get("viewport") || "") : undefined;
+    if (!runtime) await conceal();
+    else Astro.response.headers.set("cache-control", "no-store");
+  }
+} else {
+  const errorPreview = themePreview || url.searchParams.get("kind") === "error";
+  const host = url.hostname.toLowerCase().replace(/\.$/, "");
+  const queryPath = previewPagePath(url.searchParams.get("path") || "/");
+  const pagePromise = Astro.request.method === "POST"
+    ? readPublicPage(Astro.locals, {
+        host,
+        path: queryPath,
+        origin: url.origin,
+        search: "",
+        ticket,
+        ...(errorPreview ? { reason: "no-page" } : {}),
+      }, Astro.request).then(
+        (result) => ({ ok: true as const, result }),
+        (error: unknown) => ({ ok: false as const, error }),
+      )
+    : undefined;
+  const [verified, posted] = await Promise.all([
+    verifyEditorTicket(Astro.locals, ticket, "preview", url.origin),
+    readPreviewUpdate(Astro.request),
+  ]);
+  if (!verified) {
+    await conceal();
+  } else if (!posted) {
+    return new Response(previewShellDocument(themePreview ? "theme" : requestedKey, themePreview ? "theme" : "template"), {
+      status: 200,
+      headers: {
+        "cache-control": "no-store",
+        "content-type": "text/html; charset=utf-8",
+      },
+    });
+  } else {
+    previewRevision = posted.revision;
+    activeSection = posted.activeSection;
+    const path = previewPagePath(posted.path || url.searchParams.get("path") || "/");
+    const settled = pagePromise && path === queryPath ? await pagePromise : undefined;
+    if (settled && !settled.ok) throw settled.error;
+    const result = settled
+      ? settled.result
+      : await readPublicPage(Astro.locals, {
+          host,
+          path,
+          origin: url.origin,
+          search: "",
+          ticket,
+          ...(errorPreview ? { reason: "no-page" } : {}),
+        }, Astro.request);
+    if (result instanceof Response) {
+      await conceal();
+    } else {
+      const overlaid = applyPreviewDocuments(previewErrorSource(result, errorPreview), posted);
+      const documents = [posted.layout, posted.template, posted.page].filter((item) => item !== undefined);
+      const resolved = documents.length
+        ? await readPreviewRefs(Astro.locals, {
+            host: url.hostname.toLowerCase().replace(/\.$/, ""),
+            ticket,
+            webOrigin: url.origin,
+            ...("locale" in overlaid && typeof overlaid.locale === "string" ? { locale: overlaid.locale } : {}),
+            documents,
+          })
+        : undefined;
+      if (resolved instanceof Response) {
+        await conceal();
+      } else {
+        const documented = mergePreviewRefs(overlaid, previewRefBag(resolved?.refs));
+        const loaded = await renderPayload(Astro.request, Astro.locals, documented, "no-store");
+        if (loaded instanceof Response) {
+          if (loaded.status >= 400) await conceal();
+          else return loaded;
+        } else {
+          for (const [name, value] of loaded.headers) Astro.response.headers.set(name, value);
+          Astro.response.status = themePreview ? 200 : loaded.payload.status;
+          Astro.response.statusText = visitorStatusText(Astro.response.status);
+          payload = loaded.payload;
+        }
+      }
+    }
+  }
+}
+const previewTarget = themePreview ? "theme" : requestedKey || (payload?.kind === "page" ? payload.page.templateKey : "");
+---
+{concealed ? <VisitorView payload={concealed} /> : sectionKey ? <SectionPreview sectionKey={sectionKey} section={sectionInstance} payload={sectionPayload ?? sectionPreviewPayload(url.origin, Astro.request.method === "GET")} /> : runtime ? <SlotCanvas runtime={runtime} /> : payload && <VisitorView payload={payload} preview={{ revision: previewRevision, templateKey: previewTarget, targetType: themePreview ? "theme" : "template", activeSection }} />}

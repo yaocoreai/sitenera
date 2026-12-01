@@ -1,0 +1,85 @@
+@layer theme, base, components, utilities;
+
+@reference "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer components {
+  .markdown-content {
+    @apply prose prose-zinc block max-w-none break-words text-start font-normal not-italic normal-case tracking-normal;
+    font-family: var(--markdown-font-family, ui-sans-serif, system-ui, sans-serif);
+
+    @variant dark {
+      @apply prose-invert;
+    }
+  }
+
+  .markdown-content-compact {
+    @apply prose-sm;
+  }
+
+  .markdown-content :where(h5, h6):not(:where(.not-prose, .not-prose *)) {
+    @apply mt-6 mb-3 font-semibold;
+    color: var(--tw-prose-headings);
+  }
+
+  .markdown-content :where(h5):not(:where(.not-prose, .not-prose *)) {
+    @apply text-base leading-6;
+  }
+
+  .markdown-content :where(h6):not(:where(.not-prose, .not-prose *)) {
+    @apply text-sm leading-6;
+  }
+
+  .markdown-content :where(table):not(:where(.not-prose, .not-prose *)) {
+    @apply block max-w-full overflow-x-auto;
+  }
+
+  .markdown-content :where(ul.contains-task-list):not(:where(.not-prose, .not-prose *)) {
+    @apply list-none;
+  }
+
+  .markdown-content > :where(ul.contains-task-list) {
+    @apply ps-0;
+  }
+
+  .markdown-content :where(li.task-list-item):not(:where(.not-prose, .not-prose *)) {
+    @apply ps-0;
+  }
+
+  .markdown-content :where(input[type="checkbox"]):not(:where(.not-prose, .not-prose *)) {
+    @apply me-2 align-middle;
+  }
+
+  .markdown-content :where(code, kbd, pre, samp):not(:where(.not-prose, .not-prose *)) {
+    font-family: var(--markdown-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+  }
+
+  .markdown-content > :where(:first-child) {
+    @apply mt-0;
+  }
+
+  .markdown-content > :where(:last-child) {
+    @apply mb-0;
+  }
+
+  .markdown-content .markdown-diagram {
+    @apply my-6 overflow-x-auto rounded-md bg-zinc-50 p-4 text-zinc-900;
+  }
+
+  .markdown-content .markdown-diagram svg {
+    @apply mx-auto block h-auto max-w-full;
+  }
+
+  .markdown-content .markdown-diagram-error {
+    @apply text-sm whitespace-pre-wrap;
+  }
+
+  .markdown-content :where(video, audio, iframe):not(:where(.not-prose, .not-prose *)) {
+    @apply my-6 block w-full max-w-full;
+  }
+
+  .markdown-content :where(iframe):not(:where(.not-prose, .not-prose *)) {
+    @apply border-0;
+  }
+}

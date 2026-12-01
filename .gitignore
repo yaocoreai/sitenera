@@ -1,0 +1,85 @@
+# build output
+*.tsbuildinfo
+/dist/
+/deploy/demo/
+/deploy/operation/
+/deploy/.demo-build-*/
+/deploy/.demo-publish/
+deploy/standalone/admin/*
+!deploy/standalone/admin/.gitkeep
+deploy/container/admin/html/*
+!deploy/container/admin/html/.gitkeep
+deploy/cloudflare/admin/*
+!deploy/cloudflare/admin/.gitkeep
+deploy/standalone/sitenera/*
+!deploy/standalone/sitenera/.gitkeep
+deploy/container/sitenera/dist/*
+!deploy/container/sitenera/dist/.gitkeep
+deploy/cloudflare/sitenera/*
+!deploy/cloudflare/sitenera/.gitkeep
+deploy/cloudflare/sitenera-assets/
+
+# gizp zip and tar.gz files
+/*.zip
+/*.tar.gz
+
+# generated types
+.astro/
+
+# standalone runtime files: file cache, local sqlite, and local object storage
+packages/platform/runtime/*
+!packages/platform/runtime/deployment.ts
+!packages/platform/runtime/.gitkeep
+
+# Deployment backups
+/backups/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+.env.*.local
+/.agents/skills/operation/.env.local
+/.agents/skills/operation/generated/
+.dev.vars
+.dev.vars.*
+.aws/
+.npmrc
+.yarnrc
+.yarnrc.yml
+*.key
+*.pem
+*.p8
+*.p12
+*.pfx
+*.jks
+
+# wrangler
+.wrangler/
+.wrangler-*
+wrangler.local.jsonc
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# Persistent container data
+/deploy/container/*/data/
+
+# local reports
+.local-reports/*
+__pycache__/*
+
+# Local environment files
+/.env.*
+!/.env.*.example

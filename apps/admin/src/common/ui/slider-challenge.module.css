@@ -1,0 +1,362 @@
+@keyframes sliderChallengeIconSpin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.root :global(.rc-slider-captcha-icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  line-height: 0;
+  text-align: center;
+  text-transform: none;
+  vertical-align: -0.125em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.root :global(.rc-slider-captcha-icon > svg) {
+  line-height: 1;
+}
+
+.root :global(.rc-slider-captcha-icon-spin) {
+  animation: sliderChallengeIconSpin 1s infinite linear;
+}
+
+.root :global(.rc-slider-captcha) {
+  position: relative;
+  width: 100%;
+  font-family: inherit;
+}
+
+.root :global(.rc-slider-captcha > *) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root :global(.rc-slider-captcha-panel) {
+  padding-bottom: 0.75rem;
+}
+
+.root :global(.rc-slider-captcha-panel-inner) {
+  overflow: hidden;
+  border-radius: var(--radius) !important;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  box-shadow:
+    0 1px 2px hsl(var(--foreground) / 0.04),
+    0 8px 24px hsl(var(--foreground) / 0.08);
+}
+
+.root :global(.rc-slider-captcha-jigsaw) {
+  position: relative;
+  background: linear-gradient(180deg, hsl(var(--muted) / 0.2), hsl(var(--muted) / 0.4));
+  user-select: none;
+}
+
+.root :global(.rc-slider-captcha-jigsaw img) {
+  position: absolute;
+}
+
+.root :global(.rc-slider-captcha-jigsaw-bg) {
+  width: 100%;
+  height: 100%;
+  border-bottom: 1px solid hsl(var(--border));
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.root :global(.rc-slider-captcha-jigsaw-puzzle) {
+  width: 60px;
+  height: 100%;
+  touch-action: none;
+}
+
+.edge {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.root :global(.rc-slider-captcha-jigsaw-puzzle:hover) {
+  cursor: grab;
+}
+
+.root :global(.rc-slider-captcha-jigsaw-puzzle:active) {
+  cursor: grabbing;
+}
+
+.root :global(.rc-slider-captcha-jigsaw-refresh) {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  z-index: 2;
+  display: inline-flex;
+  height: 1.875rem;
+  width: 1.875rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 9999px;
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  font-size: 1.375rem;
+  line-height: 0;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.2s linear;
+}
+
+.root :global(.rc-slider-captcha-jigsaw-refresh:hover) {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.root :global(.rc-slider-captcha-jigsaw-refresh-disabled),
+.root :global(.rc-slider-captcha-jigsaw-refresh-disabled:hover) {
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.root :global(.rc-slider-captcha-jigsaw-stop .rc-slider-captcha-jigsaw-puzzle) {
+  pointer-events: none;
+}
+
+.root :global(.rc-slider-captcha-jigsaw-stop .rc-slider-captcha-jigsaw-puzzle:hover),
+.root :global(.rc-slider-captcha-jigsaw-stop .rc-slider-captcha-jigsaw-puzzle:active) {
+  cursor: default;
+}
+
+.root :global(.rc-slider-captcha-control) {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  width: 100%;
+  height: var(--rcsc-control-height, 2.75rem);
+  background: hsl(var(--muted) / 0.55);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 hsl(var(--background) / 0.35);
+}
+
+.root :global(.rc-slider-captcha-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 100%;
+  padding: 0.3125rem 0;
+  box-shadow: none;
+  color: hsl(var(--muted-foreground));
+  font-size: 1.375rem;
+  line-height: 1;
+  background-color: hsl(var(--background));
+  cursor: grab;
+  touch-action: none;
+  transition:
+    background-color 0.2s linear,
+    color 0.2s linear,
+    opacity 0.2s linear;
+}
+
+.root :global(.rc-slider-captcha-button-active),
+.root :global(.rc-slider-captcha-button-verify),
+.root :global(.rc-slider-captcha-button-pc:hover),
+.root :global(.rc-slider-captcha-button:active) {
+  color: hsl(var(--primary-foreground));
+  background-color: hsl(var(--primary));
+}
+
+.root :global(.rc-slider-captcha-button-active),
+.root :global(.rc-slider-captcha-button:active) {
+  cursor: grabbing;
+}
+
+.root :global(.rc-slider-captcha-button-verify),
+.root :global(.rc-slider-captcha-button-verify:active) {
+  cursor: wait;
+}
+
+.root :global(.rc-slider-captcha-button-error),
+.root :global(.rc-slider-captcha-button-error:hover),
+.root :global(.rc-slider-captcha-button-error:active) {
+  color: hsl(var(--destructive-foreground));
+  background-color: hsl(var(--destructive));
+  cursor: default;
+}
+
+.root :global(.rc-slider-captcha-button-success),
+.root :global(.rc-slider-captcha-button-success:hover),
+.root :global(.rc-slider-captcha-button-success:active) {
+  color: hsl(var(--primary-foreground));
+  background-color: hsl(var(--success));
+  cursor: default;
+}
+
+.root :global(.rc-slider-captcha-button-disabled),
+.root :global(.rc-slider-captcha-button-disabled:hover),
+.root :global(.rc-slider-captcha-button-disabled:active) {
+  color: hsl(var(--muted-foreground));
+  background-color: hsl(var(--background));
+  cursor: no-drop;
+  opacity: 0.7;
+}
+
+.root :global(.rc-slider-captcha-control-button) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  height: 100%;
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px hsl(var(--foreground) / 0.06),
+    0 0 0 1px hsl(var(--background) / 0.12) inset;
+}
+
+.root :global(.rc-slider-captcha-control-indicator) {
+  position: absolute;
+  top: -1px;
+  right: auto;
+  bottom: -1px;
+  left: -1px;
+  display: none;
+  box-sizing: border-box;
+  width: 0;
+  background-color: hsl(var(--primary) / 0.16);
+  border: 1px solid hsl(var(--primary));
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.08);
+}
+
+.root :global(.rc-slider-captcha-control-tips) {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 0.875rem 0 3.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: hsl(var(--muted-foreground));
+  text-align: center;
+  user-select: none;
+}
+
+.root :global(.rc-slider-captcha-control-moving .rc-slider-captcha-control-indicator),
+.root :global(.rc-slider-captcha-control-verify .rc-slider-captcha-control-indicator),
+.root :global(.rc-slider-captcha-control-error .rc-slider-captcha-control-indicator),
+.root :global(.rc-slider-captcha-control-success .rc-slider-captcha-control-indicator) {
+  display: block;
+}
+
+.root :global(.rc-slider-captcha-control-error .rc-slider-captcha-control-indicator) {
+  background-color: hsl(var(--destructive) / 0.12);
+  border-color: hsl(var(--destructive));
+}
+
+.root :global(.rc-slider-captcha-control-success .rc-slider-captcha-control-indicator) {
+  background-color: hsl(var(--success) / 0.14);
+  border-color: hsl(var(--success));
+}
+
+.root :global(.rc-slider-captcha-control-errors),
+.root :global(.rc-slider-captcha-control-load-failed) {
+  padding-left: 0;
+  border-color: hsl(var(--destructive));
+}
+
+.root :global(.rc-slider-captcha-control-errors) {
+  background-color: hsl(var(--destructive) / 0.12);
+}
+
+.root :global(.rc-slider-captcha-control-load-failed) {
+  background-color: hsl(var(--destructive) / 0.12);
+}
+
+.root :global(.rc-slider-captcha-control-errors .rc-slider-captcha-control-button),
+.root :global(.rc-slider-captcha-control-errors .rc-slider-captcha-control-indicator),
+.root :global(.rc-slider-captcha-control-load-failed .rc-slider-captcha-control-button),
+.root :global(.rc-slider-captcha-control-load-failed .rc-slider-captcha-control-indicator) {
+  display: none;
+}
+
+.root :global(.rc-slider-captcha-control-errors .rc-slider-captcha-control-tips),
+.root :global(.rc-slider-captcha-control-load-failed .rc-slider-captcha-control-tips) {
+  color: hsl(var(--destructive));
+  cursor: pointer;
+}
+
+:global(.dark) .root :global(.rc-slider-captcha-control-errors .rc-slider-captcha-control-tips),
+:global(.dark) .root :global(.rc-slider-captcha-control-load-failed .rc-slider-captcha-control-tips) {
+  color: hsl(var(--destructive-foreground));
+}
+
+.root :global(.rc-slider-captcha-loading),
+.root :global(.rc-slider-captcha-load-failed) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0.9375rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    hsl(var(--card)),
+    hsl(var(--muted) / 0.32)
+  );
+}
+
+.root :global(.rc-slider-captcha-loading-icon) {
+  font-size: 1.875rem;
+}
+
+.root :global(.rc-slider-captcha-loading-text) {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.root :global(.rc-slider-captcha-load-failed) {
+  font-size: 5.3125rem;
+  color: hsl(var(--muted-foreground) / 0.5);
+}
+
+.root :global(.rc-slider-captcha-float .rc-slider-captcha-panel) {
+  position: absolute;
+  left: 0;
+  display: none;
+  opacity: 0;
+  transition:
+    top 0.3s ease-out,
+    bottom 0.3s ease-out,
+    opacity 0.3s ease-out;
+}
+
+.root :global(.rc-slider-captcha-float-top .rc-slider-captcha-panel) {
+  bottom: 1.375rem;
+}
+
+.root :global(.rc-slider-captcha-float-bottom .rc-slider-captcha-panel) {
+  top: 1.375rem;
+  padding-top: 0.9375rem;
+  padding-bottom: 0;
+}
+
+.root :global(.rc-slider-captcha-float .rc-slider-captcha-panel) {
+  z-index: 20;
+}

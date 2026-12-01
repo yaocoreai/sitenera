@@ -1,0 +1,28 @@
+---
+import { visitorSlashRedirect } from "../visitor-path.ts";
+import { trackLocalizedDocument } from "../call.ts";
+
+const slash = visitorSlashRedirect(Astro.request);
+const { domainRecoveryBeforeCanonicalPath, loadVisitor } = await import("../visitor.ts");
+const recovered = slash?.status === 301 ? await domainRecoveryBeforeCanonicalPath(Astro.request, Astro.locals) : undefined;
+if (slash && !recovered) {
+  if (Astro.request.headers.get("referer")) {
+    slash.headers.set("cache-control", "no-store");
+    slash.headers.delete("cloudflare-cdn-cache-control");
+    slash.headers.set("x-cms-document-cache", "no-store");
+  }
+  return slash;
+}
+const loaded = recovered ?? await loadVisitor(Astro.request, Astro.locals, async (...args) => {
+  const { pageContents } = await import("../section-lists.ts");
+  return pageContents(...args);
+});
+if (loaded instanceof Response) return loaded;
+const { default: VisitorView } = await import("../visitor-view.astro");
+for (const [name, value] of loaded.headers) Astro.response.headers.set(name, value);
+Astro.response.status = loaded.payload.status;
+Astro.response.statusText = loaded.payload.status === 404 ? "Not Found" : loaded.payload.status === 503 ? "Service Unavailable" : "OK";
+const payload = loaded.payload;
+if (payload.kind === "page") trackLocalizedDocument(Astro.locals, payload);
+---
+<VisitorView payload={payload} />

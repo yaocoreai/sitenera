@@ -1,0 +1,13 @@
+---
+import SlotAreaStyle from "./slot-area-style.astro";
+
+const { text, size = "md", class: className } = Astro.props as {
+  text: string;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+};
+---
+<SlotAreaStyle />
+<div class:list={["cms-slot-area", "cms-slot-area--inert", `cms-slot-area--${size}`, className]}>
+  <span>{text}</span>
+</div>

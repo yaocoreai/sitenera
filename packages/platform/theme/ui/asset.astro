@@ -1,0 +1,55 @@
+---
+import type { PagePayload } from "../payload.ts";
+import { assetElementHtml, type AssetHtmlOptions } from "./asset-html.ts";
+import { openHref } from "./link.ts";
+import { assetField, mediaAddress } from "./media.ts";
+import "./asset.css";
+
+interface Props extends AssetHtmlOptions {
+  value?: unknown;
+  payload?: PagePayload;
+  alt?: string;
+  class?: string;
+  priority?: boolean;
+}
+
+const props = Astro.props as Props;
+const media = assetField(props.payload ?? {}, props.value);
+const linked = media.kind === "file" || media.kind === "link";
+const href = linked ? (props.payload ? openHref(props.payload, media.src, Astro.url.href) : media.src) : "";
+const html = assetElementHtml(media, {
+  className: props.class,
+  visualClass: props.visualClass,
+  label: props.alt,
+  poster: mediaAddress(props.poster ?? ""),
+  controls: props.controls !== false,
+  muted: props.muted,
+  playsinline: props.playsinline !== false,
+  autoplay: props.autoplay,
+  preload: props.preload ?? (props.priority ? "metadata" : "none"),
+  loading: props.priority ? "eager" : props.loading,
+  hold: props.hold,
+  href,
+});
+---
+<Fragment set:html={html} />
+<script>
+  for (const video of document.querySelectorAll<HTMLVideoElement>("video[controls]")) {
+    if (video.dataset.wuPlay === "1") continue;
+    video.dataset.wuPlay = "1";
+    video.addEventListener("pointerup", (event) => {
+      const rect = video.getBoundingClientRect();
+      if (rect.bottom - event.clientY < 48) return;
+      if (video.paused) void video.play();
+    });
+  }
+  const watch = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const img = entry.target;
+      if (img instanceof HTMLImageElement && img.dataset.wuSrc && !img.getAttribute("src")) img.src = img.dataset.wuSrc;
+      watch.unobserve(img);
+    }
+  }, { rootMargin: "400px 0px" });
+  for (const img of document.querySelectorAll<HTMLImageElement>("img[data-wu-src]")) watch.observe(img);
+</script>

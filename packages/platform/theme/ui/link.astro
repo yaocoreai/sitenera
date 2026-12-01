@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { ErrorPayload, PagePayload } from "@platform/theme/payload.ts";
+import { openHref } from "./link.ts";
+
+interface Props extends Omit<HTMLAttributes<"a">, "href"> {
+  href?: string;
+  payload?: PagePayload | ErrorPayload;
+  fallback?: "span" | "div" | "a";
+}
+
+const { href: value, payload, fallback = "span", class: className, "class:list": classes, target, rel, download, ...attrs } = Astro.props;
+const address = typeof value === "string" ? value : undefined;
+const href = payload ? openHref(payload, address, Astro.url.href) : address;
+---
+{href || fallback === "a" ? (
+  <a {...attrs} href={href} target={target} rel={rel} download={download} class:list={[className, classes]}><slot /></a>
+) : fallback === "div" ? (
+  <div {...attrs} class:list={[className, classes]}><slot /></div>
+) : (
+  <span {...attrs} class:list={[className, classes]}><slot /></span>
+)}

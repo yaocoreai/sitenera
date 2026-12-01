@@ -1,0 +1,28 @@
+---
+import { markdownHtml } from './markdown.ts';
+import type { PagePayload } from '../payload.ts';
+import './markdown.css';
+import './asset.css';
+interface Props {
+  value?: unknown;
+  class?: string;
+  payload?: PagePayload;
+}
+const { value, class: className, payload } = Astro.props;
+const idPrefix = `markdown-${crypto.randomUUID()}-`;
+---
+<wu-markdown class:list={['markdown-content', className]} set:html={markdownHtml(value, { idPrefix, payload, pageUrl: Astro.url.href })} />
+<script>
+  import { renderMarkdownDiagrams } from './markdown-diagrams.ts';
+  class MarkdownContent extends HTMLElement {
+    private controller?: AbortController;
+    connectedCallback() {
+      this.controller = new AbortController();
+      void renderMarkdownDiagrams(this, this.controller.signal);
+    }
+    disconnectedCallback() {
+      this.controller?.abort();
+    }
+  }
+  if (!customElements.get('wu-markdown')) customElements.define('wu-markdown', MarkdownContent);
+</script>

@@ -1,0 +1,34 @@
+---
+import type { ErrorPayload, PagePayload } from "./payload.ts";
+import { loadTemplateView } from "./template-loader.ts";
+import { presentVisitorPayload } from "./visitor.ts";
+import PreviewBridge from "./preview-bridge.astro";
+import { previewPageLengthScript } from "./preview-bridge-script.ts";
+import { loadThemePreview } from "./theme-preview.ts";
+import { themePreviewEnvironmentAttributes, themePreviewEnvironmentId } from "./surface.ts";
+import { preventLocalizedDocumentCaching } from "./call.ts";
+
+const payload = Astro.props.payload as PagePayload | ErrorPayload;
+const preview = Astro.props.preview as { revision: number; templateKey: string; targetType?: "template" | "theme"; activeSection?: string } | undefined;
+const presented = presentVisitorPayload(payload, preview !== undefined);
+let shown = presented;
+if (presented.kind === "page" && preview?.targetType !== "theme") {
+  const { preparePageRenderInput } = await import("./section-data.ts");
+  const { input, cacheable } = await preparePageRenderInput(presented, Astro.locals, Astro.url);
+  shown = input;
+  if (!cacheable) {
+    preventLocalizedDocumentCaching(Astro.response.headers);
+    Astro.response.headers.set("x-cms-document-cache", "no-store");
+  }
+}
+const measurePage = Astro.url.searchParams.get("measure") === "page";
+const pageLengthScript = measurePage || (!preview && "preview" in payload && payload.preview === true) ? previewPageLengthScript() : "";
+const key = shown.kind === "error" ? (shown.theme ? "error" : undefined) : shown.page.templateKey;
+const View = preview?.targetType === "theme" ? await loadThemePreview() : key ? await loadTemplateView(key) : undefined;
+---
+{View && <View payload={shown} />}
+{View && shown.preview === true && (
+  <script is:inline type="application/json" id={themePreviewEnvironmentId} {...themePreviewEnvironmentAttributes(Astro.url, shown)}></script>
+)}
+{preview && <PreviewBridge revision={preview.revision} templateKey={preview.templateKey} targetType={preview.targetType} activeSection={preview.activeSection} />}
+{pageLengthScript && <script is:inline set:html={pageLengthScript}></script>}

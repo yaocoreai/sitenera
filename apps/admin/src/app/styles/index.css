@@ -1,0 +1,39 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./theme.css";
+@import "./theme-palette-status.css";
+@import "./base.css";
+
+@source "../installation";
+@source "../router.tsx";
+
+@layer base {
+  html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  h1,
+  p,
+  button {
+    margin: 0;
+  }
+
+  button {
+    padding: 0;
+    border-style: none;
+    border-width: 0;
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+    border-radius: 0;
+  }
+}

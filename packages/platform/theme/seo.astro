@@ -1,0 +1,27 @@
+---
+import { errorHead } from "@platform/theme/error-page.ts";
+import type { ErrorPayload, PagePayload } from "@platform/theme/payload.ts";
+import { pageSeoHead } from "@platform/theme/seo.ts";
+
+interface Props {
+  payload: PagePayload | ErrorPayload;
+}
+
+const payload = Astro.props.payload;
+const head = pageSeoHead(payload);
+const error = !head && payload.kind === "error" ? errorHead(payload) : undefined;
+---
+{head && <title>{head.title}</title>}
+{head?.description && <meta name="description" content={head.description} />}
+{head?.keywords && <meta name="keywords" content={head.keywords} />}
+{head?.robots && <meta name="robots" content={head.robots} />}
+{head?.canonical && <link rel="canonical" href={head.canonical} />}
+{head?.alternates.map((item) => <link rel="alternate" hreflang={item.hreflang} href={item.href} />)}
+{head?.meta.map((item) => item.property
+  ? <meta property={item.property} content={item.content} />
+  : <meta name={item.name} content={item.content} />)}
+{head?.icons.map((icon) => <link rel={icon.rel} href={icon.href} {...(icon.sizes ? { sizes: icon.sizes } : {})} />)}
+{head?.jsonLd.map((block) => <script type="application/ld+json" is:inline set:html={block} />)}
+{error && <title>{error.title}</title>}
+{error && <meta name="robots" content={error.robots} />}
+{error?.icons.map((icon) => <link rel={icon.rel} href={icon.href} {...(icon.sizes ? { sizes: icon.sizes } : {})} />)}

@@ -1,0 +1,38 @@
+import { schema } from "@platform/database/schema.ts";
+
+export const scheduleTables = [
+  schema.define("schedule_definitions", (t) => [
+    t.string("schedule_key", 512).primary(),
+    t.integer("revision"),
+    t.integer("enabled"),
+    t.integer("paused").default(0),
+    t.integer("interval_seconds"),
+    t.text("anchor_at"),
+    t.string("next_run_at", 64),
+    t.text("last_scheduled_at").nullable(),
+    t.text("updated_at"),
+    t.index(["enabled", "next_run_at", "schedule_key"], "schedule_definitions_due_idx"),
+  ]),
+  schema.define("schedule_runs", (t) => [
+    t.string("id", 36).primary(),
+    t.string("schedule_key", 512),
+    t.string("scheduled_at", 64),
+    t.text("trigger_source"),
+    t.string("status", 32),
+    t.integer("attempt_count").default(0),
+    t.text("current_attempt_id").nullable(),
+    t.string("attempt_replay_safety", 16).nullable(),
+    t.string("replay_safety_attempt_id", 36).nullable(),
+    t.string("lease_until", 64).nullable(),
+    t.string("completed_at", 64).nullable(),
+    t.text("error_message").nullable(),
+    t.string("created_at", 64),
+    t.string("updated_at", 64),
+    t.unique(["schedule_key", "scheduled_at"], "schedule_runs_schedule_scheduled_idx"),
+    t.index(["schedule_key"], "schedule_runs_schedule_idx"),
+    t.index(["status", "updated_at", "id"], "schedule_runs_status_idx"),
+    t.index(["created_at", "id"], "schedule_runs_created_idx"),
+    t.index(["status", "lease_until", "id"], "schedule_runs_running_lease_idx", "status = 'running'"),
+    t.index(["status", "completed_at", "id"], "schedule_runs_completed_idx", "status = 'completed'"),
+  ]),
+];

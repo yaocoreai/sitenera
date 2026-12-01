@@ -1,0 +1,38 @@
+---
+import { presentedAlt, resolvedMedia } from "./media.ts";
+import type { PlaceholderName } from "./placeholder/index.ts";
+
+interface Props {
+  src?: string;
+  alt?: string;
+  class?: string;
+  width?: number;
+  height?: number;
+  placeholder?: PlaceholderName | false;
+  priority?: boolean;
+  loading?: "eager" | "lazy";
+}
+
+const props = Astro.props as Props;
+const media = await resolvedMedia(props.src, props.placeholder, "image", props.width, props.height);
+const width = media.width && media.height ? media.width : undefined;
+const height = media.width && media.height ? media.height : undefined;
+const loading = props.priority ? "eager" : props.loading ?? "lazy";
+---
+{media.source && (
+  <img
+    src={media.source}
+    alt={presentedAlt(props.alt, media.address)}
+    class={props.class}
+    width={width}
+    height={height}
+    decoding="async"
+    loading={loading}
+    fetchpriority={props.priority ? "high" : undefined}
+    data-placeholder={media.address && media.name ? media.name : undefined}
+  />
+)}
+<script>
+  import { mountMediaFallback } from "./media-fallback.client.ts";
+  mountMediaFallback();
+</script>
